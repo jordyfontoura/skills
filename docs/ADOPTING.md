@@ -9,15 +9,13 @@ aparecer duas vezes.
 | Cópia manual | Quem quer adaptar as skills ou usa outro agente. | Pela skill `atualizar-harness`. |
 
 O [CLI de adoção guiada](../cli/README.md) automatiza a rota de cópias
-editáveis para Codex e Claude Code. Ele recomenda skills por práticas de trabalho, oferece
-papéis opcionais e mostra os arquivos antes da instalação. Execute
+editáveis para Codex e Claude Code. Ele recomenda skills por práticas de trabalho e mostra
+os arquivos antes da instalação. Execute
 `npx @jordyfontoura/skills init` no projeto; o guia também explica como usar o código local.
 
 ## Plugin
 
-Os comandos estão no [README](../README.md#instalar). O plugin traz as 17 skills; no Claude Code,
-também o papel `representative`. O Codex não recebe papéis por plugin:
-copie o arquivo de [.codex/agents/](../.codex/agents/) para a pasta `.codex/agents/` do projeto.
+Os comandos estão no [README](../README.md#instalar). O plugin traz as 18 skills.
 
 Dentro de uma sessão do Claude Code, a instalação também pode ser feita com
 `/plugin marketplace add jordyfontoura/skills` e
@@ -52,7 +50,7 @@ Adapte o texto às regras do seu projeto. As skills funcionam sem ele quando cha
 - Documente no projeto as decisões com seu motivo, as falhas, as tentativas que não deram
   certo e o que ficou pendente. Outra sessão retoma por esse registro.
 - Para avaliar, use `criticar`; para melhorar até aprovar, `criticar` com `subir-regua`.
-- Delegue apenas divisões autorizadas com ganho concreto; ter um papel não obriga uma consulta.
+- Delegue apenas divisões autorizadas com ganho concreto; ter um guia de modelos não obriga uma consulta.
 - Depois de duas correções sem resolver o mesmo defeito, pare de remendar e reproduza a causa.
 - Não force push, não use `--no-verify` e não enfraqueça uma verificação para passar.
 - Use `andamento` para consultas de andamento.
@@ -73,15 +71,12 @@ Publicar na origem não atualiza as cópias instaladas nos seus projetos.
    do projeto: as skills apontam para essa pasta compartilhada. Confira conflitos antes de
    copiar sobre arquivos existentes. Outras skills são citadas pelo nome; copie também as
    necessárias ao fluxo pedido.
-2. Se quiser o papel do representante, copie [.claude/agents/](../.claude/agents/) e
-   [.codex/agents/](../.codex/agents/) para as pastas correspondentes.
-3. Acrescente o bloco acima às instruções do projeto. Preserve os comandos e as convenções
+2. Acrescente o bloco acima às instruções do projeto. Preserve os comandos e as convenções
    que já existem.
-4. Copie o [guia de modelos](../knowledge/agents/model-selection.md) com as skills que
-   o consultam. Ele traz modelos por papel e a escada de `subir-regua`; não exige arquivo
-   local. Para personalizar, use `.agents/models.md` ou instruções explícitas do projeto.
-   O [guia de adoção da política](MODELS.md) explica a precedência e a compatibilidade com TOML.
-5. `esclarecer` usa o glossário do projeto quando ele existe. Você pode partir do
+3. Copie o [guia de modelos](../knowledge/agents/model-selection.md) com as skills que
+   o consultam. Ele diz para que serve cada modelo e traz a escada de `subir-regua`. Para
+   usar outros modelos, declare a escolha nas instruções do projeto: ela prevalece sobre o guia.
+4. `esclarecer` usa o glossário do projeto quando ele existe. Você pode partir do
    [glossário desta coleção](GLOSSARY.md).
 6. Registre na documentação de manutenção do projeto a origem, o canal ou referência fixa,
    a versão, o SHA e as skills copiadas. A skill `atualizar-harness` usa esse registro para preservar suas adaptações na

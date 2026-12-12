@@ -21,7 +21,7 @@ test('o CLI lista todo o catálogo e rejeita entradas inválidas sem criar arqui
   const root = project();
   const list = run(root, 'list');
   assert.equal(list.status, 0, list.stderr);
-  for (const name of ['prototipar', 'andamento', 'representative']) assert.ok(list.stdout.includes(name));
+  for (const name of ['prototipar', 'andamento', 'representante']) assert.ok(list.stdout.includes(name));
   for (const args of [[], ['init', '--yes'], ['init', '--agents', 'codex', '--skills', '../escape', '--yes'],
     ['init', '--agents', 'other', '--skills', 'prototipar', '--yes'], ['unknown']]) {
     assert.notEqual(run(root, ...args).status, 0);
@@ -91,25 +91,14 @@ test('conflitos impedem toda a instalação e preservam as adaptações', () => 
   assert.equal(existsSync(join(root, '.harness')), false);
 });
 
-test('papéis incluem apoio, modelos existentes são preservados e instruções são apenas sugeridas', () => {
+test('skills incluem apoio e instruções são apenas sugeridas', () => {
   const root = project();
-  mkdirSync(join(root, '.agents'));
-  writeFileSync(join(root, '.agents/models.md'), 'Minha política');
   writeFileSync(join(root, 'AGENTS.md'), 'Minhas instruções');
-  const result = run(root, 'init', '--agents', 'codex,claude-code', '--skills', 'none', '--roles', 'all', '--models', '--yes');
+  const result = run(root, 'init', '--agents', 'codex,claude-code', '--skills', 'representante', '--yes');
   assert.equal(result.status, 0, result.stderr);
-  for (const role of ['representative']) {
-    assert.ok(existsSync(join(root, `.codex/agents/${role}.toml`)));
-    assert.ok(existsSync(join(root, `.claude/agents/${role}.md`)));
-  }
+  for (const path of ['.codex/agents', '.claude/agents', '.agents/models.md']) assert.equal(existsSync(join(root, path)), false);
   for (const name of ['representante', 'delegar']) assert.ok(existsSync(join(root, `.agents/skills/${name}/SKILL.md`)));
-  assert.equal(readFileSync(join(root, '.agents/models.md'), 'utf8'), 'Minha política');
   assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), 'Minhas instruções');
-  const empty = project();
-  assert.equal(run(empty, 'init', '--agents', 'codex', '--skills', 'none', '--models', '--yes').status, 0);
-  const policy = readFileSync(join(empty, '.agents/models.md'), 'utf8');
-  assert.match(policy, /\| inherit \| inherit \| inherit \|/);
-  assert.doesNotMatch(policy, /claude-opus|gpt-6/);
 });
 
 test('status identifica arquivos ausentes e alterados e preserva recibos anteriores em adoções parciais', () => {
@@ -141,7 +130,7 @@ test('links simbólicos no destino são rejeitados antes da escrita', () => {
 
 test('uma mudança após a prévia não é sobrescrita e desfaz arquivos criados pela operação', async () => {
   const root = project();
-  const plan = await planInstall(root, { agents: ['codex'], skills: ['prototipar'], roles: [], models: false });
+  const plan = await planInstall(root, { agents: ['codex'], skills: ['prototipar'] });
   const last = plan.entries.at(-1);
   const conflict = join(root, last.path);
   mkdirSync(dirname(conflict), { recursive: true });
@@ -155,7 +144,6 @@ test('o payload preserva o conteúdo das fontes e todas as recomendações exist
   const root = fileURLToPath(new URL('../../', import.meta.url));
   const withoutDestinations = text => text.replace(/\]\([^)]+\)/g, '](destino)').replace(/^(\s*\[[^\]]+\]:)\s*\S+/gm, '$1 destino');
   for (const [path, content] of Object.entries(payload.files)) {
-    if (path === '.agents/models.md') continue; // A política neutra é gerada e tem prova cruzada própria.
     const source = path.replace('knowledge/harness/', 'knowledge/');
     const canonical = readFileSync(join(root, source), 'utf8').replaceAll('\r\n', '\n');
     const body = path.startsWith('knowledge/harness/') ? content.replace(/^<!-- Gerado de [^\n]+ -->\n\n/, '') : content;

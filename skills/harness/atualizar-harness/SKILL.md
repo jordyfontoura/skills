@@ -1,6 +1,6 @@
 ---
 name: atualizar-harness
-description: Atualiza skills e papéis de um projeto a partir do repositório de origem do harness, preservando adaptações locais e verificando conflitos, referências e cópias dos provedores. Não atualiza o código do produto.
+description: Atualiza as skills de um projeto a partir do repositório de origem do harness, preservando adaptações locais e verificando conflitos, referências e cópias dos provedores. Não atualiza o código do produto.
 license: Apache-2.0
 ---
 
@@ -33,7 +33,7 @@ provedor, como `claude plugin marketplace update jordyfontoura` seguido de
 configuração do usuário fora do projeto.
 
 Com plugin, esta skill continua cuidando do que ele não instala: orientações incorporadas ao
-`AGENTS.md` ou ao `CLAUDE.md`, a política de modelos e os papéis copiados para o Codex.
+`AGENTS.md` ou ao `CLAUDE.md`.
 Se o mesmo nome existir no plugin e numa cópia local, relate a duplicata e peça uma escolha;
 não apague nenhuma das duas.
 
@@ -55,8 +55,10 @@ parcial como revisão única de todo o destino.
 ## Identificar origem e destino
 
 Leia as instruções do projeto de destino, seu estado Git e os registros de adoção existentes.
-Confirme o caminho de destino e o conjunto instalado: skills canônicas, referências de apoio,
-papéis e adaptações dos provedores. Preserve alterações não commitadas e trabalho alheio.
+Confirme o caminho de destino e o conjunto instalado: skills canônicas, referências de apoio
+e adaptações dos provedores. Arquivos de papel de versões antigas, em `.claude/agents/` ou
+`.codex/agents/`, não existem mais na origem: relate-os e só os remova a pedido. Preserve
+alterações não commitadas e trabalho alheio.
 Na origem, as fontes ficam em `skills/<grupo>/<nome>/`; as cópias de uso ficam em
 `.agents/skills/<nome>/` e `.claude/skills/<nome>/`. Identifique uma skill pelo campo `name`
 e pelos caminhos internos de seus recursos, não pela categoria. Mudar de grupo não cria
@@ -126,13 +128,10 @@ Cabeçalhos de geração indicam procedência, não ausência de personalizaçã
 com a base adotada antes de atualizar. Preserve adaptações locais e confira versões do mesmo
 guia em skills diferentes. Recursos retirados ou deslocados exigem migração explícita;
 uma ausência na origem não autoriza apagar a cópia do destino.
-Atualize o [guia de seleção de modelos](../../../knowledge/agents/model-selection.md) como dependência das skills. Preserve substituições
-locais em instruções do projeto, `.agents/models.md` e `.agents/models.toml` legado.
-Não substitua modelos, esforços ou alternativas pela configuração herdada desta coleção.
-As skills aceitam políticas v1 e v2: atualizar instruções não exige migrar o arquivo.
-Não migre silenciosamente nem acrescente perfis pessoais. Se a migração fizer parte do pedido,
-preserve valores, ordem e comportamento e apresente conflitos reais. Ao atualizar o guia local,
-preserve a descrição das escolhas do destino e explique o formato que ele realmente usa.
+Atualize o [guia de seleção de modelos](../../../knowledge/agents/model-selection.md)
+como dependência das skills. Preserve escolhas de modelo declaradas nas instruções do
+projeto. Arquivos `.agents/models.md` ou `.agents/models.toml` de versões antigas não são
+mais lidos pelas skills: relate-os e só os remova a pedido.
 
 Em `AGENTS.md`, `CLAUDE.md`, glossário e documentos locais, incorpore só as orientações
 relevantes. Não substitua arquivos inteiros nem sobrescreva comandos da aplicação, decisões,

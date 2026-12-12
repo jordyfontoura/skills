@@ -5,7 +5,7 @@
 # Mais controle sobre o trabalho dos seus agentes
 
 Skills em português para alinhar decisões, mostrar antes de construir e avaliar o que foi
-feito. Para Claude Code e Codex, com 17 skills e 1 papel que você pode usar ou adaptar.
+feito. Para Claude Code e Codex, com 18 skills que você pode usar ou adaptar.
 
 As skills dizem o que você espera e onde ficam os limites; não ensinam ao modelo o que ele
 já sabe fazer. Um produto novo passa por definição, referências e protótipo aprovados por
@@ -50,8 +50,7 @@ codex plugin marketplace add jordyfontoura/skills
 codex plugin add jordyfontoura-skills@jordyfontoura
 ```
 
-Abra uma sessão nova e digite `$` para ver as skills. O Codex não recebe os papéis pelo
-plugin; veja como copiá-los no [guia de adoção](docs/ADOPTING.md#plugin).
+Abra uma sessão nova e digite `$` para ver as skills.
 
 Instalação local testada em 01/11/2026 com Claude Code 2.1.314 e Codex 0.166.0.
 Prefere adaptar os arquivos? Use a [cópia editável](docs/ADOPTING.md#cópia-manual).
@@ -59,7 +58,7 @@ Prefere adaptar os arquivos? Use a [cópia editável](docs/ADOPTING.md#cópia-ma
 ### CLI por projeto
 
 O [CLI `@jordyfontoura/skills`](cli/README.md) recomenda e instala cópias editáveis por
-projeto, incluindo papéis opcionais, configuração de modelos e biblioteca compartilhada.
+projeto, incluindo configuração de modelos e biblioteca compartilhada.
 Requer Node.js 22 ou superior e npm:
 
 ```bash
@@ -103,7 +102,7 @@ ficavam em inglês; a correspondência entre os nomes está no [CHANGELOG](CHANG
 Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o catálogo abaixo.
 
 <details>
-<summary>Ver as 17 skills</summary>
+<summary>Ver as 18 skills</summary>
 
 ### Entender e decidir
 
@@ -136,6 +135,7 @@ Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o ca
 | --- | --- |
 | `andamento` | Consultar andamento, pendências e bloqueios. |
 | `delegar` | Dividir trabalho autorizado e conferir o retorno. |
+| `revezar` | Distribuir o trabalho entre modelos conforme o uso restante de cada plano. |
 | `representante` | Deixar alguém decidir por você enquanto está ausente, com registro. |
 
 ### Escrever e cuidar das ferramentas
@@ -165,7 +165,7 @@ remoção de seis skills, que ainda aparecem nele.
 ## Para ir além
 
 - **Exemplos:** [quando e como usar cada skill](docs/EXAMPLES.md).
-- **Papel e modelos:** `representative` decide no lugar do usuário ausente, nos limites autorizados; a política de modelos define quem avalia e com qual esforço. Veja o [fluxograma](docs/MODEL-FLOW.md) e a [política de modelos](docs/MODELS.md).
+- **Modelos:** o [guia de modelos](knowledge/agents/model-selection.md) diz para que serve cada um, quanto custa por ponto de inteligência e qual usar por tipo de trabalho.
 - **Uso pelas instruções do projeto:** acrescente o [bloco para AGENTS.md ou CLAUDE.md](docs/ADOPTING.md#bloco-para-agentsmd-ou-claudemd).
 - **Referência e manutenção:** [HARNESS.md](docs/HARNESS.md) e [guia de adoção](docs/ADOPTING.md), incluindo custo de contexto e cópia editável.
 

@@ -37,8 +37,7 @@ um ciclo produtor-crítico autorizado, use `delegar` com um contexto novo e forn
 versão, critérios, acesso, achados anteriores e decisões, sem a defesa nem a autoavaliação
 de quem implementou.
 
-Respeite o modelo escolhido. Havendo política local, a consulta usa `roles.council` conforme
-`delegar`, mesmo com um só crítico. Sem contexto independente ou ferramenta adequada, declare
+Respeite o modelo escolhido; sem escolha, siga `delegar`. Sem contexto independente ou ferramenta adequada, declare
 a crítica pendente ou limitada, sem simular outro especialista. Como crítico delegado, faça
 só a sua análise, sem abrir novos agentes ou painéis.
 

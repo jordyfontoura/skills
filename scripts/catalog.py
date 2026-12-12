@@ -7,8 +7,6 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 
 COPY_ROOTS = (".agents/skills", ".claude/skills")
-CLAUDE_AGENTS = ".claude/agents"
-PLUGIN_AGENTS = "agents"
 LINK = re.compile(r"(!?\[[^\]\n]*\]\()([^)\n]+)(\))")
 REFERENCE = re.compile(r"^ {0,3}\[[^\]\n]+\]:[ \t]*(\S+)", re.M)
 
@@ -177,9 +175,3 @@ def copy_files(root, copy_root, sources=None, knowledge_root=None):
                 output[target] = source.read_bytes()
     return output
 
-
-def plugin_agent_files(root):
-    """Copia os papéis adaptados ao Claude para a pasta `agents/` lida pelo plugin."""
-    target = (root / PLUGIN_AGENTS).resolve()
-    return {target / path.name: path.read_bytes()
-            for path in sorted((root / CLAUDE_AGENTS).glob("*.md"))}

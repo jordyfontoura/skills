@@ -36,9 +36,9 @@ Registre na conversa, sem reabrir decisões já tomadas:
 ### Escolher a escada
 
 Consulte o [guia de seleção de modelos](../../../knowledge/agents/model-selection.md), que acompanha esta skill.
-Use a sequência do pedido; depois a escada nomeada, considerando substituições locais; sem
-nome, use a escada `padrao` do guia. Sem fonte aplicável, informe a lacuna e pergunte pela
-sequência, sem criar uma escada com o modelo atual.
+Use a sequência do pedido; sem ela, a do projeto; sem nenhuma, a escada do guia. Sem fonte
+aplicável, informe a lacuna e pergunte pela sequência, sem criar uma escada com o modelo
+atual.
 
 Os degraus são uma sequência, e os avaliadores de um degrau trabalham juntos: nenhum é
 alternativa do outro. Confira a disponibilidade real de modelo e esforço antes de começar.
