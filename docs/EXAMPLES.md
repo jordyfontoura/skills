@@ -170,13 +170,14 @@ deixar a informação clara, preservando fatos, comandos e o tom pretendido.
 
 ### [`retrospectiva`](../skills/harness/retrospectiva/SKILL.md)
 
-Quando você quer saber onde o trabalho com os agentes neste projeto falha, demora ou gasta
-demais. Mede o histórico de conversas do Claude Code e do Codex e entrega um relatório HTML
-com erros frequentes, tokens, tempo, skills usadas e propostas ligadas a casos observados.
+Quando você quer ver como foi o trabalho com os agentes neste projeto. Mede o histórico de
+conversas do Claude Code e do Codex e entrega um relatório HTML visual: em que o tempo foi
+gasto, tokens por tipo e por modelo, custo, ferramentas, erros e skills, com uma leitura do
+que os números mostram. O relatório descreve; melhorias, só quando você pedir.
 
-> $retrospectiva Analise as conversas dos últimos 30 dias neste projeto e proponha melhorias no harness.
+> $retrospectiva Monte a retrospectiva dos últimos 30 dias neste projeto.
 
-> $retrospectiva Nesta semana repetimos verificações que continuavam válidas. Confira no histórico e proponha uma mudança nas instruções.
+> $retrospectiva Quero ver onde foi o tempo desta semana e quanto cada modelo processou.
 
 ### [`atualizar-harness`](../skills/harness/atualizar-harness/SKILL.md)
 

@@ -67,7 +67,7 @@ não registra executáveis no manifesto e não é executada pelo plugin. A valid
 recusando `bin/`, hooks e comandos executáveis na raiz.
 
 `retrospectiva` é a única skill com código: `history.py` mede o histórico de conversas do
-projeto. Ele só roda quando o agente o chama, lê os registros locais do Claude Code e do Codex,
+projeto e gera o relatório HTML, uma página sem dependências externas. Ele só roda quando o agente o chama, lê os registros locais do Claude Code e do Codex,
 grava apenas os arquivos de saída indicados e não acessa a rede. O pacote do CLI o leva como
 conteúdo da skill, sem executá-lo. `scripts/test_history.py` prova a coleta com conversas sintéticas.
 

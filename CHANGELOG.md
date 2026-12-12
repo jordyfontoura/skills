@@ -51,6 +51,12 @@ compatibilidade.
   distribuídos; as responsabilidades de mesmo nome continuam na política de modelos.
 - O CLI deixa de oferecer os papéis `planner` e `evaluator` e troca os cenários de
   instalação pelos do catálogo novo.
+- `retrospectiva` deixa de propor melhorias no harness e passa a montar um relatório de
+  observabilidade: uma página HTML com gráficos de onde o tempo foi, tokens por tipo, por
+  dia e por modelo, custo, ferramentas, erros e skills, e uma leitura do que os dados
+  mostram. O coletor passa a medir o tempo por atividade, atribuindo cada intervalo à
+  resposta do modelo ou ao resultado de ferramenta que termina nele, e deixa de contar como
+  trabalho a espera pelo usuário. Em `history.py render`, `--findings` dá lugar a `--notes`.
 
 ### Removido
 

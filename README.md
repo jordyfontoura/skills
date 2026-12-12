@@ -144,7 +144,7 @@ Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o ca
 | --- | --- |
 | `escrever-claro` | Explicar um assunto pelo padrão de explicação clara, em qualquer meio. |
 | `redigir` | Redigir e revisar textos, preservando fatos e voz. |
-| `retrospectiva` | Analisar o histórico de conversas do projeto e propor melhorias no harness, com relatório HTML. |
+| `retrospectiva` | Montar um relatório HTML visual do trabalho com agentes: tempo, tokens, modelos, custo e erros. |
 | `atualizar-harness` | Atualizar skills copiadas preservando adaptações locais. |
 
 O nome interno da coleção é harness; daí os nomes das skills de manutenção.

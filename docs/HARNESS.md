@@ -61,7 +61,7 @@ consultada em 04/11/2026, dá apoio delimitado: não demonstra que especificar a
 sempre superior nem que deva ser abandonado. O fluxo de referências e protótipo também não
 tem ganho medido aqui. Compare entregas equivalentes por tempo até a jornada funcionar,
 retrabalho posterior e fidelidade às referências antes de tirar conclusões.
-`retrospectiva` mede o histórico de conversas e ajuda nessa comparação.
+`retrospectiva` mede tempo, tokens e custo no histórico de conversas e ajuda nessa comparação.
 
 ### Cenários para conferir o fluxo
 
@@ -193,7 +193,7 @@ Fontes em `skills/harness/`.
 
 | Skill | Resultado |
 | --- | --- |
-| `retrospectiva` | Medir o histórico de conversas do projeto e propor melhorias no harness num relatório HTML. |
+| `retrospectiva` | Montar um relatório HTML visual do trabalho com agentes: tempo, tokens, modelos, custo e erros. |
 | `atualizar-harness` | Trazer atualizações da origem preservando adaptações locais. |
 
 O [padrão de explicação clara](../knowledge/writing/clear-explanation.md) reúne num só
