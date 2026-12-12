@@ -9,7 +9,7 @@ Este repositório contém procedimentos em Markdown e configurações opcionais 
 - `knowledge/` contém referências de domínio compartilhadas, catalogadas em `knowledge/README.md`.
   As skills mantêm procedimentos e políticas e declaram seus guias com links diretos.
 - `.agents/skills/<nome>/` e `.claude/skills/<nome>/` são cópias sem categorias para uso dos agentes.
-- `.agents/roles/` contém instruções canônicas de `planner`, `evaluator` e `representative`.
+- `.agents/roles/` contém as instruções canônicas do papel `representative`.
 - `knowledge/agents/model-selection.md` define perfis, seleção por papel e escadas e acompanha
   as skills que o usam. `docs/MODELS.md` explica a adoção. `.agents/models.md` é uma
   personalização opcional do projeto; TOML legado é preservado.
@@ -46,7 +46,7 @@ para os arquivos correspondentes no layout de uso; blocos de código e links ext
 O plugin completo e as cópias dos provedores usam a biblioteca `knowledge/` na raiz do
 repositório. Os links das cópias são ajustados sem gerar guias dentro das skills.
 Pelo CLI, as skills de Codex e Claude Code apontam para a mesma biblioteca na raiz do projeto,
-`knowledge/harness/`. A skill `consultar-conhecimento` é incluída quando uma seleção precisa
+`knowledge/harness/`. A skill `consultar` é incluída quando uma seleção precisa
 de guias e pode ser selecionada sozinha. Ela aponta para o índice, cujo fechamento de
 dependências disponibiliza todos os guias catalogados, com consulta seletiva durante a tarefa.
 Cada guia é editado apenas em `knowledge/` na origem e compartilhado pelos dois provedores.
@@ -86,8 +86,8 @@ canônico incluído no payload, sem uma segunda lista de suas descrições. Caso
 validador canônico. Esse helper é usado só na origem. O CLI não descobre modelos nem
 consulta provedores para verificar as preferências declaradas.
 
-O contexto de trabalho fica na conversa e nos documentos existentes. Uma especificação ou
-passagem de contexto em Markdown pode preservar tarefas longas; não há formato de registro,
+O contexto de trabalho fica na conversa e nos documentos existentes. Um registro de
+decisões em Markdown preserva tarefas longas entre sessões; não há formato obrigatório,
 serviço ou banco de tarefas obrigatório. O harness não instala hooks, gerencia sessões
 nem mantém processos em segundo plano.
 

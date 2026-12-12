@@ -17,7 +17,7 @@ Uso: npx @jordyfontoura/skills [init|list|status] [opções]
   --agents codex,claude-code   Agentes de destino
   --skills nome,outro         Skills escolhidas; all ou none
   --scenarios approval,...    Situações que geram recomendações (veja list)
-  --roles planner,evaluator   Papéis opcionais; all ou none
+  --roles representative      Papel opcional; all ou none
   --models                   Criar política neutra se não existir
   --neutral                  Em models init: criar política que herda o ambiente
   --config arquivo.json      Em models init: gerar a partir de uma política JSON v2
@@ -122,7 +122,7 @@ async function main() {
   const selected = selectSkills(skills, roles);
   let wantModels = Boolean(values.models);
   let modelsContent: string | undefined;
-  if (interactive && !values.models && (roles.length || selected.some(name => ['delegar', 'conselho', 'verificar-aceite'].includes(name)))) {
+  if (interactive && !values.models && (roles.length || selected.some(name => ['delegar', 'subir-regua', 'representante'].includes(name)))) {
     if (await modelsExist(root)) console.log('Política existente: preservado, não validado.');
     else {
       const option = await answer(p.select({ message: 'Criar uma política de modelos para delegações? (opcional)', showInstructions: false, options: [

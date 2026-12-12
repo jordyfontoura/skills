@@ -21,9 +21,9 @@ test('o CLI lista todo o catálogo e rejeita entradas inválidas sem criar arqui
   const root = project();
   const list = run(root, 'list');
   assert.equal(list.status, 0, list.stderr);
-  for (const name of ['implementar', 'andamento', 'planner', 'representative']) assert.ok(list.stdout.includes(name));
+  for (const name of ['prototipar', 'andamento', 'representative']) assert.ok(list.stdout.includes(name));
   for (const args of [[], ['init', '--yes'], ['init', '--agents', 'codex', '--skills', '../escape', '--yes'],
-    ['init', '--agents', 'other', '--skills', 'implementar', '--yes'], ['unknown']]) {
+    ['init', '--agents', 'other', '--skills', 'prototipar', '--yes'], ['unknown']]) {
     assert.notEqual(run(root, ...args).status, 0);
     assert.deepEqual(readdirSync(root), []);
   }
@@ -31,7 +31,7 @@ test('o CLI lista todo o catálogo e rejeita entradas inválidas sem criar arqui
 
 test('simulação e falta de confirmação não gravam nem criam o projeto', () => {
   const root = join(project(), 'novo');
-  const args = ['init', '--agents', 'codex,claude-code', '--skills', 'implementar'];
+  const args = ['init', '--agents', 'codex,claude-code', '--skills', 'prototipar'];
   const dry = run(root, ...args, '--dry-run');
   assert.equal(dry.status, 0, dry.stderr);
   assert.match(dry.stdout, /Simulação concluída/);
@@ -42,15 +42,15 @@ test('simulação e falta de confirmação não gravam nem criam o projeto', () 
 
 test('instala referências completas nos dois agentes, registra origem e é idempotente', () => {
   const root = project();
-  const args = ['init', '--agents', 'codex,claude-code', '--skills', 'implementar', '--yes'];
+  const args = ['init', '--agents', 'codex,claude-code', '--skills', 'criticar', '--yes'];
   const result = run(root, ...args);
   assert.equal(result.status, 0, result.stderr);
   for (const agent of ['.agents', '.claude']) {
-    const path = join(root, agent, 'skills/implementar');
+    const path = join(root, agent, 'skills/criticar');
     assert.ok(existsSync(join(path, 'SKILL.md')));
-    assert.ok(existsSync(join(path, 'testing.md')));
+    assert.ok(existsSync(join(path, 'interface.md')));
     assert.equal(existsSync(join(path, 'references/knowledge')), false);
-    assert.ok(existsSync(join(root, agent, 'skills/consultar-conhecimento/SKILL.md')));
+    assert.ok(existsSync(join(root, agent, 'skills/consultar/SKILL.md')));
     assert.ok(existsSync(join(root, 'knowledge/harness/ux/usability.md')));
     // Todos os links locais do pacote apontam para arquivos presentes.
     for (const name of files(path).filter(name => name.endsWith('.md'))) {
@@ -70,7 +70,7 @@ test('instala referências completas nos dois agentes, registra origem e é idem
   assert.match(receipt.source.sha, /^[a-f0-9]{40}$/);
   assert.equal(receipt.source.repository, 'https://github.com/jordyfontoura/skills');
   assert.match(receipt.files['knowledge/harness/ux/usability.md'], /^[a-f0-9]{64}$/);
-  assert.equal(receipt.files['.agents/skills/implementar/SKILL.md'], createHash('sha256').update(readFileSync(join(root, '.agents/skills/implementar/SKILL.md'))).digest('hex'));
+  assert.equal(receipt.files['.agents/skills/criticar/SKILL.md'], createHash('sha256').update(readFileSync(join(root, '.agents/skills/criticar/SKILL.md'))).digest('hex'));
   const before = files(root).map(name => [name, readFileSync(join(root, name), 'utf8')]);
   const repeated = run(root, ...args);
   assert.equal(repeated.status, 0, repeated.stderr);
@@ -80,10 +80,10 @@ test('instala referências completas nos dois agentes, registra origem e é idem
 
 test('conflitos impedem toda a instalação e preservam as adaptações', () => {
   const root = project();
-  mkdirSync(join(root, '.agents/skills/implementar'), { recursive: true });
-  const path = join(root, '.agents/skills/implementar/SKILL.md');
+  mkdirSync(join(root, '.agents/skills/prototipar'), { recursive: true });
+  const path = join(root, '.agents/skills/prototipar/SKILL.md');
   writeFileSync(path, 'Minha adaptação');
-  const result = run(root, 'init', '--agents', 'codex', '--skills', 'implementar,propor', '--yes');
+  const result = run(root, 'init', '--agents', 'codex', '--skills', 'prototipar,propor', '--yes');
   assert.notEqual(result.status, 0);
   assert.match(result.stdout, /conflito:/);
   assert.equal(readFileSync(path, 'utf8'), 'Minha adaptação');
@@ -98,11 +98,11 @@ test('papéis incluem apoio, modelos existentes são preservados e instruções 
   writeFileSync(join(root, 'AGENTS.md'), 'Minhas instruções');
   const result = run(root, 'init', '--agents', 'codex,claude-code', '--skills', 'none', '--roles', 'all', '--models', '--yes');
   assert.equal(result.status, 0, result.stderr);
-  for (const role of ['planner', 'evaluator', 'representative']) {
+  for (const role of ['representative']) {
     assert.ok(existsSync(join(root, `.codex/agents/${role}.toml`)));
     assert.ok(existsSync(join(root, `.claude/agents/${role}.md`)));
   }
-  for (const name of ['especificar', 'delegar', 'verificar-aceite', 'implementar']) assert.ok(existsSync(join(root, `.agents/skills/${name}/SKILL.md`)));
+  for (const name of ['representante', 'delegar']) assert.ok(existsSync(join(root, `.agents/skills/${name}/SKILL.md`)));
   assert.equal(readFileSync(join(root, '.agents/models.md'), 'utf8'), 'Minha política');
   assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), 'Minhas instruções');
   const empty = project();
@@ -115,16 +115,16 @@ test('papéis incluem apoio, modelos existentes são preservados e instruções 
 test('status identifica arquivos ausentes e alterados e preserva recibos anteriores em adoções parciais', () => {
   const root = project();
   assert.match(run(root, 'status').stdout, /Nenhuma instalação/);
-  assert.equal(run(root, 'init', '--agents', 'codex', '--scenarios', 'sessions', '--yes').status, 0);
+  assert.equal(run(root, 'init', '--agents', 'codex', '--scenarios', 'absence', '--yes').status, 0);
   const file = join(root, '.agents/skills/andamento/SKILL.md');
   writeFileSync(file, 'Adaptação');
-  unlinkSync(join(root, '.agents/skills/implementar/testing.md'));
+  unlinkSync(join(root, '.agents/skills/redigir/LICENSE-pstack.txt'));
   assert.equal(run(root, 'init', '--agents', 'codex', '--skills', 'propor', '--yes').status, 0);
   assert.equal(readdirSync(join(root, '.harness/receipts')).length, 2);
   const status = run(root, 'status');
   assert.equal(status.status, 0, status.stderr);
   assert.match(status.stdout, /alterado: .agents\/skills\/andamento\/SKILL.md/);
-  assert.match(status.stdout, /ausente: .agents\/skills\/implementar\/testing.md/);
+  assert.match(status.stdout, /ausente: .agents\/skills\/redigir\/LICENSE-pstack.txt/);
   assert.match(status.stdout, /íntegro: .agents\/skills\/propor\/SKILL.md/);
   assert.equal(readFileSync(file, 'utf8'), 'Adaptação');
 });
@@ -141,7 +141,7 @@ test('links simbólicos no destino são rejeitados antes da escrita', () => {
 
 test('uma mudança após a prévia não é sobrescrita e desfaz arquivos criados pela operação', async () => {
   const root = project();
-  const plan = await planInstall(root, { agents: ['codex'], skills: ['implementar'], roles: [], models: false });
+  const plan = await planInstall(root, { agents: ['codex'], skills: ['prototipar'], roles: [], models: false });
   const last = plan.entries.at(-1);
   const conflict = join(root, last.path);
   mkdirSync(dirname(conflict), { recursive: true });
@@ -162,7 +162,7 @@ test('o payload preserva o conteúdo das fontes e todas as recomendações exist
     if (path.endsWith('.md')) assert.equal(withoutDestinations(body), withoutDestinations(canonical), path);
     else assert.equal(body, canonical, path);
   }
-  for (const scenario of ['approval', 'sessions', 'reviews', 'decisions', 'acceptance', 'interface']) {
+  for (const scenario of ['approval', 'product', 'quality', 'absence', 'interface']) {
     const result = run(project(), 'init', '--agents', 'codex', '--scenarios', scenario, '--dry-run');
     assert.equal(result.status, 0, result.stderr);
   }

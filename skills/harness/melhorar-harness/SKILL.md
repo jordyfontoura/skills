@@ -73,8 +73,8 @@ navegação podem precisar de uma referência; erros mecânicos recorrentes, de 
 determinística; decisões de julgamento, de um padrão curto. Considere manter o estado atual
 e, quando houver indício de custo ou obsolescência, simplificar ou retirar um componente.
 
-Não proponha remover verificações úteis, provas, aceite independente ou perspectivas de
-`conselho` só para economizar. Economia não autoriza mudar escopo, modelo ou provedor
+Não proponha remover verificações úteis, provas, avaliação independente ou avaliadores de
+uma banca só para economizar. Economia não autoriza mudar escopo, modelo ou provedor
 escolhidos. Uma proposta não demonstra a melhoria: sem execuções comparadas, o ganho é hipótese.
 
 ## Entregar o relatório
@@ -108,7 +108,7 @@ principais em poucas linhas.
 
 Aplique mudanças já autorizadas; nas demais, aguarde a escolha do usuário. Falta de
 verificações é um achado, não autorização para alterar o harness. Não instale bloqueios
-automáticos. Use `configurar-harness` para configurar verificações no escopo autorizado.
+automáticos; configure verificações só no escopo autorizado.
 Se as skills vierem de um plugin, não edite o cache instalado, substituído a cada versão:
 proponha a mudança nas instruções do projeto ou, com autorização, uma issue ou PR na origem.
 

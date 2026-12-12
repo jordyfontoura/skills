@@ -36,11 +36,11 @@ projeto/
 │   ├── README.md
 │   ├── ux/
 │   └── accessibility/
-├── .agents/skills/consultar-conhecimento/SKILL.md
-└── .claude/skills/consultar-conhecimento/SKILL.md
+├── .agents/skills/consultar/SKILL.md
+└── .claude/skills/consultar/SKILL.md
 ```
 
-O CLI ajusta os links das skills para a biblioteca e inclui `consultar-conhecimento` quando
+O CLI ajusta os links das skills para a biblioteca e inclui `consultar` quando
 alguma skill escolhida usa guias. Você também pode escolher essa skill diretamente. Ela
 disponibiliza o índice e seus guias e orienta a localizar e ler somente o material pertinente.
 Ter a biblioteca instalada não significa carregar todos os textos em toda sessão.
@@ -51,7 +51,7 @@ O catálogo pode ser consultado sem instalar skills no projeto:
 
 ```bash
 npx @jordyfontoura/skills knowledge list
-npx @jordyfontoura/skills init --agents codex,claude-code --skills consultar-conhecimento --dry-run
+npx @jordyfontoura/skills init --agents codex,claude-code --skills consultar --dry-run
 ```
 
 Para usar o código local, execute `node cli/dist/index.js knowledge list` na raiz do
@@ -74,12 +74,12 @@ Escolha Codex, Claude Code ou ambos. Diretórios existentes sugerem os agentes, 
 escolha continua editável. Você pode receber recomendações por práticas, escolher no
 catálogo ou consultar as instruções do plugin completo.
 
-As recomendações começam com `implementar` e `redigir`, e acrescentam
-skills conforme suas escolhas: aprovação da abordagem, retomada entre sessões, PRs e revisão, pesquisa e requisitos, aceite independente e interfaces.
+As recomendações começam com `propor` e `redigir`, e acrescentam skills conforme suas
+escolhas: aprovação da abordagem, criação de um produto, avaliação com críticos
+independentes, trabalho durante sua ausência e interfaces.
 Você pode desmarcar qualquer recomendação na seleção final.
 
-Os papéis `planner`, `evaluator` e `representative` são opcionais. Cada papel acrescenta as
-skills de apoio necessárias, com aviso antes de instalar. Outras skills citadas são sugestões
+O papel `representative` é opcional e acrescenta as skills de apoio necessárias, com aviso antes de instalar. Outras skills citadas são sugestões
 e não entram automaticamente. Instalar um papel não autoriza delegação nem representação.
 
 O guia padrão de modelos e a escada de `subir-regua` acompanham automaticamente as skills
@@ -109,7 +109,7 @@ O configurador oferece três caminhos:
 
 - **Herdar o ambiente:** usa o mesmo exemplo neutro de `--models`.
 - **Modelo compartilhado:** define candidatos para um perfil base usado pelas sete responsabilidades.
-- **Por perfis:** separa trabalho simples, habitual e difícil, coordenação, aceite/conselho e
+- **Por perfis:** separa trabalho simples, habitual e difícil, coordenação, avaliação/conselho e
   representação. Você escolhe quais personalizar; os demais herdam o ambiente. A associação
   de cada responsabilidade ao perfil base pode ser revisada numa etapa opcional.
 
@@ -121,12 +121,12 @@ de Codex ou Claude Code nem verifica disponibilidade.
 No modo por perfis, `planner`, `implementer` e `reviewer` recebem mapas `simple`/`hard`;
 `default` continua sendo o perfil base escolhido. `evaluator`, `council` e `representative`
 não recebem esses mapas. Os perfis de representação e trabalho difícil são separados.
-Inicialmente o conselho usa o perfil de aceite; você pode mudar a associação opcionalmente.
+Inicialmente o conselho usa o perfil de avaliação; você pode mudar a associação opcionalmente.
 
 A política orienta novas delegações autorizadas. Ela não muda o modelo da conversa aberta,
 não autoriza delegação nem representação e não grava modelos nos arquivos nativos dos papéis.
 A validação é estrutural: não consulta contas, credenciais, disponibilidade ou esforços aceitos
-pelos provedores. Não é preciso ter instalado os três arquivos de papéis para configurar as
+pelos provedores. Não é preciso ter instalado o arquivo de papel para configurar as
 responsabilidades previstas na política.
 
 O CLI só cria arquivos ausentes. Um arquivo existente é preservado byte a byte, inclusive
@@ -175,9 +175,9 @@ Também é possível usar seleções explícitas:
 
 ```bash
 npx @jordyfontoura/skills list
-npx @jordyfontoura/skills init --agents codex,claude-code --skills implementar,propor --dry-run
-npx @jordyfontoura/skills init --agents codex --scenarios sessions,reviews --yes
-npx @jordyfontoura/skills init --agents codex --skills none --roles evaluator --models --yes
+npx @jordyfontoura/skills init --agents codex,claude-code --skills conceber,propor --dry-run
+npx @jordyfontoura/skills init --agents codex --scenarios product,quality --yes
+npx @jordyfontoura/skills init --agents codex --skills none --roles representative --models --yes
 npx @jordyfontoura/skills status
 ```
 

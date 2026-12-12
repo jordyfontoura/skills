@@ -7,11 +7,12 @@ inglês abaixo ajudam a reconhecer esses mesmos conceitos no código e nas ferra
 - **Harness**: conjunto de instruções, skills, papéis e orientações de verificação que guia
   o trabalho do agente.
 - **Skill**: procedimento reutilizável para uma situação definida, com um resultado esperado.
-- **Papel (role)**: responsabilidade específica de um agente, como planejar ou avaliar uma entrega.
-- **Especificação (spec)**: descrição do objetivo, escopo, comportamentos e contratos esperados,
-  com critérios observáveis. Descrever um comportamento não comprova que ele foi implementado.
-- **Plano de entrega (plan)**: abordagem técnica, tarefas, dependências e provas para realizar
-  uma mudança. Pode compartilhar um documento com a spec, mas tem finalidade diferente.
+- **Papel (role)**: responsabilidade específica de um agente, como avaliar uma entrega ou
+  decidir no lugar do usuário ausente.
+- **Definição (definition)**: página que diz para quem é o produto, qual problema resolve, o
+  que faz, o que fica de fora e qual é a maior dúvida. Abre o fluxo de `conceber`.
+- **Objetivo (goal)**: instrução de execução autônoma com resultado, referências, limites e
+  condição verificável de conclusão.
 - **Fonte oficial**: registro que o projeto adota para consultar requisitos, decisões ou estado
   efetivo. Uma cópia histórica não se torna vigente só por ter sido editada mais recentemente.
 - **Tarefa (task)**: parte delimitada do trabalho, com um resultado observável e um responsável
@@ -36,8 +37,13 @@ inglês abaixo ajudam a reconhecer esses mesmos conceitos no código e nas ferra
 - **Família (family)**: quem treinou o modelo, como Claude, GPT ou Gemini. O provedor que
   serve o modelo não muda a família.
 - **Avaliação (evaluation)**: verificação independente dos critérios de aceite pelos métodos combinados.
-- **Passagem de contexto (handoff)**: registro do estado atual, não do histórico, suficiente
-  para outra sessão retomar o trabalho na etapa correta, com o próximo passo e as provas que faltam.
+- **Registro de decisões (decision log)**: arquivo do projeto com as decisões e seus motivos,
+  as falhas, as tentativas que não deram certo e as pendências. É dele que outra sessão
+  retoma o trabalho; substitui a especificação e a passagem de contexto.
+- **Referência (reference)**: imagem, exemplo real, esboço ou exemplo de uso que mostra como
+  o produto deve ser. As referências finais aprovadas são o alvo da implementação e da crítica.
+- **Representante (representative)**: contexto separado que decide no lugar do usuário
+  ausente, dentro do que ele já disse, e cuja decisão fica registrada com essa autoria.
 - **Decisão (decision)**: escolha já estabelecida, com seu motivo e suas consequências.
 - **Alinhamento assíncrono**: conversa em que o agente prepara perguntas em arquivo, as pessoas
   respondem quando puderem e o agente processa as respostas em outra rodada.

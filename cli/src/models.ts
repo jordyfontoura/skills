@@ -9,7 +9,7 @@ import { applyPlan, planInstall } from './install.js';
 export const policyNotice = 'Esta política orienta delegações autorizadas. Não altera a conversa aberta nem autoriza delegação ou representação. IDs e esforços não foram verificados no provedor.';
 const labels: Record<string, string> = {
   simple: 'Trabalho simples', default: 'Trabalho habitual', hard: 'Trabalho difícil',
-  orchestrator: 'Coordenação', evaluator: 'Aceite independente e conselho', representative: 'Representação de decisões',
+  orchestrator: 'Coordenação', evaluator: 'Avaliação independente e conselho', representative: 'Representação de decisões',
 };
 const inherited = (): Candidate => ({ provider: 'inherit', model: 'inherit', effort: 'inherit' });
 export function createPolicy(layout: 'shared' | 'profiles'): PolicyV2 {

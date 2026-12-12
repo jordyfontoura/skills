@@ -4,7 +4,7 @@
 
 | Parte | Convenção |
 | --- | --- |
-| Identificador da skill e comando | Português, curto e em `kebab-case`, como `entrevistar-por-arquivo` e `escrever-objetivo`. |
+| Identificador da skill e comando | Português, curto e em `kebab-case`, como `subir-regua` e `escrever-objetivo`. |
 | Pasta da skill e campo `name` | Mesmo identificador; ASCII, sem acentos, espaços ou aliases. O nome continua único entre os grupos. |
 | Papéis, grupos, arquivos e símbolos de código | Identificadores em inglês; respeitar formatos e convenções da ferramenta. |
 | Título, descrição e instruções | Português brasileiro; o título explica a ação, como "Alinhar decisões". |
@@ -13,11 +13,11 @@
 | Comandos, APIs, variáveis, formatos e marcas | Preservar identificadores e sintaxe reais; explicar o significado em português quando útil. |
 
 Forme o identificador da skill com um verbo no infinitivo, derivado do título ou do
-[glossário](GLOSSARY.md), como `especificar` ("Especificar o trabalho") e `passar-contexto`
-("Passagem de contexto"). Acrescente um complemento quando o verbo sozinho for ambíguo, como
-`pesquisar-web` e `verificar-aceite`. Use substantivo só nas exceções listadas: `conselho` e
+[glossário](GLOSSARY.md), como `conceber` ("Conceber um produto") e `prototipar`
+("Prototipar uma questão"). Acrescente um complemento quando o verbo sozinho for ambíguo, como
+`escrever-objetivo` e `subir-regua`. Use substantivo só nas exceções listadas: `representante` e
 `andamento`. Escreva siglas em minúsculas, como `pr` num nome composto. Use um sufixo para uma variação
-com finalidade própria, como `entrevistar` e `entrevistar-por-arquivo`. Não mantenha aliases.
+com finalidade própria, como `melhorar-harness` e `atualizar-harness`. Não mantenha aliases.
 
 Desde a versão 0.2.0, os identificadores ficam em português. Assim o comando corresponde ao título
 e ao glossário, e a coleção deixa de colidir com comandos dos agentes, como `/review` do
@@ -35,9 +35,9 @@ um pedido explícito de outro idioma e a voz do texto que estiver sendo editado.
 
 Mantenha skills em `skills/<grupo>/<nome>/`, com grupos em inglês:
 
-- `development`: desenvolvimento, especificação, diagnóstico, revisão e aceite.
-- `productivity`: alinhamento, escrita, coordenação e passagem de contexto.
-- `harness`: configuração, melhoria e atualização desta coleção.
+- `development`: concepção, protótipo e crítica.
+- `productivity`: alinhamento, pesquisa, escrita, coordenação e avaliação em degraus.
+- `harness`: melhoria e atualização desta coleção.
 
 A categoria descreve a finalidade principal, sem duplicar skills que servem a mais de um grupo.
 Mudar uma skill de categoria não muda seu nome nem o comando. Preserve as cópias de uso em

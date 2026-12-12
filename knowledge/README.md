@@ -7,6 +7,9 @@ Requisitos, design systems e decisões específicos continuam no projeto de dest
 | Referência | Quando consultar |
 | --- | --- |
 | [Seleção de modelos](agents/model-selection.md) | Modelos por papel, esforço, alternativas e escada de `subir-regua`, com substituições locais opcionais. |
+| [Ferramentas CLI de apoio ao agente](agents/cli-tools.md) | Escolher uma CLI para buscar código, verificar interfaces, executar comandos ou tratar o GitHub. |
+| [Escolher provas úteis](engineering/proofs.md) | Método de prova por critério, ponto de verificação, regressões, ordem das verificações e leitura das saídas. |
+| [Construção de interfaces](ux/building-interfaces.md) | Direção, composição, estados e conferência ao implementar ou prototipar uma interface. |
 | [Fontes e referências do harness](references.md) | Conferir fontes, inspirações, versões e limites das adaptações. |
 | [Usabilidade, tarefas e fluxos](ux/usability.md) | Compreensão, navegação, aprendizagem e recuperação de erros em interfaces. |
 | [Hierarquia, estados, conteúdo e escolha](ux/states-and-content.md) | Composição, mensagens, interação, adaptação e padrões enganosos. |
@@ -47,6 +50,6 @@ das skills sem duplicar os guias. Na adoção manual, copie também a biblioteca
 do projeto de destino, preservando os caminhos e as adaptações existentes.
 
 Nas instalações pelo CLI, os mesmos guias ficam uma única vez em `knowledge/harness/`,
-na raiz do projeto, para Codex e Claude Code. A skill `consultar-conhecimento` e as demais
+na raiz do projeto, para Codex e Claude Code. A skill `consultar` e as demais
 skills instaladas apontam para essa biblioteca. O índice ajuda a escolher o que ler;
 instalar a biblioteca não obriga seu carregamento completo em cada sessão.

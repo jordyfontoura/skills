@@ -34,6 +34,7 @@ def main():
         "roles": {name: {"when": role["when"], "profile": "inherited"}
                   for name, role in template["roles"].items()}}
     files[".agents/models.md"] = serialize_markdown(neutral)
+    roles = sorted(path.stem for path in (root / ".agents/roles").glob("*.md"))
     skills = []
     sources = catalog(root)
     library = knowledge_catalog(root)
@@ -61,11 +62,11 @@ def main():
                "source": {"repository": "https://github.com/jordyfontoura/skills", "sha": sha,
                           "version": plugin["version"], "dirty": dirty, "contentHash": digest},
                "skills": skills, "knowledge": knowledge,
-               "roles": ["planner", "evaluator", "representative"], "files": files,
+               "roles": roles, "files": files,
                "modelTemplate": neutral}
     (package / "payload.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (package / "LICENSE").write_bytes((root / "LICENSE").read_bytes())
-    print(f"OK: pacote com {len(skills)} skills, 3 papéis e {len(files)} arquivos")
+    print(f"OK: pacote com {len(skills)} skills, {len(roles)} papéis e {len(files)} arquivos")
 
 
 if __name__ == "__main__":

@@ -21,6 +21,61 @@ compatibilidade.
 - `criticar` adota `7.00` como nota mínima de aprovação quando o pedido não combina um
   limiar, e `subir-regua` usa esse valor em vez de perguntar.
 
+### Adicionado
+
+- `conceber`: conduz a criação de um produto mostrando antes de construir. Passa por
+  definição, referências, protótipo, referências finais e um objetivo que implementa e
+  critica até o fim. O usuário aprova o fim de cada uma das cinco primeiras etapas; entre
+  implementar e criticar não há parada.
+- `representante`: resolve escolhas no lugar do usuário ausente, num contexto separado, e
+  registra cada decisão para revisão. Ações irreversíveis ou externas, mudanças no que o
+  usuário exigiu e esperas de `propor` continuam aguardando o usuário.
+- Guias de [provas](knowledge/engineering/proofs.md),
+  [construção de interfaces](knowledge/ux/building-interfaces.md) e
+  [ferramentas CLI](knowledge/agents/cli-tools.md) na biblioteca de conhecimento. Vêm dos
+  apoios das skills removidas e são consultados conforme a tarefa.
+
+### Alterado
+
+- O catálogo passa de 27 para 17 skills. Saem as que descreviam como fazer um trabalho que
+  os modelos atuais fazem sem instrução; ficam as que carregam preferências, limites de
+  autorização e a forma de avaliar. O fluxo com especificação dá lugar a referências,
+  protótipo e um registro de decisões, falhas e tentativas mantido no projeto. É uma
+  decisão do autor pela experiência de uso, sem comparação em execuções equivalentes.
+- `escrever-objetivo` vai de 62 para 44 linhas e passa a incluir a crítica do fim, com
+  limiar e escada, e o registro de decisões. `delegar` vai de 90 para 54 e deixa de
+  descrever a mecânica das políticas TOML, que continua no guia de modelos. `prototipar`
+  vai de 50 para 39 e pede que o experimento ataque a maior dúvida.
+- O papel `representative` é reescrito para o usuário ausente e passa a ser o contexto que
+  a skill `representante` consulta. Os papéis `planner` e `evaluator` deixam de ser
+  distribuídos; as responsabilidades de mesmo nome continuam na política de modelos.
+- O CLI deixa de oferecer os papéis `planner` e `evaluator` e troca os cenários de
+  instalação pelos do catálogo novo.
+
+### Removido
+
+Para quem usava estas skills: peça o trabalho direto, e use `conceber` para um produto
+novo, `criticar` com `subir-regua` para avaliar e melhorar, e o registro de decisões do
+projeto para retomar entre sessões.
+
+- `especificar` foi removida.
+- `implementar` foi removida.
+- `diagnosticar` foi removida.
+- `revisar` foi removida.
+- `tratar-revisao` foi removida.
+- `verificar-aceite` foi removida.
+- `integrar` foi removida.
+- `conselho` foi removida.
+- `passar-contexto` foi removida.
+- `entrevistar-por-arquivo` foi removida.
+- `conhecer-ferramentas` foi removida.
+- `configurar-harness` foi removida.
+
+### Renomeações
+
+- `pesquisar-web` passou a se chamar `pesquisar`.
+- `consultar-conhecimento` passou a se chamar `consultar`.
+
 ## [0.3.0] - 2026-11-21
 
 ### Alterado

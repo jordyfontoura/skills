@@ -34,7 +34,7 @@ SOFTWARE.
 
 ### Skills de Matt Pocock
 
-`esclarecer`, `diagnosticar`, `prototipar`, `melhorar-harness` e `entrevistar-por-arquivo` seguem ideias e a organização de skills de
+`esclarecer`, `prototipar` e `melhorar-harness` seguem ideias e a organização de skills de
 [mattpocock/skills](https://github.com/mattpocock/skills). O texto foi escrito de novo em
 português. Por cautela, o aviso da licença acompanha esta coleção.
 
@@ -66,8 +66,7 @@ SOFTWARE.
 
 Estas fontes inspiraram temas de skills, sem texto incluído:
 
-- `tratar-revisao` e `integrar`: [Superpowers](https://github.com/obra/superpowers), de Jesse Vincent (MIT).
-- Apoio `interface.md` de `implementar`: [frontend-design](https://github.com/anthropics/skills), da Anthropic (Apache-2.0).
+- Guia de construção de interfaces: [frontend-design](https://github.com/anthropics/skills), da Anthropic (Apache-2.0).
 - Guias de direção visual e movimento e sua integração às skills:
   [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/e59ff376a4),
   de Next Level Builder (MIT), e [Impeccable](https://github.com/pbakaus/impeccable/tree/d41d9860b0),

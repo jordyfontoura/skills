@@ -32,7 +32,7 @@ STALE_NAME_EXCEPTIONS = {
     # Nomes das skills de origem no pstack, preservados na atribuição.
     "THIRD_PARTY_NOTICES.md": ("das skills `unslop` e `technical-writing`",),
     # `council` aqui é a chave de papel `roles.council`, que continua em inglês.
-    "delegar/SKILL.md": ("`representative` ou `council`", "`evaluator` e `council`"),
+    "delegar/SKILL.md": ("`representative` ou `council`",),
     # O comando nativo do Claude Code que motivou a mudança de nomes.
     "docs/STANDARDS.md": ("`/review`",),
 }
