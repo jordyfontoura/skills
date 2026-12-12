@@ -4,20 +4,22 @@
 
 # Mais controle sobre o trabalho dos seus agentes
 
-Skills em português para alinhar decisões, orientar implementações e pedir provas do que foi
-feito. Para Claude Code e Codex, com 27 skills e 3 papéis que você pode usar ou adaptar.
+Skills em português para alinhar decisões, mostrar antes de construir e avaliar o que foi
+feito. Para Claude Code e Codex, com 17 skills e 1 papel que você pode usar ou adaptar.
 
-O padrão é implementar por entregas úteis, com planejamento proporcional à incerteza e ao
-risco. Uma spec é usada quando falta definição ou quando você a pede; não é etapa obrigatória
-de toda mudança. Veja o [fluxo, sua base e seus limites](docs/HARNESS.md#fluxo-de-trabalho).
+As skills dizem o que você espera e onde ficam os limites; não ensinam ao modelo o que ele
+já sabe fazer. Um produto novo passa por definição, referências e protótipo aprovados por
+você, em vez de uma especificação. Veja o
+[fluxo, sua base e seus limites](docs/HARNESS.md#fluxo-de-trabalho).
 
 **[Instalar](#instalar) · [Experimentar uma skill](#primeiro-uso) · [Ver exemplos](docs/EXAMPLES.md)**
 
 ## Quando usar
 
 - **Quer ver a abordagem antes de alterar?** `propor` orienta o agente a apresentar uma proposta e esperar seu aceite.
-- **Precisa conferir uma entrega?** `implementar` pede comandos e resultados observados; `verificar-aceite` confere os critérios de forma independente.
-- **Vai retomar em outra sessão?** `passar-contexto` preserva a próxima etapa e as provas pendentes; `andamento` resume o andamento.
+- **Vai criar um produto do zero?** `conceber` mostra definição, referências e protótipo antes de construir, com sua aprovação a cada etapa.
+- **Precisa avaliar uma entrega?** `criticar` dá nota com evidências; com `subir-regua`, uma banca de modelos de famílias diferentes precisa aprovar.
+- **Vai se ausentar?** `representante` resolve as escolhas que caberiam a você e registra cada uma; `andamento` resume o estado quando você voltar.
 
 É tudo Markdown, sem serviço em segundo plano. As skills não instalam hooks, não trocam o
 modelo da conversa nem autorizam delegação por conta própria. Seus testes continuam necessários.
@@ -68,21 +70,21 @@ O guia também explica como experimentar o código local.
 
 ## Primeiro uso
 
-Num repositório seu, peça uma mudança com resultado claro. `implementar` orienta o agente a
-ler as instruções, executar o trabalho autorizado e apresentar as verificações.
+Num repositório seu, descreva uma mudança e peça a abordagem antes de qualquer alteração.
+`propor` orienta o agente a investigar por leitura, apresentar a proposta e aguardar.
 
 **Claude Code**
 ```text
-/jordyfontoura-skills:implementar Exporte os resultados filtrados em CSV, com as mesmas colunas da tabela. Confira o arquivo gerado e não publique.
+/jordyfontoura-skills:propor Quero exportar os resultados filtrados em CSV, com as mesmas colunas da tabela. Mostre a abordagem antes de alterar arquivos.
 ```
 
 **Codex**
 ```text
-$jordyfontoura-skills:implementar Exporte os resultados filtrados em CSV, com as mesmas colunas da tabela. Confira o arquivo gerado e não publique.
+$jordyfontoura-skills:propor Quero exportar os resultados filtrados em CSV, com as mesmas colunas da tabela. Mostre a abordagem antes de alterar arquivos.
 ```
 
-Se quiser aprovar a abordagem antes das alterações, use `propor`: o agente apresenta a proposta
-e aguarda seu "pode fazer". Para outras situações, veja
+Com seu "pode fazer", o agente executa a proposta e relata as verificações. Para tirar um
+produto do zero, comece por `conceber`. Para outras situações, veja
 [quando usar cada skill e um pedido pronto para copiar](docs/EXAMPLES.md).
 
 ## Como chamar as skills
@@ -101,7 +103,7 @@ ficavam em inglês; a correspondência entre os nomes está no [CHANGELOG](CHANG
 Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o catálogo abaixo.
 
 <details>
-<summary>Ver as 27 skills</summary>
+<summary>Ver as 17 skills</summary>
 
 ### Entender e decidir
 
@@ -109,35 +111,32 @@ Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o ca
 | --- | --- |
 | `propor` | Avaliar uma abordagem antes de autorizar alterações. |
 | `entrevistar` | Resolver escolhas abertas pela conversa. |
-| `entrevistar-por-arquivo` | Responder perguntas em Markdown, em rodadas. |
 | `esclarecer` | Retomar uma explicação que ficou confusa. |
-| `pesquisar-web` | Buscar fontes na internet para fundamentar uma conclusão. |
-| `consultar-conhecimento` | Localizar e aplicar os guias pertinentes da biblioteca de conhecimento. |
-| `conselho` | Consultar perspectivas independentes sobre uma decisão. |
-| `prototipar` | Experimentar uma interação antes da implementação completa. |
-| `especificar` | Definir comportamentos, critérios e tarefas. |
-| `escrever-objetivo` | Preparar uma instrução de execução autônoma com limites claros. |
+| `pesquisar` | Buscar fontes na internet para fundamentar uma conclusão. |
+| `consultar` | Localizar e aplicar os guias pertinentes da biblioteca de conhecimento. |
 
-### Entregar e conferir
+### Criar um produto
 
 | Skill | Use para |
 | --- | --- |
-| `implementar` | Entregar e verificar o trabalho combinado. |
-| `diagnosticar` | Reproduzir uma falha e investigar sua causa. |
-| `revisar` | Analisar um diff fixo contra requisitos e padrões. |
-| `tratar-revisao` | Conferir feedback recebido e aplicar correções válidas. |
-| `subir-regua` | Melhorar em etapas, com avaliadores ou metas mais exigentes a cada aprovação. |
-| `verificar-aceite` | Conferir critérios de aceite de forma independente. |
-| `criticar` | Receber uma crítica especializada de um artefato ou experiência, individual ou com conselho. |
-| `integrar` | Integrar branches no destino autorizado e verificar o resultado. |
+| `conceber` | Criar um produto por definição, referências, protótipo e objetivo, aprovando cada etapa. |
+| `prototipar` | Experimentar uma interação antes da implementação completa. |
+| `escrever-objetivo` | Preparar uma instrução de execução autônoma com limites claros e crítica no fim. |
+
+### Avaliar e melhorar
+
+| Skill | Use para |
+| --- | --- |
+| `criticar` | Receber uma crítica especializada de um artefato ou experiência, com nota. |
+| `subir-regua` | Melhorar em degraus, com uma banca de famílias diferentes aprovando cada um. |
 
 ### Acompanhar e dividir o trabalho
 
 | Skill | Use para |
 | --- | --- |
 | `andamento` | Consultar andamento, pendências e bloqueios. |
-| `passar-contexto` | Deixar outra sessão pronta para continuar. |
 | `delegar` | Dividir trabalho autorizado e conferir o retorno. |
+| `representante` | Deixar alguém decidir por você enquanto está ausente, com registro. |
 
 ### Escrever e cuidar das ferramentas
 
@@ -145,10 +144,8 @@ Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o ca
 | --- | --- |
 | `escrever-claro` | Explicar um assunto pelo padrão de explicação clara, em qualquer meio. |
 | `redigir` | Redigir e revisar textos, preservando fatos e voz. |
-| `configurar-harness` | Configurar comandos e verificações para o projeto. |
-| `melhorar-harness` | Analisar o histórico de conversas do projeto e propor melhorias no harness, com relatório HTML. |
+| `retrospectiva` | Montar um relatório HTML visual do trabalho com agentes: tempo, tokens, modelos, custo e erros. |
 | `atualizar-harness` | Atualizar skills copiadas preservando adaptações locais. |
-| `conhecer-ferramentas` | Entender e preparar ferramentas de linha de comando, quando autorizado. |
 
 O nome interno da coleção é harness; daí os nomes das skills de manutenção.
 
@@ -168,7 +165,7 @@ remoção de seis skills, que ainda aparecem nele.
 ## Para ir além
 
 - **Exemplos:** [quando e como usar cada skill](docs/EXAMPLES.md).
-- **Papéis e modelos:** `planner` planeja, `evaluator` confere e `representative` decide nos limites da autonomia autorizada. Veja o [fluxograma](docs/MODEL-FLOW.md) e a [política de modelos](docs/MODELS.md).
+- **Papel e modelos:** `representative` decide no lugar do usuário ausente, nos limites autorizados; a política de modelos define quem avalia e com qual esforço. Veja o [fluxograma](docs/MODEL-FLOW.md) e a [política de modelos](docs/MODELS.md).
 - **Uso pelas instruções do projeto:** acrescente o [bloco para AGENTS.md ou CLAUDE.md](docs/ADOPTING.md#bloco-para-agentsmd-ou-claudemd).
 - **Referência e manutenção:** [HARNESS.md](docs/HARNESS.md) e [guia de adoção](docs/ADOPTING.md), incluindo custo de contexto e cópia editável.
 

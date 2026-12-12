@@ -3,6 +3,7 @@
 from pathlib import Path
 import re
 import tomllib
+from markdown_policy import parse_markdown
 
 
 TARGET_FIELDS = {"provider", "model", "effort"}
@@ -103,8 +104,22 @@ def ladders(value):
         if not isinstance(stages, list) or not stages:
             raise ValueError(f"{location}.stages: deve conter uma lista não vazia")
         seen = set()
+        numbered = [isinstance(stage, dict) and "stage" in stage for stage in stages]
+        if any(numbered) and not all(numbered):
+            raise ValueError(f"{location}.stages: informe stage em todos os avaliadores ou em nenhum")
+        last = 0
         for index, stage in enumerate(stages):
-            item = target(stage, f"{location}.stages[{index}]", concrete=True)
+            at = f"{location}.stages[{index}]"
+            fields(stage, TARGET_FIELDS | {"stage", "family"}, TARGET_FIELDS, at)
+            item = target({k: stage[k] for k in TARGET_FIELDS}, at, concrete=True)
+            if "family" in stage:
+                identifier(stage["family"], f"{at}.family")
+            if "stage" in stage:
+                # Avaliadores seguidos com o mesmo número formam a banca de um degrau.
+                number = stage["stage"]
+                if type(number) is not int or number not in (last, last + 1) or number < 1:
+                    raise ValueError(f"{at}.stage: os degraus começam em 1 e são consecutivos")
+                last = number
             identity = tuple(item[k] for k in sorted(TARGET_FIELDS))
             if identity in seen:
                 raise ValueError(f"{location}.stages: etapa repetida")
@@ -152,7 +167,9 @@ def validate_profiles(policy, required_roles):
 
 
 def load_policy(path, required_roles=()):
-    policy = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    policy = parse_markdown(text) if path.suffix == ".md" else tomllib.loads(text)
     return validate_policy(policy, required_roles)
 
 
@@ -183,14 +200,25 @@ def resolve_policy(policy, role, complexity="default"):
 
 
 def resolve_ladder(policy, name):
-    """Retorna as etapas em ordem; o limite ausente fica None para a skill aplicar seu padrão."""
+    """Retorna os degraus em ordem, cada um com sua banca; o limite ausente fica None."""
     validate_policy(policy)
     ladder = policy.get("ladders", {}).get(name)
     if ladder is None:
         raise ValueError(f"Escada sem configuração: {name}")
+    stages = []
+    for index, stage in enumerate(ladder["stages"], 1):
+        # Uma escada antiga, sem `stage`, tem um avaliador por degrau.
+        if stage.get("stage", index) > len(stages):
+            stages.append([])
+        stages[-1].append({k: v for k, v in stage.items() if k != "stage"})
     return {
         "ladder": name,
         "when": ladder["when"],
         "max_cycles": ladder.get("max_cycles"),
-        "stages": [dict(stage) for stage in ladder["stages"]],
+        "stages": stages,
     }
+
+
+def families(panel):
+    """Famílias declaradas na banca de um degrau; avaliador sem família não conta."""
+    return {evaluator["family"] for evaluator in panel if "family" in evaluator}

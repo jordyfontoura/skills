@@ -112,7 +112,7 @@ class KnowledgeTests(unittest.TestCase):
     def test_real_ui_consumers_have_relocatable_links(self):
         # Check the actual distribution, including its own support files, outside its layout.
         sources = catalog(ROOT)
-        consumers = {name: sources[name] for name in ("criticar", "implementar", "prototipar")}
+        consumers = {name: sources[name] for name in ("criticar", "prototipar")}
         for name, source in consumers.items():
             expected = {"references.md", "ux/usability.md", "ux/states-and-content.md",
                         "ux/visual-direction.md", "ux/motion.md",
@@ -177,7 +177,7 @@ class KnowledgeTests(unittest.TestCase):
     def test_full_plugin_sources_resolve_after_relocation(self):
         plugin = self.root / "plugin-cache/arbitrary-version"
         shutil.copytree(ROOT / "knowledge", plugin / "knowledge")
-        for name in ("criticar", "implementar", "prototipar"):
+        for name in ("criticar", "prototipar"):
             source = ROOT / "skills/development" / name
             shutil.copytree(source, plugin / "skills/development" / name)
         for path in plugin.rglob("*.md"):

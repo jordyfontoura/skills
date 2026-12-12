@@ -10,6 +10,30 @@ const workspace = fileURLToPath(new URL('../../work/cli-knowledge-tests/', impor
 mkdirSync(workspace, { recursive: true });
 const project = () => mkdtempSync(join(workspace, 'project-'));
 const run = (root, ...args) => spawnSync(process.execPath, [cli, ...args, '--dir', root], { encoding: 'utf8' });
+
+test('uma skill avulsa leva modelos e escada sem exigir política local em nenhum agente', () => {
+  for (const agent of ['codex', 'claude-code']) for (const skill of ['delegar', 'subir-regua']) {
+    const root = project();
+    const result = run(root, 'init', '--agents', agent, '--skills', skill, '--yes');
+    assert.equal(result.status, 0, result.stderr);
+    const directory = agent === 'codex' ? '.agents' : '.claude';
+    const content = readFileSync(join(root, directory, 'skills', skill, 'SKILL.md'), 'utf8');
+    assert.match(content, /\.\.\/\.\.\/\.\.\/knowledge\/harness\/agents\/model-selection.md/);
+    const guide = readFileSync(join(root, 'knowledge/harness/agents/model-selection.md'), 'utf8');
+    assert.match(guide, /\| default \| 1 \| codex \| gpt-6.1-sol \| medium \|/);
+    const stages = [...guide.matchAll(/\| padrao \|[^\n]+?\| 3 \| (\d) \| (\w+) \| (\w+) \| ([\w.-]+) \| (\w+) \|/g)];
+    assert.deepEqual(stages.map(m => m.slice(1)), [
+      ['1', 'gpt', 'codex', 'gpt-6-luna', 'xhigh'], ['1', 'claude', 'claudeAgent', 'claude-haiku-5-5', 'xhigh'],
+      ['2', 'gpt', 'codex', 'gpt-6.1-terra', 'low'], ['2', 'claude', 'claudeAgent', 'claude-sonnet-5-5', 'low'],
+      ['3', 'gpt', 'codex', 'gpt-6.1-sol', 'medium'], ['3', 'claude', 'claudeAgent', 'claude-opus-5-5', 'medium'],
+      ['3', 'gemini', 'antigravity', 'gemini-4-hydrogen', 'low'],
+      ['4', 'gpt', 'codex', 'gpt-6.2-astra', 'low'], ['4', 'claude', 'claudeAgent', 'claude-fable-5-2', 'medium'],
+      ['4', 'gemini', 'antigravity', 'gemini-4-neon', 'medium'],
+    ]);
+    for (const extension of ['md', 'toml']) assert.equal(existsSync(join(root, `.agents/models.${extension}`)), false);
+    checkLinks(root);
+  }
+});
 function markdownFiles(root) {
   return readdirSync(root, { recursive: true }).filter(name => name.endsWith('.md')).map(name => join(root, name));
 }
@@ -48,7 +72,7 @@ test('todas as skills dos dois agentes usam somente a biblioteca compartilhada c
     assert.ok(existsSync(join(root, agent, 'skills/redigir/LICENSE-pstack.txt')));
   }
   for (const agent of ['.agents', '.claude']) {
-    const content = readFileSync(join(root, agent, 'skills/consultar-conhecimento/SKILL.md'), 'utf8');
+    const content = readFileSync(join(root, agent, 'skills/consultar/SKILL.md'), 'utf8');
     assert.match(content, /\.\.\/\.\.\/\.\.\/knowledge\/harness\/README.md/);
   }
   const guides = markdownFiles(fileURLToPath(new URL('../../knowledge/', import.meta.url))).length - 1;
@@ -60,7 +84,7 @@ test('somente Claude instala a biblioteca na raiz e não cria pastas de skills d
   const root = project();
   const result = run(root, 'init', '--agents', 'claude-code', '--skills', 'criticar,prototipar', '--yes');
   assert.equal(result.status, 0, result.stderr);
-  assert.ok(existsSync(join(root, '.claude/skills/consultar-conhecimento/SKILL.md')));
+  assert.ok(existsSync(join(root, '.claude/skills/consultar/SKILL.md')));
   assert.equal(existsSync(join(root, '.agents')), false);
   assert.ok(existsSync(join(root, 'knowledge/harness/README.md')));
   checkLinks(root);
@@ -71,15 +95,15 @@ test('a biblioteca só entra quando necessária e knowledge list não altera o p
   const listed = run(root, 'knowledge', 'list');
   assert.equal(listed.status, 0, listed.stderr);
   assert.match(listed.stdout, /knowledge\/harness\/ux\/usability.md/);
-  assert.match(listed.stdout, /consultar-conhecimento/);
+  assert.match(listed.stdout, /consultar/);
   assert.deepEqual(readdirSync(root), []);
-  const dry = run(root, 'init', '--agents', 'codex', '--skills', 'consultar-conhecimento', '--dry-run');
+  const dry = run(root, 'init', '--agents', 'codex', '--skills', 'consultar', '--dry-run');
   assert.equal(dry.status, 0, dry.stderr);
   assert.match(dry.stdout, /knowledge\/harness\/README.md/);
   assert.deepEqual(readdirSync(root), []);
   assert.equal(run(root, 'init', '--agents', 'codex', '--skills', 'propor', '--yes').status, 0);
   assert.equal(existsSync(join(root, 'knowledge')), false);
-  assert.equal(existsSync(join(root, '.agents/skills/consultar-conhecimento')), false);
+  assert.equal(existsSync(join(root, '.agents/skills/consultar')), false);
 });
 
 test('adotar outro agente reutiliza os mesmos guias e preserva conhecimento próprio', () => {
@@ -87,7 +111,7 @@ test('adotar outro agente reutiliza os mesmos guias e preserva conhecimento pró
   mkdirSync(join(root, 'knowledge'));
   writeFileSync(join(root, 'knowledge/README.md'), 'Índice do meu projeto');
   writeFileSync(join(root, 'knowledge/decisions.md'), 'Decisões locais');
-  assert.equal(run(root, 'init', '--agents', 'codex', '--skills', 'implementar', '--yes').status, 0);
+  assert.equal(run(root, 'init', '--agents', 'codex', '--skills', 'prototipar', '--yes').status, 0);
   const guide = join(root, 'knowledge/harness/ux/usability.md');
   const original = readFileSync(guide);
   const result = run(root, 'init', '--agents', 'claude-code', '--skills', 'criticar', '--yes');
@@ -100,7 +124,7 @@ test('adotar outro agente reutiliza os mesmos guias e preserva conhecimento pró
 
 test('conflito em guia interrompe a instalação inteira e status informa alterações e ausências', () => {
   const root = project();
-  assert.equal(run(root, 'init', '--agents', 'codex', '--skills', 'implementar', '--yes').status, 0);
+  assert.equal(run(root, 'init', '--agents', 'codex', '--skills', 'prototipar', '--yes').status, 0);
   const guide = join(root, 'knowledge/harness/ux/usability.md');
   writeFileSync(guide, 'Minha adaptação');
   const result = run(root, 'init', '--agents', 'claude-code', '--skills', 'criticar', '--yes');
@@ -117,7 +141,7 @@ test('conflito em guia interrompe a instalação inteira e status informa altera
 
 test('consulta avulsa disponibiliza o índice completo e seus guias', () => {
   const root = project();
-  const result = run(root, 'init', '--agents', 'codex', '--skills', 'consultar-conhecimento', '--yes');
+  const result = run(root, 'init', '--agents', 'codex', '--skills', 'consultar', '--yes');
   assert.equal(result.status, 0, result.stderr);
   assert.equal(readdirSync(join(root, '.agents/skills')).length, 1);
   checkLinks(root);
@@ -127,7 +151,7 @@ test('links simbólicos na pasta knowledge são recusados antes da instalação'
   const root = project();
   const outside = project();
   symlinkSync(outside, join(root, 'knowledge'), process.platform === 'win32' ? 'junction' : 'dir');
-  const result = run(root, 'init', '--agents', 'codex', '--skills', 'consultar-conhecimento', '--yes');
+  const result = run(root, 'init', '--agents', 'codex', '--skills', 'consultar', '--yes');
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Link simbólico/);
   assert.deepEqual(readdirSync(outside), []);

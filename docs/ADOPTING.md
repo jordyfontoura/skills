@@ -15,9 +15,9 @@ papéis opcionais e mostra os arquivos antes da instalação. Execute
 
 ## Plugin
 
-Os comandos estão no [README](../README.md#instalar). O plugin traz as 27 skills; no Claude Code,
-também os papéis `planner`, `evaluator` e `representative`. O Codex não recebe papéis por plugin:
-copie os arquivos de [.codex/agents/](../.codex/agents/) para a pasta `.codex/agents/` do projeto.
+Os comandos estão no [README](../README.md#instalar). O plugin traz as 17 skills; no Claude Code,
+também o papel `representative`. O Codex não recebe papéis por plugin:
+copie o arquivo de [.codex/agents/](../.codex/agents/) para a pasta `.codex/agents/` do projeto.
 
 Dentro de uma sessão do Claude Code, a instalação também pode ser feita com
 `/plugin marketplace add jordyfontoura/skills` e
@@ -45,20 +45,17 @@ Adapte o texto às regras do seu projeto. As skills funcionam sem ele quando cha
 
 - Quando eu pedir `propor` ou pedir para explicar antes de agir, apresente a abordagem e
   aguarde minha aprovação.
-- Com requisitos claros, implemente por entregas úteis, com plano curto quando necessário.
-- Use `entrevistar` para escolhas abertas de escopo ou design e `especificar` para definir
-  comportamentos, contratos ou dependências ainda incertos, ou quando eu pedir uma spec.
-  Preserve definições existentes; tamanho do trabalho não exige especificação por si só.
-- Use `implementar` para entregar partes pequenas e verificáveis; relate os comandos executados
-  e os resultados observados. Prova ausente continua ausente.
-- Use `revisar` para analisar diffs contra requisitos e riscos aplicáveis, sem transformar
-  melhorias opcionais em bloqueios. Use `verificar-aceite` quando houver aceite independente exigido.
+- Com requisitos claros, implemente direto, por entregas úteis. Relate os comandos
+  executados e os resultados observados; código lido não prova funcionamento.
+- Para um produto ou funcionalidade substancial, use `conceber`: definição, referências,
+  protótipo e referências finais, com minha aprovação ao fim de cada etapa.
+- Documente no projeto as decisões com seu motivo, as falhas, as tentativas que não deram
+  certo e o que ficou pendente. Outra sessão retoma por esse registro.
+- Para avaliar, use `criticar`; para melhorar até aprovar, `criticar` com `subir-regua`.
 - Delegue apenas divisões autorizadas com ganho concreto; ter um papel não obriga uma consulta.
-- Localize por busca (`rg -n`) e leia o trecho; não releia inteira uma saída já salva.
-  Requisitos e critérios continuam lidos por inteiro na revisão e no aceite.
-- Repita as provas afetadas por mudanças e preserve as ainda válidas. Uma pendência bloqueia
-  seu trabalho dependente; ordens e portões explícitos continuam valendo.
-- Use `andamento` para consultas de andamento e `passar-contexto` quando outra sessão for retomar.
+- Depois de duas correções sem resolver o mesmo defeito, pare de remendar e reproduza a causa.
+- Não force push, não use `--no-verify` e não enfraqueça uma verificação para passar.
+- Use `andamento` para consultas de andamento.
 - Aplique `redigir` ao escrever documentos, títulos, descrições e mensagens.
 - Explorar não autoriza implementar, e uma pergunta não conta como aprovação.
 ```
@@ -76,14 +73,14 @@ Publicar na origem não atualiza as cópias instaladas nos seus projetos.
    do projeto: as skills apontam para essa pasta compartilhada. Confira conflitos antes de
    copiar sobre arquivos existentes. Outras skills são citadas pelo nome; copie também as
    necessárias ao fluxo pedido.
-2. Se quiser os papéis, copie [.claude/agents/](../.claude/agents/) e
+2. Se quiser o papel do representante, copie [.claude/agents/](../.claude/agents/) e
    [.codex/agents/](../.codex/agents/) para as pastas correspondentes.
 3. Acrescente o bloco acima às instruções do projeto. Preserve os comandos e as convenções
    que já existem.
-4. Se quiser escolher modelos por papel, copie
-   [.agents/models.example.toml](../.agents/models.example.toml) como `.agents/models.toml`
-   e ajuste. Sem esse arquivo, as skills usam o modelo do ambiente. O [guia](MODELS.md)
-   explica o formato.
+4. Copie o [guia de modelos](../knowledge/agents/model-selection.md) com as skills que
+   o consultam. Ele traz modelos por papel e a escada de `subir-regua`; não exige arquivo
+   local. Para personalizar, use `.agents/models.md` ou instruções explícitas do projeto.
+   O [guia de adoção da política](MODELS.md) explica a precedência e a compatibilidade com TOML.
 5. `esclarecer` usa o glossário do projeto quando ele existe. Você pode partir do
    [glossário desta coleção](GLOSSARY.md).
 6. Registre na documentação de manutenção do projeto a origem, o canal ou referência fixa,
@@ -95,7 +92,6 @@ de jordyfontoura/skills, preservando nossas adaptações.` Nas próximas atualiz
 mantém o canal registrado. Para voltar ao canal estável, peça explicitamente `main`; confira
 as mudanças que essa troca pode retirar. Uma versão específica pedida prevalece sobre o canal.
 
-Use `configurar-harness` apenas se quiser que o agente configure comandos e verificações do projeto.
 As cópias manuais dispensam instalador. O CLI opcional exige Node.js e npm, sem conta,
 serviço ou processo em segundo plano para usar o conteúdo instalado.
 
@@ -109,7 +105,7 @@ Na adoção manual, copie essa biblioteca uma única vez para os dois agentes. C
 
 Pelo CLI, os guias ficam em uma única biblioteca `knowledge/harness/` na raiz do projeto,
 compartilhada por Codex e Claude Code. As skills são instaladas com links ajustados para
-essa pasta. `consultar-conhecimento` é incluída quando a seleção usa os guias e pode ser
+essa pasta. `consultar` é incluída quando a seleção usa os guias e pode ser
 instalada diretamente para disponibilizar a biblioteca. Seu índice permite localizar o
 material pertinente, sem exigir a leitura de todos os guias.
 

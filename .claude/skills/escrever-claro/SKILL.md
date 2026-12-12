@@ -10,7 +10,7 @@ Leia o [padrão de explicação clara](../../../knowledge/writing/clear-explanat
 aplique-o ao que foi pedido. O padrão vale para o conteúdo, qualquer que seja o meio.
 Num pedido como "monte um HTML explicando como a reflexão da luz funciona", ele orienta
 a ordem da explicação, os termos, os exemplos e as figuras; o restante do pedido continua
-sendo executado pelo procedimento adequado, como `implementar` ou `prototipar`.
+sendo executado normalmente, com `prototipar` quando for um experimento.
 
 Antes de escrever, identifique o leitor e o que ele precisa entender ou decidir. Sem essa
 informação, deduza pelo pedido e pelo contexto; pergunte apenas quando a resposta mudar

@@ -9,10 +9,10 @@ Este repositório contém procedimentos em Markdown e configurações opcionais 
 - `knowledge/` contém referências de domínio compartilhadas, catalogadas em `knowledge/README.md`.
   As skills mantêm procedimentos e políticas e declaram seus guias com links diretos.
 - `.agents/skills/<nome>/` e `.claude/skills/<nome>/` são cópias sem categorias para uso dos agentes.
-- `.agents/roles/` contém instruções canônicas de `planner`, `evaluator` e `representative`.
-- `.agents/models.toml` define perfis e seleção por papel e complexidade; `docs/MODELS.md`
-  explica a versão 2 e a compatibilidade com a versão 1. `.agents/models.example.toml` é o
-  ponto de partida neutro para quem adota.
+- `.agents/roles/` contém as instruções canônicas do papel `representative`.
+- `knowledge/agents/model-selection.md` define perfis, seleção por papel e escadas e acompanha
+  as skills que o usam. `docs/MODELS.md` explica a adoção. `.agents/models.md` é uma
+  personalização opcional do projeto; TOML legado é preservado.
 - `.claude/agents/` adapta os papéis canônicos ao Claude Code.
 - `.codex/agents/` contém papéis em TOML para Codex. O Codex lê as cópias em `.agents/skills/`.
 - `.claude-plugin/plugin.json` descreve o plugin `jordyfontoura-skills`, com os grupos de
@@ -46,7 +46,7 @@ para os arquivos correspondentes no layout de uso; blocos de código e links ext
 O plugin completo e as cópias dos provedores usam a biblioteca `knowledge/` na raiz do
 repositório. Os links das cópias são ajustados sem gerar guias dentro das skills.
 Pelo CLI, as skills de Codex e Claude Code apontam para a mesma biblioteca na raiz do projeto,
-`knowledge/harness/`. A skill `consultar-conhecimento` é incluída quando uma seleção precisa
+`knowledge/harness/`. A skill `consultar` é incluída quando uma seleção precisa
 de guias e pode ser selecionada sozinha. Ela aponta para o índice, cujo fechamento de
 dependências disponibiliza todos os guias catalogados, com consulta seletiva durante a tarefa.
 Cada guia é editado apenas em `knowledge/` na origem e compartilhado pelos dois provedores.
@@ -66,8 +66,8 @@ Como o marketplace aponta para a raiz, o cache do plugin pode conter a pasta `cl
 não registra executáveis no manifesto e não é executada pelo plugin. A validação continua
 recusando `bin/`, hooks e comandos executáveis na raiz.
 
-`melhorar-harness` é a única skill com código: `history.py` mede o histórico de conversas do
-projeto. Ele só roda quando o agente o chama, lê os registros locais do Claude Code e do Codex,
+`retrospectiva` é a única skill com código: `history.py` mede o histórico de conversas do
+projeto e gera o relatório HTML, uma página sem dependências externas. Ele só roda quando o agente o chama, lê os registros locais do Claude Code e do Codex,
 grava apenas os arquivos de saída indicados e não acessa a rede. O pacote do CLI o leva como
 conteúdo da skill, sem executá-lo. `scripts/test_history.py` prova a coleta com conversas sintéticas.
 
@@ -78,16 +78,16 @@ identifica alterações e ausências sem rede; a mesclagem continua na skill `at
 Isso inclui os guias compartilhados. O CLI preserva os outros caminhos de `knowledge/` e
 não converte nem remove automaticamente cópias de instalações anteriores.
 
-`cli/src/policy.ts` valida dados de políticas v2 e serializa TOML sem ler ou reescrever
-políticas existentes. O configurador usa as responsabilidades do exemplo neutro incluído
-no payload, sem uma segunda lista de suas descrições. Casos em
+`cli/src/policy.ts` valida dados de políticas v2 e serializa tabelas Markdown sem ler ou
+reescrever políticas existentes. O configurador usa responsabilidades derivadas do guia
+canônico incluído no payload, sem uma segunda lista de suas descrições. Casos em
 `cli/test/fixtures/policy-cases.json` são compartilhados com os testes Python;
-`scripts/check_cli_policy.py` comprova que o TOML gerado preserva os dados e é aceito pelo
+`scripts/check_cli_policy.py` comprova que o Markdown gerado preserva os dados e é aceito pelo
 validador canônico. Esse helper é usado só na origem. O CLI não descobre modelos nem
 consulta provedores para verificar as preferências declaradas.
 
-O contexto de trabalho fica na conversa e nos documentos existentes. Uma especificação ou
-passagem de contexto em Markdown pode preservar tarefas longas; não há formato de registro,
+O contexto de trabalho fica na conversa e nos documentos existentes. Um registro de
+decisões em Markdown preserva tarefas longas entre sessões; não há formato obrigatório,
 serviço ou banco de tarefas obrigatório. O harness não instala hooks, gerencia sessões
 nem mantém processos em segundo plano.
 

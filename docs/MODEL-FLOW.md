@@ -4,23 +4,23 @@ A responsabilidade define **quem faz o quê**. O perfil indica **quais modelos t
 A complexidade pode mudar o perfil quando existe um vínculo explícito na configuração.
 
 Este guia explica a política atual deste repositório, em
-[`.agents/models.toml`](../.agents/models.toml), versão 2. Ela orienta novas consultas ou
+[`knowledge/agents/model-selection.md`](../knowledge/agents/model-selection.md). Ela orienta novas consultas ou
 delegações autorizadas; não inicia agentes nem troca o modelo da conversa aberta.
 
 ## O que cada nome significa
 
 | Conceito | Exemplo | O que representa |
 | --- | --- | --- |
-| Skill | `especificar` | O procedimento a seguir para uma situação. |
-| Papel (`role`) | `planner` | A responsabilidade de quem faz o trabalho. |
+| Skill | `delegar` | O procedimento a seguir para uma situação. |
+| Papel (`role`) | `reviewer` | A responsabilidade de quem faz o trabalho. |
 | Complexidade | `simple`, `default`, `hard` | A classificação do trabalho, pelo escopo e pela consequência do erro. |
 | Perfil (`profile`) | `hard` | Uma lista ordenada de candidatos configurados no projeto. |
 | Modelo | `claude-opus-5-5` | O modelo que a ferramenta é solicitada a executar. |
 | Esforço (`effort`) | `medium`, `high` | Uma configuração de raciocínio aceita pela ferramenta. |
 
-Por exemplo: **numa consulta autorizada, `especificar` orienta o `planner`, cujo perfil base
-é `default`; uma escolha difícil classificada como `hard` usa Claude Opus 5.5/high.**
-Planejar na conversa não exige uma consulta nem altera o modelo atual.
+Por exemplo: **numa consulta autorizada a um `reviewer`, cujo perfil base é `default`, um
+diff difícil classificado como `hard` usa Claude Opus 5.5/high.** Revisar na conversa não
+exige uma consulta nem altera o modelo atual.
 
 `hard` e `high` são coisas diferentes. O primeiro pode classificar o trabalho ou nomear um
 perfil; o segundo é um valor de esforço. Classificar uma tarefa como `hard` só muda sua
@@ -38,10 +38,9 @@ seleção se o papel tiver um mapa para esse nível.
 | `representative` | Escolher entre alternativas dentro de uma autonomia autorizada. | `representative` | Não aceita mapa. |
 | `roles.council` | Reunir pareceres independentes sobre uma decisão ou proposta. | `evaluator` | Não aceita mapa. |
 
-Esses sete nomes são responsabilidades na política. A coleção distribui arquivos de papel
-próprios para [planner](../.agents/roles/planner.md),
-[evaluator](../.agents/roles/evaluator.md) e
-[representative](../.agents/roles/representative.md). Uma entrada em `roles` não cria,
+Esses sete nomes são responsabilidades na política. A coleção distribui arquivo de papel
+só para [representative](../.agents/roles/representative.md), consultado pela skill
+`representante`. Uma entrada em `roles` não cria,
 por si só, um tipo de agente na ferramenta.
 
 ## Fluxograma da seleção
@@ -87,7 +86,7 @@ Se o usuário exigiu um modelo e ele não pode executar, outra opção precisa e
 | Resolver uma escolha autorizada durante um goal. | `representative` + `default` | `representative` | Claude Opus 5.5, `high`. |
 
 São preferências configuradas, não provas de disponibilidade ou de execução. A lista completa
-de candidatos e alternativas está em [MODELS.md](MODELS.md#configuração-pessoal).
+de candidatos e alternativas está em [guia de seleção de modelos](../knowledge/agents/model-selection.md#perfis).
 
 ## Por que o representante tem um perfil separado?
 
@@ -97,8 +96,8 @@ representante nem o avaliador. Já `roles.council` usa o perfil `evaluator`: alt
 
 O representante recebe opções, evidências e preferências e devolve uma decisão em leitura.
 Quem coordena registra a autoria da decisão e continua o trabalho permitido. Ele não amplia
-o objetivo nem assume escolhas reservadas ao usuário; uma espera pedida por `propor`
-continua valendo, salvo delegação explícita daquela aprovação.
+o objetivo nem assume escolhas reservadas ao usuário: ações irreversíveis ou externas e
+uma espera pedida por `propor` continuam aguardando o usuário.
 
 Para alterar a política ou entender os formatos, consulte [MODELS.md](MODELS.md).
 Para escolher uma skill pelo problema que quer resolver, veja os [exemplos de uso](EXAMPLES.md).
