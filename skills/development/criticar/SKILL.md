@@ -82,7 +82,8 @@ nota alta não compensa uma exigência descumprida. As duas casas são formato, 
 estatística: declare cobertura e incerteza. Em exame parcial, a nota vale para a parte
 examinada; sem material suficiente, declare a crítica não realizada em vez de dar nota.
 Nota de qualidade e severidade são medidas distintas, e a severidade de UI continua de 0 a 4.
-Não crie um limiar de aprovação por conta própria.
+Sem limiar combinado, a nota mínima de aprovação é `7.00` na escala de 0 a 10, exigida em
+cada item da cobertura; em outra escala, pergunte pelo limiar.
 
 A crítica não edita o produto. Um ciclo de correção só prossegue com a implementação e as
 novas avaliações autorizadas. Antes da primeira rodada, fixe critérios, limiar eventual, regra
@@ -104,8 +105,8 @@ Responda em português, salvo pedido diferente, com:
 - achados por prioridade, com evidências;
 - o que preservar, e as divergências deliberadas e sugestões de direção, separadas dos achados;
 - cobertura, limites e provas recomendadas;
-- nota geral e notas por categoria pertinentes, com justificativas. A conclusão pelo limiar
-  só existe quando ele foi combinado.
+- nota geral e notas por categoria pertinentes, com justificativas, e a conclusão frente ao
+  limiar combinado ou, sem ele, a `7.00`.
 
 Num painel, preserve divergências e autoria dos achados. Sem problema relevante, diga isso
 com a cobertura examinada.

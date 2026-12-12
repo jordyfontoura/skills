@@ -145,9 +145,10 @@ O crítico não escreve código; quem implementa confere os achados e repete as 
 
 ### [`subir-regua`](../skills/productivity/subir-regua/SKILL.md)
 
-Quando você quer melhorar algo em etapas, passando a avaliadores ou metas mais exigentes a
-cada aprovação. A skill combinada define como avaliar; sem sequência no pedido, o modo usa
-a escada `padrao` da política de modelos.
+Quando você quer melhorar algo em degraus, passando a bancas mais exigentes a cada aprovação.
+Cada banca reúne avaliadores de pelo menos duas famílias de modelo, e a régua só sobe quando
+todos aprovam a mesma versão. A skill combinada define como avaliar; sem sequência no
+pedido, o modo usa a escada `padrao` da política de modelos, e sem limiar, `7.00`.
 
 > Melhore o UX/UI com $criticar no modo $subir-regua até 9.00 em todas as telas, desktop e mobile. Repense textos, componentes e posições quando necessário.
 

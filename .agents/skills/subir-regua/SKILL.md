@@ -1,93 +1,98 @@
 ---
 name: subir-regua
-description: Conduz uma melhoria em etapas. Cada etapa repete avaliar e corrigir até cumprir o critério de um avaliador; depois, o próximo avaliador, de outra família ou com meta mais alta, examina a versão inteira. Use quando o usuário pedir `subir-regua` ou o modo `$subir-regua` junto de outra skill. Não autoriza alterações por si.
+description: Conduz uma melhoria em degraus. Em cada degrau, uma banca de avaliadores de famílias diferentes examina a mesma versão; os achados são corrigidos em lote e a régua só sobe quando todos aprovam. Use quando o usuário pedir `subir-regua` ou o modo `$subir-regua` junto de outra skill. Não autoriza alterações por si.
 license: Apache-2.0
 ---
 
 # Subir a régua
 
 Este modo organiza a progressão; a skill combinada define como avaliar. Com `criticar`, cada
-avaliação segue a crítica e suas notas; com `redigir`, a revisão de texto; com
-`revisar`, um diff; com um benchmark ou teste, a medida combinada. Sem skill nem medida
-indicadas, derive o método do pedido e declare-o antes da primeira etapa.
+avaliação segue a crítica e suas notas; com `redigir`, a revisão de texto; com um benchmark
+ou teste, a medida combinada. Sem skill nem medida indicadas, derive o método do pedido e
+declare-o antes do primeiro degrau.
 
-A ideia é a da subida de encosta (hill climbing): partir da versão atual, aceitar apenas mudanças
-que não pioram e, ao atingir o critério de uma etapa, submeter o resultado a uma régua mais
-alta. A régua sobe por **troca de avaliador**, como outra família de modelos, ou por **meta
-mais alta**, como p95 abaixo de 200 ms e depois de 100 ms.
+A ideia é a da subida de encosta: partir da versão atual, aceitar só mudanças que não pioram
+e, quando a banca de um degrau aprova, submeter o resultado a uma banca mais exigente.
 
 ## Fixar o combinado antes da primeira rodada
 
 Registre na conversa, sem reabrir decisões já tomadas:
 
 - **Objeto e versão inicial:** o que melhorar, com versão recuperável, como um commit.
-- **O que preservar:** comportamento, decisões, identidade e restrições que nenhuma etapa muda.
-- **Cobertura:** telas, viewports, estados, fluxos, seções ou cenários avaliados em toda etapa.
-- **Critério de cada etapa:** por exemplo, `9.00` ou mais em **cada** tela, sem violar pisos
-  obrigatórios. Média alta não compensa um item reprovado. Sem limiar combinado, pergunte;
-  não crie um por conta própria.
-- **Escada:** a sequência de etapas, cada uma com avaliador e critério.
-- **Limite de ciclos por etapa:** o do pedido; senão, `max_cycles` da escada; senão, 3.
-  O pedido pode fixar limites diferentes para etapas específicas.
+- **O que preservar:** comportamento, decisões, identidade e restrições que nenhum degrau muda.
+- **Cobertura:** telas, viewports, estados, fluxos, seções ou cenários avaliados em todo degrau.
+- **Critério:** o limiar do pedido. Sem ele, com `criticar`, nota `7.00` ou mais de **cada**
+  avaliador em **cada** item da cobertura, sem violar pisos obrigatórios. Média alta não
+  compensa um item reprovado. Para outra medida sem limiar combinado, pergunte.
+- **Escada:** a sequência de degraus, cada um com sua banca.
+- **Mínimo de famílias por banca:** o do pedido; senão, 2. Família é quem treinou o modelo,
+  não o provedor que o serve.
+- **Limite de ciclos por degrau:** o do pedido; senão, o da escada; senão, 3.
 - **Autorização:** "melhore" ou "ajuste" autoriza o ciclo de alterações dentro do escopo.
-  Pedir apenas avaliação autoriza só as consultas; sem correções, cada etapa termina no
-  primeiro relato. Invocar este modo autoriza as consultas aos avaliadores da escada, mas
-  não outras delegações, publicações ou mudanças fora do objeto.
+  Pedir apenas avaliação autoriza só as consultas; sem correções, cada degrau termina no
+  primeiro relato. Invocar este modo autoriza as consultas às bancas da escada, mas não
+  outras delegações, publicações ou mudanças fora do objeto.
 
 ### Escolher a escada
 
 Consulte o [guia de seleção de modelos](../../../knowledge/agents/model-selection.md), que acompanha esta skill.
-Use a sequência do pedido; depois a escada nomeada, considerando substituições locais;
-sem nome, use a escada `padrao` do guia. Não exija TOML local para usar essa sequência.
-Cada etapa declara provedor, modelo e esforço. Sem fonte aplicável, informe a lacuna e
-pergunte pela sequência, sem criar uma escada de uma etapa com o modelo atual.
+Use a sequência do pedido; depois a escada nomeada, considerando substituições locais; sem
+nome, use a escada `padrao` do guia. Sem fonte aplicável, informe a lacuna e pergunte pela
+sequência, sem criar uma escada com o modelo atual.
 
-As etapas são uma sequência, não alternativas por indisponibilidade. Não aplique os
-`candidates` dos perfis a uma etapa. Confira a disponibilidade real de modelo e esforço
-antes de começar; se uma etapa não puder executar como pedida, ela fica pendente e a escada
-para nela, salvo nova decisão do usuário.
+Os degraus são uma sequência, e os avaliadores de um degrau trabalham juntos: nenhum é
+alternativa do outro. Confira a disponibilidade real de modelo e esforço antes de começar.
+Se faltar um avaliador e os demais ainda cobrirem o mínimo de famílias, o degrau roda e o
+relato registra a falta. Abaixo do mínimo, o degrau fica pendente e a escada para nele,
+salvo nova decisão do usuário. Não troque avaliadores por conta própria.
 
 ## Executar um ciclo
 
-1. **Avaliar em contexto novo.** Use `delegar` com o modelo e o esforço da etapa. Entregue
-   objeto e versão, critérios, cobertura, decisões, descartes e achados anteriores com seu
-   estado: resolvido, persistente ou rejeitado com motivo. Não entregue notas anteriores,
-   a expectativa de aprovação nem a defesa de quem implementou.
-2. **Conferir os achados.** Quem implementa usa `tratar-revisao`. Um achado sem evidência
-   suficiente pode ser rejeitado com motivo registrado; as sugestões são meios a conferir.
-3. **Corrigir por prioridade** com `implementar` e repetir as provas afetadas, inclusive as
-   de itens já aprovados.
+1. **Avaliar com a banca inteira.** Use `delegar` para consultar cada avaliador em contexto
+   novo, em paralelo, com o modelo e o esforço do degrau. Todos recebem o mesmo objeto e
+   versão, critérios, cobertura, decisões, descartes e achados anteriores com seu estado:
+   resolvido, persistente ou rejeitado com motivo. Ninguém recebe notas anteriores, o
+   parecer dos colegas, a expectativa de aprovação nem a defesa de quem implementou.
+2. **Reunir e conferir os achados.** Junte os achados de toda a banca antes de mexer em
+   qualquer coisa. Cada achado é uma alegação a conferir contra o objeto; um achado sem
+   evidência suficiente pode ser rejeitado com o motivo registrado. As sugestões são meios,
+   não requisitos.
+3. **Corrigir em lote.** Trate todos os achados válidos que fizerem sentido, por prioridade,
+   e repita as provas afetadas, inclusive as de itens já aprovados. Só então peça nova
+   avaliação: não reavalie a cada correção.
 4. **Decidir a referência.** A nova versão substitui a referência apenas se não houver
    regressão: defeito novo em item aprovado, prova objetiva falhando ou violação do que
    deveria ser preservado. Pequena variação de nota não é melhora nem regressão. Se houver
    regressão, recupere a referência anterior e tente outra correção.
-5. **Reavaliar a nova versão** com o mesmo avaliador, em outro contexto novo. Não repita a
-   avaliação de uma mesma versão para obter nota melhor.
+5. **Reavaliar a nova versão**, em contextos novos. Quem reprovou avalia de novo. Quem já
+   tinha aprovado uma versão anterior só precisa avaliar a candidata que os demais
+   aprovaram. Não repita a avaliação de uma mesma versão para obter nota melhor.
 
-Quem implementa não avalia o próprio trabalho como etapa. Quando avaliador e implementador
-forem da mesma família de modelos, a etapa ocorre como pedida, mas o relato registra que a
-independência é mais fraca.
+O degrau está cumprido quando todos os avaliadores da banca aprovaram **a mesma versão**.
 
-## Avançar entre etapas
+Quem implementa não avalia o próprio trabalho. Quando um avaliador for da mesma família de
+quem implementou, o relato registra que a independência dele é mais fraca.
 
-Quando o critério da etapa for cumprido em toda a cobertura, a versão aprovada vira referência
-e a próxima etapa avalia **tudo** desde o início, sem herdar a aprovação anterior. Achados
-rejeitados seguem como descartes registrados, e o novo avaliador pode contestá-los com
-evidência nova.
+## Avançar entre degraus
 
-Se uma etapa só não passa por causa de um achado rejeitado, apresente a divergência ao
-usuário em vez de continuar o ciclo. Não baixe o limiar, não troque o avaliador e não pule
-etapas para obter aprovação.
+A versão aprovada vira referência, e a banca seguinte avalia **tudo** desde o início, sem
+herdar a aprovação anterior. Achados rejeitados seguem como descartes registrados, e a nova
+banca pode contestá-los com evidência nova.
+
+Se um degrau só não passa por causa de um achado rejeitado, ou porque os avaliadores se
+contradizem, apresente a divergência ao usuário em vez de continuar o ciclo. Não baixe o
+limiar, não troque avaliadores e não pule degraus para obter aprovação.
 
 ## Parar
 
 Encerre com um destes estados:
 
-- **Concluída:** a última etapa cumpriu o critério.
-- **Limite atingido:** a etapa esgotou seus ciclos. A escada para nela, com a meta pendente.
-- **Estagnação:** duas correções sem resolver o mesmo defeito, ou sua recorrência. Use
-  `diagnosticar` antes de nova tentativa, dentro do limite restante.
-- **Etapa pendente:** modelo, esforço, acesso ou decisão indisponível. Continue apenas o
+- **Concluída:** a última banca cumpriu o critério.
+- **Limite atingido:** o degrau esgotou seus ciclos. A escada para nele, com a meta pendente.
+- **Estagnação:** duas correções sem resolver o mesmo defeito, ou sua recorrência. Pare de
+  remendar: reproduza o defeito e encontre a causa antes de nova tentativa, dentro do
+  limite restante.
+- **Degrau pendente:** modelo, esforço, acesso ou decisão indisponível. Continue apenas o
   trabalho independente autorizado.
 - **Interrompida:** o usuário mudou ou encerrou o pedido.
 
@@ -95,11 +100,12 @@ A última versão não é automaticamente a melhor; entregue a última referênc
 
 ## Relatar
 
-Mantenha um registro na conversa; para execuções longas, use `passar-contexto`. Uma linha
-por ciclo indica etapa, modelo e esforço pedidos e observados, versão avaliada, notas ou
-medidas, achados resolvidos, abertos e rejeitados, e a decisão sobre a referência.
+Mantenha um registro na conversa; em execuções longas, use o registro de decisões do
+projeto. Uma linha por ciclo indica degrau, avaliadores com modelo e esforço pedidos e
+observados, versão avaliada, notas ou medidas de cada um, achados resolvidos, abertos e
+rejeitados, e a decisão sobre a referência.
 
-No fim, informe o estado de parada, a referência entregue, as notas por etapa, a cobertura,
-os avisos de independência e as provas ausentes. Notas de modelos diferentes não formam uma
-série comparável. Uma nota que sobe não comprova melhora por si: recomende teste com
-pessoas ou `verificar-aceite` quando a decisão depender disso.
+No fim, informe o estado de parada, a referência entregue, as notas por degrau e por
+avaliador, a cobertura, os avaliadores ausentes, os avisos de independência e as provas
+ausentes. Notas de modelos diferentes não formam uma série comparável. Uma nota que sobe
+não comprova melhora por si: recomende teste com pessoas quando a decisão depender disso.

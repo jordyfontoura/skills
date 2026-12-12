@@ -153,6 +153,8 @@ Arquivos `.env` não são aceitos como configuração. Exemplo de JSON, com IDs 
 ```
 
 O objeto também pode trazer a seção opcional `ladders`, com as escadas de `subir-regua`.
+Cada avaliador de `stages` aceita `stage`, o número do degrau, e `family`; avaliadores
+seguidos com o mesmo `stage` formam a banca.
 O formato está no [guia de modelos](../docs/MODELS.md#escadas-de-subir-regua); as perguntas
 interativas não criam escadas.
 

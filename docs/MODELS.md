@@ -24,8 +24,13 @@ sem criar outra política concorrente. Não há migração automática.
 ## Escadas de `subir-regua`
 
 A sequência padrão está somente no guia. Cada linha declara escada, finalidade, limite de
-ciclos, etapa, provedor, modelo e esforço. Uma etapa indisponível interrompe a sequência;
-alternativas de perfis não substituem etapas. O critério de aprovação vem do pedido.
+ciclos, etapa, família, provedor, modelo e esforço. As linhas com a mesma etapa formam a
+banca do degrau: todos avaliam a mesma versão, e a régua só sobe quando todos aprovam.
+Família é quem treinou o modelo, não o provedor que o serve. Cada banca da escada distribuída
+tem avaliadores de pelo menos duas famílias, e `check.py` recusa menos que isso. Sem um
+avaliador, o degrau roda se os demais ainda cobrirem o mínimo; abaixo dele, a sequência para.
+Alternativas de perfis não substituem avaliadores. O critério de aprovação vem do pedido;
+sem ele, `subir-regua` com `criticar` usa `7.00`.
 Uma política personalizada gerada com `--config` pode incluir `ladders`; as perguntas
 interativas configuram papéis e perfis, sem criar uma escada local.
 
@@ -34,7 +39,10 @@ interativas configuram papéis e perfis, sem criar uma escada local.
 Novas políticas usam o contrato v2: `profiles` com `candidates` ordenados e `roles` com
 `when`, `profile` e mapa opcional `complexity.simple`/`complexity.hard`. `default` usa o
 perfil base; `evaluator`, `roles.council` e `representative` não aceitam mapas. A seção opcional
-`ladders` contém `when`, `stages` e `max_cycles` opcional. Etapas exigem IDs concretos.
+`ladders` contém `when`, `stages` e `max_cycles` opcional. Cada item de `stages` é um
+avaliador com IDs concretos e os campos opcionais `stage`, o número do degrau, e `family`.
+Itens seguidos com o mesmo `stage` formam uma banca. Uma escada antiga, sem `stage`,
+continua válida e tem um avaliador por degrau.
 O guia explica as colunas Markdown correspondentes. Campos desconhecidos, referências
 inexistentes, listas vazias, duplicações e herança incompatível continuam sendo erros.
 

@@ -7,7 +7,7 @@ import re
 HEADERS = {
     "Perfis": ["Perfil", "Ordem", "Provedor", "Modelo", "Esforço"],
     "Papéis": ["Papel", "Quando usar", "Perfil", "Mapa", "Simple", "Hard"],
-    "Escadas": ["Escada", "Quando usar", "Ciclos", "Etapa", "Provedor", "Modelo", "Esforço"],
+    "Escadas": ["Escada", "Quando usar", "Ciclos", "Etapa", "Família", "Provedor", "Modelo", "Esforço"],
 }
 
 
@@ -27,7 +27,9 @@ def serialize_markdown(policy):
                                role.get("complexity", {}).get("hard", "-")])
     for name, ladder in policy.get("ladders", {}).items():
         for order, stage in enumerate(ladder["stages"], 1):
-            rows["Escadas"].append([name, ladder["when"], ladder.get("max_cycles", "-"), order,
+            # Sem `stage`, a escada antiga tem um avaliador por etapa, na ordem da lista.
+            rows["Escadas"].append([name, ladder["when"], ladder.get("max_cycles", "-"),
+                                   stage.get("stage", order), stage.get("family", "-"),
                                    *(stage[k] for k in ("provider", "model", "effort"))])
     lines = ["# Seleção de modelos", ""]
     for name, header in HEADERS.items():
@@ -91,16 +93,26 @@ def parse_markdown(text):
                 role["complexity"] = complexity
             policy["roles"][name] = role
         else:
-            name, when, cycles, order, provider, model, effort = row
+            name, when, cycles, order, family, provider, model, effort = row
             ladder = policy.setdefault("ladders", {}).setdefault(name, dict(when=when, stages=[]))
-            if when != ladder["when"] or order != str(len(ladder["stages"]) + 1):
+            # Linhas seguidas com a mesma etapa formam a banca daquele degrau.
+            last = ladder["stages"][-1]["stage"] if ladder["stages"] else 0
+            if when != ladder["when"] or order not in (str(last), str(last + 1)) or order == "0":
                 raise ValueError(f"{name}: etapas inconsistentes")
             limit = None if cycles == "-" else int(cycles)
             if ladder["stages"] and limit != ladder.get("max_cycles"):
                 raise ValueError(f"{name}: ciclos inconsistentes")
             if limit is not None:
                 ladder["max_cycles"] = limit
-            ladder["stages"].append(dict(provider=provider, model=model, effort=effort))
+            stage = dict(stage=int(order), provider=provider, model=model, effort=effort)
+            if family != "-":
+                stage["family"] = family
+            ladder["stages"].append(stage)
+    for ladder in policy.get("ladders", {}).values():
+        # Com um avaliador por degrau, a ordem da lista já diz o degrau: é a forma antiga.
+        if len({stage["stage"] for stage in ladder["stages"]}) == len(ladder["stages"]):
+            for stage in ladder["stages"]:
+                del stage["stage"]
     if not {"Perfis", "Papéis"} <= seen:
         raise ValueError("Política Markdown exige Perfis e Papéis")
     if section in HEADERS and not separator_seen:

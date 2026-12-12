@@ -10,6 +10,16 @@ compatibilidade.
 - Política de modelos por papel e escada de `subir-regua` em Markdown, distribuída com
   as skills em `knowledge`, sem exigir TOML local. O CLI cria personalizações Markdown
   e preserva políticas TOML antigas; validadores e testes conferem as tabelas e a distribuição.
+- `subir-regua` passa a usar uma banca por degrau: avaliadores de pelo menos duas famílias
+  de modelo examinam a mesma versão, os achados de todos são corrigidos em lote antes de
+  nova avaliação, e a régua só sobe quando todos aprovam a mesma versão. A escada `padrao`
+  passa de cinco degraus com um avaliador para quatro degraus com bancas e inclui modelos
+  Gemini pelo Antigravity. A tabela de escadas ganha a coluna Família e aceita várias
+  linhas por etapa; `check.py` recusa bancas com menos de duas famílias no guia distribuído.
+  Escadas antigas, com um avaliador por etapa, continuam válidas. Não houve comparação em
+  execuções equivalentes.
+- `criticar` adota `7.00` como nota mínima de aprovação quando o pedido não combina um
+  limiar, e `subir-regua` usa esse valor em vez de perguntar.
 
 ## [0.3.0] - 2026-11-21
 

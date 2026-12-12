@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import unittest
 
-from model_policy import load_policy, resolve_ladder, resolve_policy, validate_policy
+from model_policy import families, load_policy, resolve_ladder, resolve_policy, validate_policy
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,15 +139,49 @@ class ProfilePolicyTests(unittest.TestCase):
     def test_personal_ladder_keeps_stage_order_and_limit(self):
         ladder = resolve_ladder(self.policy, "padrao")
         self.assertEqual(ladder["max_cycles"], 3)
-        self.assertEqual([(s["model"], s["effort"]) for s in ladder["stages"]], [
-            ("gpt-6-luna", "xhigh"), ("claude-haiku-5-5", "xhigh"), ("gpt-6.1-sol", "medium"),
-            ("claude-opus-5-5", "medium"), ("claude-fable-5-2", "medium")])
-        for stage in ladder["stages"]:
-            self.assertEqual(stage["provider"], "codex" if stage["model"].startswith("gpt-") else "claudeAgent")
+        self.assertEqual([[(e["family"], e["model"], e["effort"]) for e in panel]
+                          for panel in ladder["stages"]], [
+            [("gpt", "gpt-6-luna", "xhigh"), ("claude", "claude-haiku-5-5", "xhigh")],
+            [("gpt", "gpt-6.1-terra", "low"), ("claude", "claude-sonnet-5-5", "low")],
+            [("gpt", "gpt-6.1-sol", "medium"), ("claude", "claude-opus-5-5", "medium"),
+             ("gemini", "gemini-4-hydrogen", "low")],
+            [("gpt", "gpt-6.2-astra", "low"), ("claude", "claude-fable-5-2", "medium"),
+             ("gemini", "gemini-4-neon", "medium")],
+        ])
+        providers = {"gpt": "codex", "claude": "claudeAgent", "gemini": "antigravity"}
+        for panel in ladder["stages"]:
+            self.assertGreaterEqual(len(families(panel)), 2)
+            for evaluator in panel:
+                self.assertEqual(evaluator["provider"], providers[evaluator["family"]])
+                self.assertNotIn("stage", evaluator)
+
+    def test_legacy_ladder_has_one_evaluator_per_stage(self):
+        legacy = copy.deepcopy(self.policy)
+        legacy["ladders"]["padrao"]["stages"] = [
+            {"provider": "codex", "model": "gpt-6-luna", "effort": "xhigh"},
+            {"provider": "claudeAgent", "model": "claude-haiku-5-5", "effort": "xhigh"}]
+        panels = resolve_ladder(legacy, "padrao")["stages"]
+        self.assertEqual([[e["model"] for e in panel] for panel in panels],
+                         [["gpt-6-luna"], ["claude-haiku-5-5"]])
+        self.assertEqual(families(panels[0]), set())
+
+    def test_ladder_panels_reject_inconsistent_stages(self):
+        cases = {
+            "todos os avaliadores ou em nenhum": lambda s: s[0].pop("stage"),
+            "consecutivos": lambda s: s[-1].update(stage=6),
+            "começam em 1": lambda s: [e.update(stage=e["stage"] + 1) for e in s],
+            "nome inválido": lambda s: s[0].update(family="GPT 6"),
+            "campos desconhecidos": lambda s: s[0].update(weight=2),
+        }
+        for message, change in cases.items():
+            policy = copy.deepcopy(self.policy)
+            change(policy["ladders"]["padrao"]["stages"])
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                validate_policy(policy)
 
     def test_ladders_are_optional_and_isolated(self):
         ladder = resolve_ladder(self.policy, "padrao")
-        ladder["stages"][0]["effort"] = "low"
+        ladder["stages"][0][0]["effort"] = "low"
         self.assertEqual(self.policy["ladders"]["padrao"]["stages"][0]["effort"], "xhigh")
         without = copy.deepcopy(self.policy)
         del without["ladders"]["padrao"]["max_cycles"]

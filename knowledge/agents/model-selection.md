@@ -44,10 +44,15 @@ e modelo/esforço pedidos versus observados. Dados não expostos pela ferramenta
 ## Usar uma escada
 
 Use a sequência explícita do pedido; depois a escada nomeada, resolvida pela precedência
-acima; sem nome, use `padrao`. As etapas são sequenciais: não são alternativas.
-Confira os modelos e esforços antes de começar. Uma etapa indisponível fica pendente;
-não substitua, pule ou reduza a escada. O limiar de aprovação vem do pedido, nunca desta tabela.
-O limite de ciclos vem do pedido, depois da coluna Ciclos; sem ambos, use 3 por etapa.
+acima; sem nome, use `padrao`. Os degraus são sequenciais: não são alternativas.
+As linhas com a mesma Etapa formam a banca do degrau: todos avaliam a mesma versão, e a
+régua só sobe quando todos aprovam. Família é quem treinou o modelo, não o provedor que o
+serve. Cada banca precisa de avaliadores de pelo menos duas famílias, salvo outro mínimo no
+pedido. Confira modelos e esforços antes de começar. Sem um avaliador, o degrau roda se os
+demais ainda cobrirem o mínimo de famílias, e o relato registra a falta; abaixo do mínimo,
+o degrau fica pendente. Não substitua avaliadores, não pule nem reduza a escada.
+O limiar de aprovação vem do pedido ou do padrão de `subir-regua`, nunca desta tabela.
+O limite de ciclos vem do pedido, depois da coluna Ciclos; sem ambos, use 3 por degrau.
 A ordem é uma preferência do usuário, não uma classificação comprovada de qualidade.
 
 ## Formato e personalização
@@ -60,7 +65,8 @@ nem migra TOML automaticamente. Um arquivo local parcial substitui somente entra
 uma entrada inválida é erro, não um motivo para aplicar silenciosamente o padrão.
 
 As tabelas também são verificadas por ferramentas de manutenção. Preserve os títulos e colunas;
-Ordem e Etapa começam em 1 e são consecutivas em cada lista. `-` indica ausência de substituição
+Ordem e Etapa começam em 1 e são consecutivas em cada lista; na escada, linhas seguidas
+podem repetir a Etapa para compor a banca. Família usa um identificador em minúsculas. `-` indica ausência de substituição
 ou limite. Mapa `sim` declara um mapa de complexidade, inclusive vazio. Dentro das células,
 use entidades HTML para barras verticais ou quebras de linha. Novas políticas usam o contrato
 v2 de perfis e papéis; o leitor de TOML v1/v2 permanece para compatibilidade.
@@ -96,10 +102,15 @@ v2 de perfis e papéis; o leitor de TOML v1/v2 permanece para compatibilidade.
 
 ## Escadas
 
-| Escada | Quando usar | Ciclos | Etapa | Provedor | Modelo | Esforço |
-| --- | --- | --- | --- | --- | --- | --- |
-| padrao | Subir a régua com avaliadores de famílias alternadas até a última etapa aprovar. | 3 | 1 | codex | gpt-6-luna | xhigh |
-| padrao | Subir a régua com avaliadores de famílias alternadas até a última etapa aprovar. | 3 | 2 | claudeAgent | claude-haiku-5-5 | xhigh |
-| padrao | Subir a régua com avaliadores de famílias alternadas até a última etapa aprovar. | 3 | 3 | codex | gpt-6.1-sol | medium |
-| padrao | Subir a régua com avaliadores de famílias alternadas até a última etapa aprovar. | 3 | 4 | claudeAgent | claude-opus-5-5 | medium |
-| padrao | Subir a régua com avaliadores de famílias alternadas até a última etapa aprovar. | 3 | 5 | claudeAgent | claude-fable-5-2 | medium |
+| Escada | Quando usar | Ciclos | Etapa | Família | Provedor | Modelo | Esforço |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 1 | gpt | codex | gpt-6-luna | xhigh |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 1 | claude | claudeAgent | claude-haiku-5-5 | xhigh |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 2 | gpt | codex | gpt-6.1-terra | low |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 2 | claude | claudeAgent | claude-sonnet-5-5 | low |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 3 | gpt | codex | gpt-6.1-sol | medium |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 3 | claude | claudeAgent | claude-opus-5-5 | medium |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 3 | gemini | antigravity | gemini-4-hydrogen | low |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 4 | gpt | codex | gpt-6.2-astra | low |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 4 | claude | claudeAgent | claude-fable-5-2 | medium |
+| padrao | Subir a régua com bancas de famílias diferentes até a última aprovar. | 3 | 4 | gemini | antigravity | gemini-4-neon | medium |

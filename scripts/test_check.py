@@ -248,6 +248,14 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "provider e model"):
             validate(self.root)
 
+    def test_distributed_ladder_needs_two_families_in_every_panel(self):
+        path = self.root / "knowledge/agents/model-selection.md"
+        path.write_text(path.read_text(encoding="utf-8").replace(
+            "| 2 | claude | claudeAgent | claude-sonnet-5-5 |", "| 2 | gpt | claudeAgent | claude-sonnet-5-5 |"),
+            encoding="utf-8")
+        errors, _, _ = validate(self.root)
+        self.assertTrue(any("degrau 2 da escada `padrao`" in error for error in errors), errors)
+
     def write_json(self, relative, change):
         path = self.root / relative
         data = json.loads(path.read_text(encoding="utf-8"))

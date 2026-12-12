@@ -27,10 +27,14 @@ inglês abaixo ajudam a reconhecer esses mesmos conceitos no código e nas ferra
 - **Crítica (critique)**: exame da qualidade de um artefato ou experiência em relação à intenção,
   ao público, às referências e aos critérios do domínio. Produz achados e recomendações;
   não corrige o produto nem substitui a comprovação dos critérios de aceite.
-- **Escada (ladder)**: sequência de etapas de `subir-regua`. Cada etapa tem um avaliador e um
-  critério; a seguinte só começa depois que a anterior cumpre o seu.
-- **Etapa (stage)**: degrau da escada, em que se repete avaliar e corrigir até cumprir o
-  critério ou esgotar o limite de ciclos.
+- **Escada (ladder)**: sequência de degraus de `subir-regua`. Cada degrau tem uma banca e um
+  critério; o seguinte só começa depois que o anterior cumpre o seu.
+- **Degrau ou etapa (stage)**: ponto da escada em que se repete avaliar e corrigir até a
+  banca inteira aprovar a mesma versão ou o limite de ciclos se esgotar.
+- **Banca (panel)**: avaliadores de um degrau, de pelo menos duas famílias de modelo, que
+  examinam a mesma versão sem ver o parecer uns dos outros.
+- **Família (family)**: quem treinou o modelo, como Claude, GPT ou Gemini. O provedor que
+  serve o modelo não muda a família.
 - **Avaliação (evaluation)**: verificação independente dos critérios de aceite pelos métodos combinados.
 - **Passagem de contexto (handoff)**: registro do estado atual, não do histórico, suficiente
   para outra sessão retomar o trabalho na etapa correta, com o próximo passo e as provas que faltam.

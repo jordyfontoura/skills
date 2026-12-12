@@ -8,10 +8,12 @@ import tomllib
 
 from catalog import (CLAUDE_AGENTS, COPY_ROOTS, PLUGIN_AGENTS, catalog, copy_files,
                      knowledge_catalog, local_targets, plugin_agent_files)
-from model_policy import load_policy
+from model_policy import families, load_policy, resolve_ladder
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# Mínimo de famílias de modelo na banca de cada degrau da escada distribuída.
+MIN_FAMILIES = 2
 PLUGIN_FIELDS = {"name", "version", "description", "author", "homepage", "repository",
                  "license", "keywords", "skills"}
 CATALOG_DOCUMENTS = ("README.md", "docs/HARNESS.md")
@@ -88,7 +90,12 @@ def validate(root=ROOT):
     roles = root / ".agents/roles"
     role_names = {p.stem for p in roles.glob("*.md")}
     require(bool(role_names), "O catálogo de papéis está vazio")
-    load_policy(root / "knowledge/agents/model-selection.md", required_roles=role_names)
+    policy = load_policy(root / "knowledge/agents/model-selection.md", required_roles=role_names)
+    for name in policy.get("ladders", {}):
+        for number, panel in enumerate(resolve_ladder(policy, name)["stages"], 1):
+            require(len(families(panel)) >= MIN_FAMILIES,
+                    f"model-selection.md: o degrau {number} da escada `{name}` precisa de "
+                    f"avaliadores de ao menos {MIN_FAMILIES} famílias")
     for directory, suffix in [(".claude/agents", "*.md"), (".codex/agents", "*.toml")]:
         require(role_names == {p.stem for p in (root / directory).glob(suffix)},
                 f"{directory}: os nomes dos papéis diferem dos canônicos")

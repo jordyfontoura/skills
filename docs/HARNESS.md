@@ -170,15 +170,17 @@ Os [fundamentos da avaliação de interfaces](../knowledge/references.md#avalia�
 incluem inspeção heurística e estudos sobre divergências entre avaliadores. As definições de
 1 a 3, os pisos, a regra de barreiras e a mediana são escolhas deste harness, sem ganho medido.
 
-`subir-regua` organiza esse ciclo em etapas: cada uma repete avaliar e corrigir até cumprir
-seu critério, e então o próximo avaliador examina a versão inteira. A skill combinada define
-como avaliar. Por exemplo: "Melhore o UX/UI com `$criticar` no modo `$subir-regua` até
-`9.00` em todas as telas, desktop e mobile". Sem sequência no pedido, o modo usa
-`ladders.padrao` da política de modelos e para na etapa que esgotar seus ciclos.
+`subir-regua` organiza esse ciclo em degraus. Em cada um, uma banca de avaliadores de pelo
+menos duas famílias de modelo examina a mesma versão. Os achados de todos são reunidos e
+corrigidos em lote, e só então vem nova avaliação. Quando todos aprovam a mesma versão, a
+banca seguinte examina tudo de novo. A skill combinada define como avaliar. Por exemplo:
+"Melhore o UX/UI com `$criticar` no modo `$subir-regua` até `9.00` em todas as telas,
+desktop e mobile". Sem limiar no pedido, vale `7.00`. Sem sequência no pedido, o modo usa
+`ladders.padrao` da política de modelos e para no degrau que esgotar seus ciclos.
 
 Os [estudos de avaliação iterativa](../knowledge/references.md#avaliação-iterativa) motivam
-o contexto novo, a alternância de famílias e o limite de ciclos. Nenhum deles valida esta
-sequência de etapas do harness.
+o contexto novo, a mistura de famílias e o limite de ciclos. Nenhum deles valida esta
+sequência de degraus do harness nem o mínimo de duas famílias.
 
 ### Produtividade
 
@@ -360,8 +362,8 @@ A configuração deste repositório registra preferências pessoais em perfis da
 com seleção por papel e mapas explícitos de complexidade. O guia traz um exemplo neutro
 com `inherit` para adoção; políticas locais da versão 1 continuam válidas sem migração.
 `delegar`, `conselho`, `verificar-aceite` e `escrever-objetivo` consultam a política quando ela existe no destino.
-A seção opcional `ladders` guarda as escadas de `subir-regua`, que são etapas em sequência,
-não alternativas por indisponibilidade.
+A seção opcional `ladders` guarda as escadas de `subir-regua`: degraus em sequência, cada um
+com sua banca, e não alternativas por indisponibilidade.
 O agente verifica a seleção na ferramenta real; o arquivo não muda a conversa aberta nem
 autoriza delegação ou ações novas. `$propor` mantém a espera humana, salvo delegação explícita.
 
