@@ -1,5 +1,5 @@
 ---
-name: melhorar-harness
+name: retrospectiva
 description: Analisa o histórico de conversas do projeto para encontrar erros frequentes, gasto alto de tokens e de tempo e atrito na estrutura do harness, e entrega um relatório HTML com dados medidos e propostas de melhoria. Use quando pedirem para melhorar o harness, examinar eficiência, custo ou erros recorrentes, ou após erros repetidos. Não altera instruções compartilhadas sem autorização.
 license: Apache-2.0
 ---

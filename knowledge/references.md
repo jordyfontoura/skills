@@ -200,9 +200,9 @@ Consultadas em 16/11/2026.
 - Godot 4.7: formatos, tipos de nó, importação, exportação de modelos, imagens, retargeting
   e controle de versão, catalogados em [engenharia em Godot](#engenharia-em-godot).
 
-## melhorar-harness
+## retrospectiva
 
-Aplicação: skill `melhorar-harness`.
+Aplicação: skill `retrospectiva`.
 
 Inspirada em [retro, de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md).
 

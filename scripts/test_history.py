@@ -1,4 +1,4 @@
-"""Prova a coleta e o relatório de `melhorar-harness` com conversas sintéticas."""
+"""Prova a coleta e o relatório de `retrospectiva` com conversas sintéticas."""
 
 from datetime import datetime, timedelta, timezone
 import importlib.util
@@ -11,7 +11,7 @@ import unittest
 from check import ROOT
 
 
-SOURCE = ROOT / "skills/harness/melhorar-harness/history.py"
+SOURCE = ROOT / "skills/harness/retrospectiva/history.py"
 spec = importlib.util.spec_from_file_location("history", SOURCE)
 history = importlib.util.module_from_spec(spec)
 # Um `__pycache__` ao lado da fonte entraria nas cópias da skill.

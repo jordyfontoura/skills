@@ -329,7 +329,7 @@ class ValidationTests(unittest.TestCase):
             "Veja skills/development/review/SKILL.md.": "nome antigo `review`; a skill `revisar` foi removida",
             "Use interview para alinhar.": "nome antigo `interview`; use `entrevistar`",
             "Use `interview-async` para arquivos.": "nome antigo `interview-async`",
-            "Rode `retro` ao final.": "nome antigo `retro`; use `melhorar-harness`",
+            "Rode `retro` ao final.": "nome antigo `retro`; use `retrospectiva`",
             "Peça `pera-ai`.": "nome antigo `pera-ai`; use `esclarecer`",
             "Rode `pull-request`.": "nome antigo `pull-request`; a skill `descrever-pr` foi removida",
         }

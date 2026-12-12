@@ -15,9 +15,9 @@
 Forme o identificador da skill com um verbo no infinitivo, derivado do título ou do
 [glossário](GLOSSARY.md), como `conceber` ("Conceber um produto") e `prototipar`
 ("Prototipar uma questão"). Acrescente um complemento quando o verbo sozinho for ambíguo, como
-`escrever-objetivo` e `subir-regua`. Use substantivo só nas exceções listadas: `representante` e
-`andamento`. Escreva siglas em minúsculas, como `pr` num nome composto. Use um sufixo para uma variação
-com finalidade própria, como `melhorar-harness` e `atualizar-harness`. Não mantenha aliases.
+`escrever-objetivo` e `subir-regua`. Use substantivo só nas exceções listadas: `representante`,
+`retrospectiva` e `andamento`. Escreva siglas em minúsculas, como `pr` num nome composto. Use um sufixo para uma variação
+com finalidade própria, como `escrever-claro` e `escrever-objetivo`. Não mantenha aliases.
 
 Desde a versão 0.2.0, os identificadores ficam em português. Assim o comando corresponde ao título
 e ao glossário, e a coleção deixa de colidir com comandos dos agentes, como `/review` do
@@ -78,7 +78,7 @@ fora desse namespace e confira adaptações antes de atualizar guias compartilha
 - Use links relativos para documentação. Skills copiadas não devem depender de caminhos da
   máquina original nem de serviço externo obrigatório.
 - As verificações de manutenção usam a biblioteca padrão do Python. Ler e aplicar skills
-  não exige ambiente de execução. A exceção é o coletor `history.py` de `melhorar-harness`,
+  não exige ambiente de execução. A exceção é o coletor `history.py` de `retrospectiva`,
   que precisa de Python 3.11+ para medir o histórico; sem ele, a skill analisa só a conversa atual.
 
 O validador verifica estrutura e consistência; a escolha do idioma e a qualidade da tradução

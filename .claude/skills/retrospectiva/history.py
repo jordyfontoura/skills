@@ -1,4 +1,4 @@
-"""Mede o histórico de conversas de um projeto e gera o relatório HTML de `melhorar-harness`.
+"""Mede o histórico de conversas de um projeto e gera o relatório HTML de `retrospectiva`.
 
 Lê somente os registros locais do Claude Code e do Codex cujo diretório de trabalho pertence
 ao projeto. Usa apenas a biblioteca padrão do Python 3.11+.

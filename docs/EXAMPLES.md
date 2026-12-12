@@ -168,15 +168,15 @@ deixar a informação clara, preservando fatos, comandos e o tom pretendido.
 
 > $redigir Revise este README para ficar mais direto e natural, preservando os fatos técnicos e os comandos.
 
-### [`melhorar-harness`](../skills/harness/melhorar-harness/SKILL.md)
+### [`retrospectiva`](../skills/harness/retrospectiva/SKILL.md)
 
 Quando você quer saber onde o trabalho com os agentes neste projeto falha, demora ou gasta
 demais. Mede o histórico de conversas do Claude Code e do Codex e entrega um relatório HTML
 com erros frequentes, tokens, tempo, skills usadas e propostas ligadas a casos observados.
 
-> $melhorar-harness Analise as conversas dos últimos 30 dias neste projeto e proponha melhorias no harness.
+> $retrospectiva Analise as conversas dos últimos 30 dias neste projeto e proponha melhorias no harness.
 
-> $melhorar-harness Nesta semana repetimos verificações que continuavam válidas. Confira no histórico e proponha uma mudança nas instruções.
+> $retrospectiva Nesta semana repetimos verificações que continuavam válidas. Confira no histórico e proponha uma mudança nas instruções.
 
 ### [`atualizar-harness`](../skills/harness/atualizar-harness/SKILL.md)
 

@@ -34,7 +34,7 @@ SOFTWARE.
 
 ### Skills de Matt Pocock
 
-`esclarecer`, `prototipar` e `melhorar-harness` seguem ideias e a organização de skills de
+`esclarecer`, `prototipar` e `retrospectiva` seguem ideias e a organização de skills de
 [mattpocock/skills](https://github.com/mattpocock/skills). O texto foi escrito de novo em
 português. Por cautela, o aviso da licença acompanha esta coleção.
 

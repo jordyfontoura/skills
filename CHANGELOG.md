@@ -75,6 +75,7 @@ projeto para retomar entre sessões.
 
 - `pesquisar-web` passou a se chamar `pesquisar`.
 - `consultar-conhecimento` passou a se chamar `consultar`.
+- `melhorar-harness` passou a se chamar `retrospectiva`.
 
 ## [0.3.0] - 2026-11-21
 
