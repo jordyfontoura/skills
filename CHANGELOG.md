@@ -7,22 +7,26 @@ compatibilidade.
 
 ## [Não lançado]
 
-- Política de modelos por papel e escada de `subir-regua` em Markdown, distribuída com
-  as skills em `knowledge`, sem exigir TOML local. O CLI cria personalizações Markdown
-  e preserva políticas TOML antigas; validadores e testes conferem as tabelas e a distribuição.
+- O guia de modelos é reescrito e fica bem menor. Em vez de perfis e papéis, ele diz para
+  que serve cada modelo, com índice de inteligência, custo por tarefa e custo por ponto
+  lidos no Artificial Analysis em 12/12/2026, o índice por esforço, as faixas de modelos
+  trocáveis entre si e a escolha por tipo de trabalho. Passa a incluir os modelos Gemini.
+  As recomendações são a leitura desses números, sem comparação em execuções equivalentes.
 - `subir-regua` passa a usar uma banca por degrau: avaliadores de pelo menos duas famílias
   de modelo examinam a mesma versão, os achados de todos são corrigidos em lote antes de
   nova avaliação, e a régua só sobe quando todos aprovam a mesma versão. A escada `padrao`
   passa de cinco degraus com um avaliador para quatro degraus com bancas e inclui modelos
-  Gemini pelo Antigravity. A tabela de escadas ganha a coluna Família e aceita várias
-  linhas por etapa; `check.py` recusa bancas com menos de duas famílias no guia distribuído.
-  Escadas antigas, com um avaliador por etapa, continuam válidas. Não houve comparação em
-  execuções equivalentes.
+  Gemini pelo Antigravity. `check.py` recusa bancas com menos de duas famílias no guia
+  distribuído. Não houve comparação em execuções equivalentes.
 - `criticar` adota `7.00` como nota mínima de aprovação quando o pedido não combina um
   limiar, e `subir-regua` usa esse valor em vez de perguntar.
 
 ### Adicionado
 
+- `revezar`: distribui o trabalho pedido entre modelos de provedores diferentes conforme o
+  uso restante de cada plano. Compara o uso com o ritmo uniforme da janela e escolhe, na
+  mesma faixa de inteligência do guia, o provedor com mais folga. Lê o uso do Codex nos
+  registros locais e pede ao usuário o do Claude Code e do Antigravity.
 - `conceber`: conduz a criação de um produto mostrando antes de construir. Passa por
   definição, referências, protótipo, referências finais e um objetivo que implementa e
   critica até o fim. O usuário aprova o fim de cada uma das cinco primeiras etapas; entre
@@ -37,20 +41,16 @@ compatibilidade.
 
 ### Alterado
 
-- O catálogo passa de 27 para 17 skills. Saem as que descreviam como fazer um trabalho que
+- O catálogo passa de 27 para 18 skills. Saem as que descreviam como fazer um trabalho que
   os modelos atuais fazem sem instrução; ficam as que carregam preferências, limites de
   autorização e a forma de avaliar. O fluxo com especificação dá lugar a referências,
   protótipo e um registro de decisões, falhas e tentativas mantido no projeto. É uma
   decisão do autor pela experiência de uso, sem comparação em execuções equivalentes.
 - `escrever-objetivo` vai de 62 para 44 linhas e passa a incluir a crítica do fim, com
-  limiar e escada, e o registro de decisões. `delegar` vai de 90 para 54 e deixa de
-  descrever a mecânica das políticas TOML, que continua no guia de modelos. `prototipar`
+  limiar e escada, e o registro de decisões. `delegar` vai de 90 para 52 e passa a
+  escolher o modelo pelo tipo de trabalho, no guia de modelos. `prototipar`
   vai de 50 para 39 e pede que o experimento ataque a maior dúvida.
-- O papel `representative` é reescrito para o usuário ausente e passa a ser o contexto que
-  a skill `representante` consulta. Os papéis `planner` e `evaluator` deixam de ser
-  distribuídos; as responsabilidades de mesmo nome continuam na política de modelos.
-- O CLI deixa de oferecer os papéis `planner` e `evaluator` e troca os cenários de
-  instalação pelos do catálogo novo.
+- O CLI troca os cenários de instalação pelos do catálogo novo.
 - `retrospectiva` deixa de propor melhorias no harness e passa a montar um relatório de
   observabilidade: uma página HTML com gráficos de onde o tempo foi, tokens por tipo, por
   dia e por modelo, custo, ferramentas, erros e skills, e uma leitura do que os dados
@@ -59,6 +59,17 @@ compatibilidade.
   trabalho a espera pelo usuário. Em `history.py render`, `--findings` dá lugar a `--notes`.
 
 ### Removido
+
+- Arquivos de papel. A coleção deixa de distribuir definições de agente em `.agents/roles/`,
+  `.claude/agents/`, `.codex/agents/` e `agents/`, e o CLI perde a opção `--roles`.
+  `representante` passa a depender só do próprio `SKILL.md`: ela entrega ao contexto
+  consultado, no pedido, o que ele pode e o que não pode decidir. Quem copiou papéis de
+  uma versão anterior pode apagá-los.
+- Política de modelos configurável. Saem os perfis, os papéis da política, os arquivos
+  `.agents/models.md` e `.agents/models.toml`, o comando `models init` e a opção `--models`
+  do CLI, e os validadores e documentos que os acompanhavam (`docs/MODELS.md` e
+  `docs/MODEL-FLOW.md`). Para usar outros modelos, declare a escolha no pedido ou nas
+  instruções do projeto. Arquivos de política de versões anteriores não são mais lidos.
 
 Para quem usava estas skills: peça o trabalho direto, e use `conceber` para um produto
 novo, `criticar` com `subir-regua` para avaliar e melhorar, e o registro de decisões do

@@ -1,6 +1,6 @@
 # harness
 
-Coleção pessoal de skills reutilizáveis, papéis e práticas de engenharia.
+Coleção pessoal de skills reutilizáveis e práticas de engenharia.
 Este arquivo traz o que o repositório não mostra sozinho. Os procedimentos ficam nas skills,
 escolhidas pela descrição de cada uma.
 
@@ -15,7 +15,7 @@ escolhidas pela descrição de cada uma.
 
 ## Convenções
 
-- Edite as fontes em `skills/<grupo>/<nome>/` e os papéis em `.agents/roles/`. As cópias em
+- Edite as fontes em `skills/<grupo>/<nome>/`. As cópias em
   `.agents/skills/` e `.claude/skills/` são geradas por `sync.py`.
 - Crie branches de trabalho a partir de `nightly` e direcione os PRs para `nightly`, com commits
   pequenos no padrão Conventional Commits. `main` recebe promoções estáveis integrais e hotfixes;
@@ -26,8 +26,9 @@ escolhidas pela descrição de cada uma.
   descrições e mensagens.
 - Quando o usuário pedir `propor`, apresente a abordagem e aguarde aprovação antes de executar,
   mesmo que haja uma autorização genérica anterior.
-- Delegar exige autorização. Para escolher modelo por papel, consulte `knowledge/agents/model-selection.md` e
-  `docs/MODELS.md`; a política não autoriza delegação nem muda o modelo da conversa aberta.
+- Delegar exige autorização. Para escolher modelo, consulte
+  `knowledge/agents/model-selection.md`; o guia não autoriza delegação nem muda o modelo da
+  conversa aberta.
 - Relate comandos e resultados observados. Implementação concluída não é aceite independente.
 
 ## Limites
@@ -45,5 +46,5 @@ escolhidas pela descrição de cada uma.
 - [Arquitetura](docs/ARCHITECTURE.md): fontes e limites entre provedores.
 - [Padrões](docs/STANDARDS.md): convenções de nomes, idioma e revisão.
 - [Glossário](docs/GLOSSARY.md): vocabulário compartilhado.
-- [Modelos](docs/MODELS.md): perfis, complexidade, alternativas e representante.
+- [Modelos](knowledge/agents/model-selection.md): para que serve cada modelo, custo e escada.
 - [Conhecimento](knowledge/README.md): referências por domínio ou tema, consultadas conforme a tarefa.

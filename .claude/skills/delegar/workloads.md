@@ -32,11 +32,8 @@ Um tempo limite excedido não demonstra sozinho a causa. Várias causas podem co
 
 Use capacidades disponíveis adequadas à consequência do erro. Respeite provedor, modelo
 e esforço escolhidos; declare configurações que a ferramenta não pode fornecer.
-Use o [guia de seleção de modelos](../../../knowledge/agents/model-selection.md), com as substituições locais, para resolver papel e complexidade seguindo `delegar`:
-o perfil base só muda por mapa explícito.
-Tipos como visual, escrita e operação orientam capacidades e provas, sem reordenar candidatos.
-A escolha explícita do pedido atual prevalece. Não confunda
-indisponibilidade com resultado incorreto nem use a política para ampliar permissões.
+Escolha o modelo como em `delegar`. Tipos como visual, escrita e operação orientam
+capacidades e provas, não o modelo. Não confunda indisponibilidade com resultado incorreto.
 
 | Trabalho | Prova |
 | --- | --- |
@@ -60,7 +57,7 @@ junto dos registros existentes ou na conversa. Dispense a formalidade em respost
 ```text
 Objetivo e revisão das entradas:
 Motivo da seleção e capacidades necessárias:
-Papel, versão, perfil efetivo; complexidade, origem e mudança aplicada (quando houver):
+Tipo de trabalho e faixa de inteligência escolhida:
 Alternativa por indisponibilidade e erro observado (quando houver):
 Modelo/esforço pedidos; configurações informadas ou observadas; desconhecimentos:
 Resultado: entregue | saída incorreta | capacidade indisponível | acesso ausente |
@@ -71,7 +68,7 @@ Próxima ação exata ou condição de retomada:
 ```
 
 Relate correções e rodadas de revisão reais. Não deduza custo de limites de assinatura,
-esforço de nomes de modelo, identidade do nome de um papel nem uso da tarefa do total
+esforço de nomes de modelo nem uso da tarefa do total
 da sessão. Mantenha segredos fora dos registros.
 
 ## Comparações delimitadas

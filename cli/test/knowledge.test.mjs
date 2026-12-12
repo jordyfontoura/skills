@@ -10,8 +10,10 @@ const workspace = fileURLToPath(new URL('../../work/cli-knowledge-tests/', impor
 mkdirSync(workspace, { recursive: true });
 const project = () => mkdtempSync(join(workspace, 'project-'));
 const run = (root, ...args) => spawnSync(process.execPath, [cli, ...args, '--dir', root], { encoding: 'utf8' });
+// Linha da escada no guia de modelos: etapa, família, provedor, modelo e esforço.
+const LADDER = /^\| (\d) \| (\w+) \| (\w+) \| ([\w.-]+) \| (\w+) \|$/gm;
 
-test('uma skill avulsa leva modelos e escada sem exigir política local em nenhum agente', () => {
+test('uma skill avulsa leva o guia de modelos e a escada em qualquer agente', () => {
   for (const agent of ['codex', 'claude-code']) for (const skill of ['delegar', 'subir-regua']) {
     const root = project();
     const result = run(root, 'init', '--agents', agent, '--skills', skill, '--yes');
@@ -20,17 +22,15 @@ test('uma skill avulsa leva modelos e escada sem exigir política local em nenhu
     const content = readFileSync(join(root, directory, 'skills', skill, 'SKILL.md'), 'utf8');
     assert.match(content, /\.\.\/\.\.\/\.\.\/knowledge\/harness\/agents\/model-selection.md/);
     const guide = readFileSync(join(root, 'knowledge/harness/agents/model-selection.md'), 'utf8');
-    assert.match(guide, /\| default \| 1 \| codex \| gpt-6.1-sol \| medium \|/);
-    const stages = [...guide.matchAll(/\| padrao \|[^\n]+?\| 3 \| (\d) \| (\w+) \| (\w+) \| ([\w.-]+) \| (\w+) \|/g)];
+    const stages = [...guide.matchAll(LADDER)];
     assert.deepEqual(stages.map(m => m.slice(1)), [
       ['1', 'gpt', 'codex', 'gpt-6-luna', 'xhigh'], ['1', 'claude', 'claudeAgent', 'claude-haiku-5-5', 'xhigh'],
       ['2', 'gpt', 'codex', 'gpt-6.1-terra', 'low'], ['2', 'claude', 'claudeAgent', 'claude-sonnet-5-5', 'low'],
-      ['3', 'gpt', 'codex', 'gpt-6.1-sol', 'medium'], ['3', 'claude', 'claudeAgent', 'claude-opus-5-5', 'medium'],
+      ['3', 'gpt', 'codex', 'gpt-6.2-sol', 'medium'], ['3', 'claude', 'claudeAgent', 'claude-opus-5-5', 'medium'],
       ['3', 'gemini', 'antigravity', 'gemini-4-hydrogen', 'low'],
       ['4', 'gpt', 'codex', 'gpt-6.2-astra', 'low'], ['4', 'claude', 'claudeAgent', 'claude-fable-5-2', 'medium'],
       ['4', 'gemini', 'antigravity', 'gemini-4-neon', 'medium'],
     ]);
-    for (const extension of ['md', 'toml']) assert.equal(existsSync(join(root, `.agents/models.${extension}`)), false);
     checkLinks(root);
   }
 });

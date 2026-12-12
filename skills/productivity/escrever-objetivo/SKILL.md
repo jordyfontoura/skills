@@ -23,7 +23,7 @@ Inclua:
   funcionando com evidência observada e as verificações do projeto passando.
 - **Crítica do fim:** depois de tudo implementado, `criticar` no modo `subir-regua` contra
   as referências, com o limiar e a escada combinados. Sem limiar combinado, `7.00`; sem
-  escada, a `padrao` do guia de modelos. A execução corrige em lote o que a crítica mostrar
+  escada, a do guia de modelos. A execução corrige em lote o que a crítica mostrar
   e só então critica de novo, sem parar para pedir aprovação entre implementar e criticar.
 - **Limites:** arquivos e ambiente sob responsabilidade, exclusões e o que não pode mudar.
   Regras e verificações que o projeto já exige continuam valendo.
@@ -40,4 +40,4 @@ de remendar e reproduz a causa antes de tentar de novo.
 
 Se a execução usar outros agentes, diga quais responsabilidades e aponte para o
 [guia de seleção de modelos](../../../knowledge/agents/model-selection.md), sem copiar a tabela. A seleção
-segue `delegar`. Escrever o objetivo não concede delegação nem altera a política de modelos.
+segue `delegar`. Escrever o objetivo não concede delegação.

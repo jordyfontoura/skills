@@ -1,11 +1,11 @@
 name: Problema numa skill
-description: Uma skill ou papel levou a um resultado diferente do esperado.
+description: Uma skill levou a um resultado diferente do esperado.
 labels: ["falha"]
 body:
   - type: input
     id: skill
     attributes:
-      label: Skill ou papel
+      label: Skill
       placeholder: criticar
     validations:
       required: true

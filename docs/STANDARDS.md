@@ -6,7 +6,7 @@
 | --- | --- |
 | Identificador da skill e comando | Português, curto e em `kebab-case`, como `subir-regua` e `escrever-objetivo`. |
 | Pasta da skill e campo `name` | Mesmo identificador; ASCII, sem acentos, espaços ou aliases. O nome continua único entre os grupos. |
-| Papéis, grupos, arquivos e símbolos de código | Identificadores em inglês; respeitar formatos e convenções da ferramenta. |
+| Grupos, arquivos e símbolos de código | Identificadores em inglês; respeitar formatos e convenções da ferramenta. |
 | Título, descrição e instruções | Português brasileiro; o título explica a ação, como "Alinhar decisões". |
 | Exemplos, modelos, documentação e mensagens de manutenção | Português brasileiro, salvo texto original que precise ser preservado. |
 | Campos técnicos e arquivos convencionais | Preservar `name`, `description`, `developer_instructions`, `SKILL.md`, `AGENTS.md`, `CLAUDE.md` e `README.md`. |

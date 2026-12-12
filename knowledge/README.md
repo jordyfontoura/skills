@@ -6,7 +6,7 @@ Requisitos, design systems e decisões específicos continuam no projeto de dest
 
 | Referência | Quando consultar |
 | --- | --- |
-| [Seleção de modelos](agents/model-selection.md) | Modelos por papel, esforço, alternativas e escada de `subir-regua`, com substituições locais opcionais. |
+| [Seleção de modelos](agents/model-selection.md) | Para que serve cada modelo, custo por inteligência, faixas trocáveis e escada de `subir-regua`. |
 | [Ferramentas CLI de apoio ao agente](agents/cli-tools.md) | Escolher uma CLI para buscar código, verificar interfaces, executar comandos ou tratar o GitHub. |
 | [Escolher provas úteis](engineering/proofs.md) | Método de prova por critério, ponto de verificação, regressões, ordem das verificações e leitura das saídas. |
 | [Construção de interfaces](ux/building-interfaces.md) | Direção, composição, estados e conferência ao implementar ou prototipar uma interface. |

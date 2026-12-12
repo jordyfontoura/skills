@@ -17,12 +17,12 @@ bem-vindos quando resolvem um problema observado ao usar uma skill.
 
 ## Idioma e padrões
 
-Nomes de skills e comandos ficam em português; papéis, grupos, arquivos e demais identificadores
+Nomes de skills e comandos ficam em português; grupos, arquivos e demais identificadores
 ficam em inglês. Descrições, instruções e documentação ficam em português brasileiro. Issues e PRs podem ser em português ou inglês.
 Consulte os [padrões](docs/STANDARDS.md), o [glossário](docs/GLOSSARY.md) e a
 [arquitetura](docs/ARCHITECTURE.md).
 
-Uma skill cita outras skills e papéis pelo nome. Links para fora de sua pasta só podem
+Uma skill cita outras skills pelo nome. Links para fora de sua pasta só podem
 apontar para referências catalogadas em `knowledge/`. Métodos e políticas ficam na skill;
 conhecimento de domínio compartilhado fica na biblioteca. A geração ajusta os links das
 cópias dos provedores para `knowledge/` na raiz, sem duplicar os guias por skill.
@@ -69,14 +69,11 @@ a correção e o histórico. Nunca force push em nenhum dos canais.
 
 ## Editar
 
-Edite as fontes em `skills/<grupo>/<nome>/` e os papéis em `.agents/roles/`. Não edite as cópias.
+Edite as fontes em `skills/<grupo>/<nome>/`. Não edite as cópias.
 Edite referências de domínio em `knowledge/` e mantenha seu índice atualizado.
 
-1. Para papéis, atualize na mesma mudança `.claude/agents/<nome>.md` (metadados de nome,
-   descrição e ferramentas, seguidos do corpo canônico) e `.codex/agents/<nome>.toml` (mesmo nome,
-   descrição e corpo em `developer_instructions`). Os arquivos não fixam modelo.
-2. Gere as cópias com `python scripts/sync.py`. O comando atualiza `.agents/skills/`,
-   `.claude/skills/` e `agents/`, ajusta links ao layout sem grupos e recusa arquivos fora do
+1. Gere as cópias com `python scripts/sync.py`. O comando atualiza `.agents/skills/` e
+   `.claude/skills/`, ajusta links ao layout sem grupos e recusa arquivos fora do
    catálogo em vez de apagá-los. Na migração do layout antigo, remove somente guias de
    `references/knowledge/` idênticos aos gerados; adaptações interrompem toda a operação.
 3. Valide com Python 3.11 ou mais recente:
@@ -86,7 +83,7 @@ Edite referências de domínio em `knowledge/` e mantenha seu índice atualizado
    python -m unittest discover -s scripts
    ```
 
-   `check.py` confere metadados, links locais, JSON e TOML, a política de modelos, os manifestos
+   `check.py` confere metadados, links locais, JSON, a escada do guia de modelos, os manifestos
    do plugin e a consistência das cópias. Também recusa componentes executáveis no plugin e
    caracteres invisíveis. Não usa rede nem instala pacotes. A CI roda os mesmos comandos.
 4. Se tiver o Claude Code instalado, confira o plugin:
@@ -117,5 +114,5 @@ O mantenedor define a versão em `.claude-plugin/plugin.json` e a entrada corres
 alteram a versão. Durante o desenvolvimento, registre mudanças em `[Não lançado]`; o SHA de
 `nightly` identifica o conteúdo em avaliação, mesmo que a versão do plugin ainda seja a anterior.
 Tags `vX.Y.Z` identificam versões estáveis em `main` e não devem ser movidas após publicadas.
-Na série 0.x, renomear ou remover uma skill ou papel, ou mudar a semântica de autorização,
+Na série 0.x, renomear ou remover uma skill, ou mudar a semântica de autorização,
 sobe a versão MINOR; mudanças compatíveis sobem a PATCH.

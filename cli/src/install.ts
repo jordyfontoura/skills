@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import { lstat, mkdir, open, readFile, readdir, rmdir, unlink } from 'node:fs/promises';
 import { dirname, join, parse, relative, resolve, sep } from 'node:path';
-import { type Agent, type Role, type Source, payload } from './catalog.js';
+import { type Agent, type Source, payload } from './catalog.js';
 
-export interface Selection { agents: Agent[]; skills: string[]; roles: Role[]; models: boolean }
+export interface Selection { agents: Agent[]; skills: string[] }
 interface Receipt { schemaVersion: number; source: Source; selection: Selection; files: Record<string, string> }
 export interface Entry { path: string; content: string; state: 'create' | 'same' | 'preserve' }
 export interface Plan { root: string; entries: Entry[]; conflicts: string[] }
@@ -13,9 +13,7 @@ const receiptPattern = /^\.harness\/receipts\/[a-f0-9]{64}\.json$/;
 function allowed(path: string): boolean {
   if (path.includes('\\') || path.split('/').some(part => part === '..' || part === '.' || !part || part === '.env' || part.startsWith('.env.'))) return false;
   return /^\.(agents|claude)\/skills\/[a-z0-9-]+\/.+/.test(path)
-    || /^\.(claude|codex)\/agents\/[a-z0-9-]+\.(md|toml)$/.test(path)
-    || /^knowledge\/harness\/(?:[a-zA-Z0-9._-]+\/)*[a-zA-Z0-9._-]+\.md$/.test(path)
-    || path === '.agents/models.md' || path === '.agents/models.toml';
+    || /^knowledge\/harness\/(?:[a-zA-Z0-9._-]+\/)*[a-zA-Z0-9._-]+\.md$/.test(path);
 }
 async function stat(path: string) {
   try { return await lstat(path); }
@@ -40,7 +38,7 @@ async function safePath(root: string, path: string): Promise<string> {
   }
   return target;
 }
-export async function planInstall(root: string, selection: Selection, modelsContent?: string): Promise<Plan> {
+export async function planInstall(root: string, selection: Selection): Promise<Plan> {
   root = resolve(root);
   const files: Record<string, string> = {};
   for (const name of selection.skills) {
@@ -52,26 +50,14 @@ export async function planInstall(root: string, selection: Selection, modelsCont
     }
     for (const path of payload.skills.find(skill => skill.name === name)?.knowledge ?? []) files[path] = payload.files[path];
   }
-  for (const role of selection.roles) for (const agent of selection.agents) {
-    const path = agent === 'codex' ? `.codex/agents/${role}.toml` : `.claude/agents/${role}.md`;
-    files[path] = payload.files[path];
-  }
-  if (selection.models) {
-    const legacy = await safePath(root, '.agents/models.toml');
-    if (await stat(legacy)) files['.agents/models.toml'] = ''; // Somente preservar, sem ler nem migrar.
-    else files['.agents/models.md'] = modelsContent ?? payload.files['.agents/models.md'];
-  }
   const entries: Entry[] = [];
   const conflicts: string[] = [];
   for (const [path, content] of Object.entries(files).sort(([a], [b]) => a.localeCompare(b))) {
     if (typeof content !== 'string') throw new Error(`Conteúdo ausente no pacote: ${path}`);
     const target = await safePath(root, path);
     const info = await stat(target);
-    if (path === '.agents/models.toml' && !info) throw new Error('A política legada mudou durante a prévia. Execute novamente.');
     if (info && !info.isFile()) { conflicts.push(path); continue; }
-    if (info && ['.agents/models.md', '.agents/models.toml'].includes(path)) {
-      entries.push({ path, content, state: 'preserve' });
-    } else if (info && await readFile(target, 'utf8') !== content) {
+    if (info && await readFile(target, 'utf8') !== content) {
       conflicts.push(path);
     } else entries.push({ path, content, state: info ? 'same' : 'create' });
   }

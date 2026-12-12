@@ -4,11 +4,12 @@ Este arquivo define os termos usados neste harness. Nas explicações, use portu
 e mantenha os nomes de skills, comandos e arquivos como aparecem no projeto. Os termos em
 inglês abaixo ajudam a reconhecer esses mesmos conceitos no código e nas ferramentas.
 
-- **Harness**: conjunto de instruções, skills, papéis e orientações de verificação que guia
+- **Harness**: conjunto de instruções, skills e orientações de verificação que guia
   o trabalho do agente.
 - **Skill**: procedimento reutilizável para uma situação definida, com um resultado esperado.
-- **Papel (role)**: responsabilidade específica de um agente, como avaliar uma entrega ou
-  decidir no lugar do usuário ausente.
+- **Faixa de inteligência**: grupo de modelos e esforços com índice parecido no guia de
+  modelos, trocáveis entre si sem grande perda.
+- **Ritmo uniforme**: gasto de um plano proporcional ao tempo já decorrido da janela.
 - **Definição (definition)**: página que diz para quem é o produto, qual problema resolve, o
   que faz, o que fica de fora e qual é a maior dúvida. Abre o fluxo de `conceber`.
 - **Objetivo (goal)**: instrução de execução autônoma com resultado, referências, limites e

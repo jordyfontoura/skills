@@ -102,7 +102,7 @@ O crítico não escreve código; quem implementa confere os achados e repete as 
 Quando você quer melhorar algo em degraus, passando a bancas mais exigentes a cada aprovação.
 Cada banca reúne avaliadores de pelo menos duas famílias de modelo, e a régua só sobe quando
 todos aprovam a mesma versão. A skill combinada define como avaliar; sem sequência no
-pedido, o modo usa a escada `padrao` da política de modelos, e sem limiar, `7.00`.
+pedido, o modo usa a escada do guia de modelos, e sem limiar, `7.00`.
 
 > Melhore o UX/UI com $criticar no modo $subir-regua até 9.00 em todas as telas, desktop e mobile. Repense textos, componentes e posições quando necessário.
 
@@ -141,6 +141,16 @@ Quando uma parte delimitada pode ficar com outro agente. Define responsabilidade
 e resultado esperado, e exige conferir o retorno antes de incorporá-lo.
 
 > $delegar Delegue a documentação da exportação a outro agente enquanto você implementa o código. Delimite os arquivos e confira a entrega.
+
+### [`revezar`](../skills/productivity/revezar/SKILL.md)
+
+Quando você quer que um trabalho longo não esgote um plano enquanto os outros sobram. Mede
+o uso de cada provedor, compara com o ritmo uniforme da janela e manda cada parte para o
+modelo de inteligência equivalente que tem mais folga.
+
+> Vamos implementar a importação de CSV, e vamos usar $revezar.
+
+> $revezar Claude em 62% da semana, renova na quinta. Siga com a revisão dos três módulos.
 
 ### [`representante`](../skills/productivity/representante/SKILL.md)
 

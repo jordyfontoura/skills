@@ -1,10 +1,9 @@
-"""Atualiza as cópias das skills e dos papéis do plugin; as fontes não são alteradas."""
+"""Atualiza as cópias das skills; as fontes não são alteradas."""
 
 from pathlib import Path
 import sys
 
-from catalog import (CLAUDE_AGENTS, COPY_ROOTS, PLUGIN_AGENTS, catalog, copy_files,
-                     plugin_agent_files)
+from catalog import COPY_ROOTS, catalog, copy_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,14 +41,6 @@ def sync(root=ROOT):
                               for p in sorted(extra | extra_directories))
             raise ValueError(f"Cópias fora do catálogo; confira antes de remover: {paths}")
         planned.update(expected)
-    agents = plugin_agent_files(root)
-    directory = root / PLUGIN_AGENTS
-    extra = ({p.resolve() for p in directory.iterdir()} - set(agents)
-             if directory.exists() else set())
-    if extra:
-        paths = ", ".join(str(p.relative_to(root.resolve())) for p in sorted(extra))
-        raise ValueError(f"Papéis do plugin fora de {CLAUDE_AGENTS}; confira antes de remover: {paths}")
-    planned.update(agents)
     changed = 0
     for target, content in planned.items():
         if not target.exists() or target.read_bytes() != content:

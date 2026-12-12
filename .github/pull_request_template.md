@@ -1,6 +1,6 @@
 ## O que muda
 
-<!-- Skills ou papéis afetados e o comportamento resultante. -->
+<!-- Skills afetadas e o comportamento resultante. -->
 
 ## Cenário
 

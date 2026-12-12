@@ -162,7 +162,7 @@ corrigidos em lote, e só então vem nova avaliação. Quando todos aprovam a me
 banca seguinte examina tudo de novo. A skill combinada define como avaliar. Por exemplo:
 "Melhore o UX/UI com `$criticar` no modo `$subir-regua` até `9.00` em todas as telas,
 desktop e mobile". Sem limiar no pedido, vale `7.00`. Sem sequência no pedido, o modo usa
-`ladders.padrao` da política de modelos e para no degrau que esgotar seus ciclos.
+a escada do guia de modelos e para no degrau que esgotar seus ciclos.
 
 Os [estudos de avaliação iterativa](../knowledge/references.md#avaliação-iterativa) motivam
 o contexto novo, a mistura de famílias e o limite de ciclos. Nenhum deles valida esta
@@ -185,6 +185,7 @@ Fontes em `skills/productivity/`.
 | `escrever-objetivo` | Escrever uma instrução de execução com conclusão verificável e a crítica do fim. |
 | `subir-regua` | Melhorar em degraus, com uma banca de famílias diferentes aprovando cada um. |
 | `delegar` | Delegar trabalho delimitado a outro contexto e conferir o resultado. |
+| `revezar` | Distribuir o trabalho entre modelos conforme o uso restante de cada plano. |
 | `representante` | Resolver escolhas no lugar do usuário ausente e registrar cada decisão. |
 
 ### Manutenção do harness
@@ -263,25 +264,22 @@ A pesquisa não amplia a autorização para editar arquivos ou implementar suas 
 Para ferramentas CLI, consulte o [guia de ferramentas](TOOLS.md). Uma pergunta explicativa
 ou um inventário não autoriza instalação.
 
-## Papel do representante
+## Representante
 
-O único papel distribuído fica em `.agents/roles/representative.md`. Ele é o contexto
-separado que a skill `representante` consulta: lê opções e evidências, escolhe dentro do
-que o usuário já disse e devolve a decisão sem alterar arquivos. A existência do papel não
-autoriza delegação nem representação; isso depende do pedido do usuário.
+A skill `representante` leva a escolha a um contexto separado e entrega a ele, no próprio
+pedido, o que pode e o que não pode decidir. Esse contexto lê opções e evidências, escolhe
+dentro do que o usuário já disse e devolve a decisão sem alterar arquivos. Não há arquivo de
+agente a instalar: a skill basta. Representar depende do pedido do usuário.
 
-## Política de modelos
+## Modelos
 
-Consulte provedor, modelo, esforço, alternativas e escadas no
-[guia de seleção de modelos](../knowledge/agents/model-selection.md), distribuído com as skills.
-Substituições locais são opcionais e têm prioridade sobre o padrão.
-O [guia de modelos](MODELS.md) explica as responsabilidades e o fluxo com representante.
-A configuração deste repositório registra preferências pessoais em perfis da versão 2,
-com seleção por papel e mapas explícitos de complexidade. O guia traz um exemplo neutro
-com `inherit` para adoção; políticas locais da versão 1 continuam válidas sem migração.
-`delegar`, `subir-regua`, `representante` e `escrever-objetivo` consultam a política.
-A seção opcional `ladders` guarda as escadas de `subir-regua`: degraus em sequência, cada um
-com sua banca, e não alternativas por indisponibilidade.
+O [guia de seleção de modelos](../knowledge/agents/model-selection.md), distribuído com as
+skills, diz para que serve cada modelo, quanto custa por ponto de inteligência, quais são
+trocáveis entre si e qual é a escada de `subir-regua`. A escolha do pedido vem primeiro,
+depois as instruções do projeto e, por fim, o guia. `delegar`, `subir-regua`,
+`representante`, `escrever-objetivo` e `revezar` o consultam. Não há arquivo de política a
+configurar. `revezar` usa as faixas do guia para trocar de provedor conforme o uso restante
+de cada plano.
 O agente verifica a seleção na ferramenta real; o arquivo não muda a conversa aberta nem
 autoriza delegação ou ações novas. `$propor` mantém a espera humana, salvo delegação explícita.
 

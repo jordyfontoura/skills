@@ -18,17 +18,23 @@ mesmo faz e anota.
 
 ## Como consultar
 
-Leve a dúvida a um contexto novo, com `delegar`, no papel `representative` e com o perfil
-de mesmo nome do guia de modelos. Entregue a pergunta, as opções com custos e
-consequências, as evidências e o que o usuário já decidiu ou preferiu, com a origem de cada
-coisa. Não entregue a resposta que você prefere.
+Leve a dúvida a um contexto novo, com `delegar` e o modelo que o guia de modelos indica
+para decidir no lugar do usuário ausente. Entregue a pergunta, as opções com custos e
+consequências, as evidências e o que o usuário já decidiu ou preferiu, com a origem de
+cada coisa. Não entregue a resposta que você prefere.
 
-O representante escolhe a opção mais sustentada pelas prioridades do usuário. Se as
-evidências não separarem as opções, escolhe a mais barata de reverter. Ele só lê: não
-edita, não executa e não delega.
+O contexto não conhece esta skill. Diga a ele, no pedido, que:
 
-Sem um contexto separado disponível, não faça o papel você mesmo. Registre a escolha como
-pendente e continue o que não depende dela.
+- decide no lugar do usuário ausente, dentro do que ele já disse;
+- escolhe a opção mais sustentada pelas prioridades do usuário e, se as evidências não
+  separarem as opções, a mais barata de reverter;
+- pode conferir fatos com leitura, mas não edita, não executa o que altere estado e não
+  delega;
+- devolve sem decidir o que a seção seguinte reserva ao usuário;
+- retorna a escolha, o motivo, as evidências, como reverter e o que ficou pendente.
+
+Sem um contexto separado disponível, não decida você mesmo no lugar dele. Registre a
+escolha como pendente e continue o que não depende dela.
 
 ## O que espera o usuário
 

@@ -9,17 +9,12 @@ Este repositório contém procedimentos em Markdown e configurações opcionais 
 - `knowledge/` contém referências de domínio compartilhadas, catalogadas em `knowledge/README.md`.
   As skills mantêm procedimentos e políticas e declaram seus guias com links diretos.
 - `.agents/skills/<nome>/` e `.claude/skills/<nome>/` são cópias sem categorias para uso dos agentes.
-- `.agents/roles/` contém as instruções canônicas do papel `representative`.
-- `knowledge/agents/model-selection.md` define perfis, seleção por papel e escadas e acompanha
-  as skills que o usam. `docs/MODELS.md` explica a adoção. `.agents/models.md` é uma
-  personalização opcional do projeto; TOML legado é preservado.
-- `.claude/agents/` adapta os papéis canônicos ao Claude Code.
-- `.codex/agents/` contém papéis em TOML para Codex. O Codex lê as cópias em `.agents/skills/`.
+- `knowledge/agents/model-selection.md` descreve os modelos, o custo por inteligência e a
+  escada de `subir-regua`, e acompanha as skills que o usam.
+- O Codex lê as cópias em `.agents/skills/`; o Claude Code, as de `.claude/skills/`.
 - `.claude-plugin/plugin.json` descreve o plugin `jordyfontoura-skills`, com os grupos de
   `skills/` e a versão. `.claude-plugin/marketplace.json` publica o repositório como o
   marketplace `jordyfontoura`; Claude Code e Codex leem os mesmos arquivos.
-- `agents/` é a cópia de `.claude/agents/` que o plugin carrega. O Codex não recebe papéis
-  pelo plugin.
 - `scripts/catalog.py` lê o catálogo e o índice de conhecimento, resolve dependências
   transitivas e adapta links relativos ao layout de instalação. `copy_files` gera referências
   em uma biblioteca compartilhada quando o destino difere da origem; por padrão, as cópias
@@ -30,14 +25,13 @@ Este repositório contém procedimentos em Markdown e configurações opcionais 
   das cópias. Links que saem de uma skill só podem apontar para referências catalogadas em
   `knowledge/`. O validador recusa links arbitrários, arquivos fora do índice, escapes da
   biblioteca, componentes executáveis no plugin e caracteres invisíveis.
-- `scripts/model_policy.py` valida e consulta a política, sem executar agentes ou fazer rede.
 - `scripts/samples.py` executa os cenários de `samples/` nos CLIs do Claude Code e do Codex,
   com e sem as skills, e registra as respostas e o consumo. Só `run` chama modelos; `check`
   compara hashes e é o que a CI executa nos PRs para `main`.
 - `.github/workflows/ci.yml` executa essa verificação e os testes do validador.
 - `cli/` contém o pacote TypeScript `@jordyfontoura/skills`. `scripts/package_cli.py` usa
   `catalog.py` para empacotar skills com links para `knowledge/harness/`, os guias uma única
-  vez, papéis e o exemplo neutro de modelos. O payload v2 declara as dependências de guias
+  vez e o exemplo neutro de modelos. O payload v2 declara as dependências de guias
   por skill e o catálogo de conhecimento. Ele não contém `references/knowledge/` por skill.
   O pacote publicado usa apenas Node.js; Python permanece na manutenção da origem.
 
@@ -56,7 +50,7 @@ inclusive links de referência; não depende de symlinks, variáveis de provedor
 conteúdo completo corresponde ao gerado pela origem atual. Guias adaptados, desatualizados
 ou desconhecidos interrompem a operação antes de qualquer escrita. Outros arquivos extras
 continuam sendo recusados. A biblioteca canônica nunca é reescrita pela sincronização.
-Os papéis acrescentam os metadados próprios de cada provedor. Quem inicia a consulta lê a política
+A coleção não distribui definições de agente. Quem inicia uma consulta lê a política
 local e verifica as capacidades reais das ferramentas. Campos nativos dos provedores não são
 alterados por essa política. Os scripts de manutenção usam apenas a biblioteca padrão do Python.
 
@@ -78,19 +72,13 @@ identifica alterações e ausências sem rede; a mesclagem continua na skill `at
 Isso inclui os guias compartilhados. O CLI preserva os outros caminhos de `knowledge/` e
 não converte nem remove automaticamente cópias de instalações anteriores.
 
-`cli/src/policy.ts` valida dados de políticas v2 e serializa tabelas Markdown sem ler ou
-reescrever políticas existentes. O configurador usa responsabilidades derivadas do guia
-canônico incluído no payload, sem uma segunda lista de suas descrições. Casos em
-`cli/test/fixtures/policy-cases.json` são compartilhados com os testes Python;
-`scripts/check_cli_policy.py` comprova que o Markdown gerado preserva os dados e é aceito pelo
-validador canônico. Esse helper é usado só na origem. O CLI não descobre modelos nem
-consulta provedores para verificar as preferências declaradas.
+O CLI não descobre modelos nem consulta provedores.
 
 O contexto de trabalho fica na conversa e nos documentos existentes. Um registro de
 decisões em Markdown preserva tarefas longas entre sessões; não há formato obrigatório,
 serviço ou banco de tarefas obrigatório. O harness não instala hooks, gerencia sessões
 nem mantém processos em segundo plano.
 
-Nomes de skills ficam em português; papéis, grupos, arquivos e demais identificadores, em inglês.
+Nomes de skills ficam em português; grupos, arquivos e demais identificadores, em inglês.
 Textos de leitura ficam em português brasileiro,
 conforme os [padrões](STANDARDS.md). A mesma regra vale para fontes e cópias dos provedores.
