@@ -26,7 +26,8 @@ Algumas skills podem levar o agente a agir fora do repositório quando você aut
 
 | Skill | Efeito possível |
 | --- | --- |
-| `delegar`, `subir-regua`, `representante` | Início de outros agentes, que podem receber contexto do projeto. |
+| `delegar`, `subir-regua`, `representante`, `revezar` | Início de outros agentes, que podem receber contexto do projeto. |
+| `aproveitar` | Trabalho sem aprovação a cada passo: inicia outros agentes, altera arquivos e faz commits locais numa branch própria. Não publica nem apaga. |
 | `pesquisar` | Acesso à internet. |
 | `atualizar-harness` | Leitura da origem desta coleção na rede. |
 

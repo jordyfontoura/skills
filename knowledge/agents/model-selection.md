@@ -1,6 +1,7 @@
 # Seleção de modelos
 
-- **Tipo:** guia de escolha; apoia `delegar`, `subir-regua`, `representante` e `revezar`.
+- **Tipo:** guia de escolha; apoia `delegar`, `subir-regua`, `representante`,
+  `revezar` e `aproveitar`.
 - **Aplicabilidade:** consultas e delegações autorizadas. Não autoriza delegar e não troca o
   modelo da conversa aberta.
 - **Origem e revisão:** números lidos no [Artificial Analysis](https://artificialanalysis.ai/)
@@ -90,7 +91,7 @@ que o modelo não oferece.
 ## Faixas de inteligência
 
 Modelos e esforços da mesma faixa são trocáveis entre si sem grande perda. É a base de
-`revezar`.
+`revezar` e de `aproveitar`.
 
 | Faixa | Índice | Opções |
 | --- | --- | --- |

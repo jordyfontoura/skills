@@ -16,7 +16,11 @@ export const scenarios = [
   { value: 'interface', label: 'Experimentar e avaliar interfaces', skills: ['criticar', 'prototipar'] },
 ];
 // Skills que outra precisa para funcionar; as demais citações são só sugestões.
-export const support: Record<string, string[]> = { representante: ['delegar'] };
+export const support: Record<string, string[]> = {
+  representante: ['delegar'],
+  revezar: ['delegar'],
+  aproveitar: ['revezar', 'delegar'],
+};
 const available = new Set(payload.skills.map(skill => skill.name));
 for (const name of [...scenarios.flatMap(s => s.skills), ...Object.keys(support), ...Object.values(support).flat()]) {
   if (!available.has(name)) throw new Error(`Recomendação aponta para skill ausente: ${name}`);
