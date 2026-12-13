@@ -23,6 +23,10 @@ compatibilidade.
 
 ### Adicionado
 
+- `aproveitar`: gasta sozinho o uso disponível dos planos melhorando o projeto. Escolhe o
+  que fazer, trabalha numa branch própria com commits locais e não consulta o usuário. Para
+  no ritmo uniforme, quando o plano acaba ou no horário pedido. Não publica, não apaga e não
+  gasta além dos planos. Ainda não foi exercitada em trabalho real.
 - `revezar`: distribui o trabalho pedido entre modelos de provedores diferentes conforme o
   uso restante de cada plano. Compara o uso com o ritmo uniforme da janela e escolhe, na
   mesma faixa de inteligência do guia, o provedor com mais folga. Lê o uso do Codex nos

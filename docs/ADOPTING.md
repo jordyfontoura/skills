@@ -15,7 +15,7 @@ os arquivos antes da instalação. Execute
 
 ## Plugin
 
-Os comandos estão no [README](../README.md#instalar). O plugin traz as 18 skills.
+Os comandos estão no [README](../README.md#instalar). O plugin traz as 19 skills.
 
 Dentro de uma sessão do Claude Code, a instalação também pode ser feita com
 `/plugin marketplace add jordyfontoura/skills` e
