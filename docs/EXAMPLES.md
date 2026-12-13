@@ -152,6 +152,18 @@ modelo de inteligência equivalente que tem mais folga.
 
 > $revezar Claude em 62% da semana, renova na quinta. Siga com a revisão dos três módulos.
 
+### [`aproveitar`](../skills/productivity/aproveitar/SKILL.md)
+
+Quando sobra uso nos planos e você quer que ele vire melhoria no projeto sem acompanhar. O
+agente escolhe o que fazer, trabalha numa branch própria com commits locais e não pergunta
+nada. Para na linha do ritmo uniforme, quando o plano acaba ou no horário que você der.
+
+> $aproveitar
+
+> $aproveitar gaste os tokens de sessão do antigravity
+
+> $aproveitar até 7am, com foco nos testes
+
 ### [`representante`](../skills/productivity/representante/SKILL.md)
 
 Quando você vai se ausentar e não quer que o trabalho pare para perguntar. O agente leva

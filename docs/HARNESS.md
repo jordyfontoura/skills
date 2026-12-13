@@ -186,6 +186,7 @@ Fontes em `skills/productivity/`.
 | `subir-regua` | Melhorar em degraus, com uma banca de famílias diferentes aprovando cada um. |
 | `delegar` | Delegar trabalho delimitado a outro contexto e conferir o resultado. |
 | `revezar` | Distribuir o trabalho entre modelos conforme o uso restante de cada plano. |
+| `aproveitar` | Gastar sozinho o uso disponível dos planos melhorando o projeto, sem consultar você. |
 | `representante` | Resolver escolhas no lugar do usuário ausente e registrar cada decisão. |
 
 ### Manutenção do harness
@@ -277,7 +278,7 @@ O [guia de seleção de modelos](../knowledge/agents/model-selection.md), distri
 skills, diz para que serve cada modelo, quanto custa por ponto de inteligência, quais são
 trocáveis entre si e qual é a escada de `subir-regua`. A escolha do pedido vem primeiro,
 depois as instruções do projeto e, por fim, o guia. `delegar`, `subir-regua`,
-`representante`, `escrever-objetivo` e `revezar` o consultam. Não há arquivo de política a
+`representante`, `escrever-objetivo`, `revezar` e `aproveitar` o consultam. Não há arquivo de política a
 configurar. `revezar` usa as faixas do guia para trocar de provedor conforme o uso restante
 de cada plano.
 O agente verifica a seleção na ferramenta real; o arquivo não muda a conversa aberta nem
