@@ -120,7 +120,7 @@ Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o ca
 | --- | --- |
 | `conceber` | Criar um produto por definição, referências, protótipo e objetivo, aprovando cada etapa. |
 | `prototipar` | Experimentar uma interação antes da implementação completa. |
-| `escrever-objetivo` | Preparar uma instrução de execução autônoma com limites claros e crítica no fim. |
+| `escrever-objetivo` | Preparar uma instrução de execução com limites, provas e avaliação proporcional ao risco. |
 
 ### Avaliar e melhorar
 
@@ -154,9 +154,31 @@ O nome interno da coleção é harness; daí os nomes das skills de manutenção
 
 ## Como o autor usa
 
-Frequência relativa nas conversas pessoais do autor, consultadas em 13/11/2026.
-Pedidos e declarações podem se sobrepor e não comprovam execução. O retrato é anterior à
-remoção de seis skills, que ainda aparecem nele.
+As avaliações finais combinam provas executáveis e crítica focada quando há julgamento.
+A escada de `subir-regua` só entra quando solicitada. Notas não compensam bloqueadores,
+e sugestões opcionais não reiniciam automaticamente a entrega.
+
+O [protocolo de avaliações](evals/README.md) compara a versão anterior, a candidata e a
+execução sem skills. A matriz real de agentes permanece pendente: a revisão técnica e os
+testes do ferramental não demonstram ganho comportamental.
+
+### Catálogo e avaliações
+
+![Distribuição dos cenários de avaliação](docs/assets/eval-coverage.svg)
+
+O retrato estrutural é gerado por `python scripts/render_project_metrics.py`, a partir das
+fontes em `skills/` e `evals/cases.json`. Os [dados](docs/data/project-metrics.json) registram
+a revisão consultada. Contagens de cenários representam cobertura planejada, não execuções
+aprovadas. Desenvolvimento e reserva são conjuntos separados; a reserva pública é procedural.
+
+### Histórico de uso
+
+Frequência relativa atualizada até 17/12/2026, às 09h14 (São Paulo), com 1.571 ocorrências
+identificadas: 608 pedidos do usuário e 963 declarações dos agentes. A atualização acrescenta
+57 ocorrências à auditoria de 12/12, após examinar mais 2.743 mensagens.
+Pedidos e declarações podem se sobrepor e não comprovam execução. Esses totais históricos
+incluem skills removidas; os gráficos mostram somente as skills do catálogo atual.
+Veja os [critérios e limites da contagem](docs/assets/README.md).
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/skill-usage-mobile.svg">

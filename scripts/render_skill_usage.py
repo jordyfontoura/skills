@@ -36,7 +36,7 @@ def panel(rows, x, y, title, label, maximum):
 
 
 def svg(data, mobile=False):
-    maximum = max(row["occurrences"] for key in ("user", "agent") for row in data[key])
+    maximum = max((row["occurrences"] for key in ("user", "agent") for row in data[key]), default=1) or 1
     width = 600 if mobile else 1200
     left, left_end = panel(data["user"], 40, 184, "Pedidos do usuário", "chamadas diretas", maximum)
     right_y = left_end + 100 if mobile else 184
@@ -49,7 +49,7 @@ def svg(data, mobile=False):
     subtitle = f'Conversas do autor · {date}'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">Frequência das skills nas conversas do autor</title>
-  <desc id="desc">{escape(subtitle)}. Pedidos diretos do usuário e declarações do agente, ordenados por frequência de uso, sem contagens visíveis. Repetições em mensagens diferentes contam. Mesma escala nos dois rankings.</desc>
+  <desc id="desc">{escape(subtitle)}. Somente skills do catálogo atual. Pedidos diretos do usuário e declarações do agente, ordenados por frequência de uso, sem contagens visíveis. Repetições em mensagens diferentes contam. Mesma escala nos dois rankings.</desc>
   <defs>
     <linearGradient id="bar"><stop stop-color="#71717a"/><stop offset="1" stop-color="#e4e4e7"/></linearGradient>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fafafa" fill-opacity="0.035"/></pattern>
@@ -57,7 +57,7 @@ def svg(data, mobile=False):
   <style>text {{ font-family: {FONT}; font-variant-numeric: tabular-nums; }}</style>
   <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="24" fill="#09090b" stroke="#27272a"/>
   <rect x="24" y="16" width="{width - 48}" height="106" fill="url(#dots)"/>
-  {text(40, 64, "Skills em uso", 36, weight=500)}
+  {text(40, 64, "Skills atuais em uso", 36, weight=500)}
   {text(40, 103, subtitle, 20, "#a1a1aa")}
   <path d="M40 132 H{width - 40}" stroke="#27272a"/>
   {divider}
@@ -72,7 +72,9 @@ def svg(data, mobile=False):
 
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    current_skills = {path.parent.name for path in (ROOT / "skills").glob("*/*/SKILL.md")}
     for key in ("user", "agent"):
+        data[key] = [row for row in data[key] if row["skill"] in current_skills]
         data[key].sort(key=lambda row: (-row["occurrences"], row["skill"]))
     for name, content in (("docs/assets/skill-usage.svg", svg(data)),
                           ("docs/assets/skill-usage-mobile.svg", svg(data, mobile=True))):
