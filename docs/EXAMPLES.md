@@ -51,7 +51,8 @@ considerando fontes, aplicabilidade e limites. A consulta não exige ler todos o
 Quando você quer tirar do zero um produto ou uma funcionalidade substancial. O agente
 mostra antes de construir: definição, referências, protótipo e referências finais, parando
 para sua aprovação ao fim de cada etapa. Depois que você aprova o objetivo, ele implementa
-e critica até o fim sem novas paradas.
+e executa a avaliação aprovada no objetivo sem novas paradas: provas executáveis e crítica
+focada quando houver julgamento. A escada só entra quando solicitada.
 
 > $conceber Quero um app para a clínica lembrar pacientes das consultas. Comece pela definição.
 

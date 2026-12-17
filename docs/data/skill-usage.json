@@ -1,55 +1,91 @@
 {
-  "snapshot_date": "2026-11-13",
-  "cutoff": "2026-11-13T16:08:15.602Z",
-  "thread_count": 256,
-  "source": "Mensagens das conversas pessoais do autor disponíveis no T3 Code.",
+  "snapshot_date": "2026-12-17",
+  "cutoff": "2026-12-17T12:14:29.668968+00:00",
+  "thread_count": 419,
+  "message_count": 35320,
+  "source": "Mensagens locais das conversas abertas pelo autor disponíveis no T3 Code; exclui a conversa desta atualização e conversas criadas por agentes ou pelo sistema.",
   "counting_unit": "Uma ocorrência por skill em cada mensagem, incluindo repetições em mensagens diferentes.",
-  "method": "Pedidos diretos e declarações explícitas, com conferência das menções ambíguas. Exclui catálogos, citações, recomendações, edição das próprias skills, instruções em goals/automações, mensagens herdadas e atividade interna de subagentes. Nomes históricos reunidos conforme o CHANGELOG.",
+  "method": "Busca por chamadas com $ ou / e por declarações explícitas de uso do agente, seguida de conferência de menções ambíguas. Chamadas sem marcador entram somente quando o pedido de uso da skill é inequívoco. Exclui catálogos, citações, blocos de código, recomendações, edição das próprias skills, instruções em goals/automações, mensagens herdadas e atividade interna de subagentes. Nomes históricos reunidos conforme o CHANGELOG; inclui skills removidas. Menções sem declaração identificável podem não ser contadas. Atualização incremental em 17/12/2026: preserva a auditoria de 12/12 e classifica as mensagens posteriores ao seu corte. Notificações de tarefas delegadas são excluídas das ocorrências. Renomeações atuais aplicadas também aos registros históricos.",
   "user": [
     {
-      "skill": "conselho",
-      "occurrences": 70,
-      "threads": 32
+      "skill": "propor",
+      "occurrences": 137,
+      "threads": 73
     },
     {
-      "skill": "pesquisar-web",
-      "occurrences": 50,
-      "threads": 28
+      "skill": "conselho",
+      "occurrences": 86,
+      "threads": 47
+    },
+    {
+      "skill": "pesquisar",
+      "occurrences": 75,
+      "threads": 51
     },
     {
       "skill": "escrever-objetivo",
-      "occurrences": 38,
-      "threads": 27
-    },
-    {
-      "skill": "propor",
-      "occurrences": 37,
-      "threads": 24
-    },
-    {
-      "skill": "entrevistar",
-      "occurrences": 27,
-      "threads": 18
-    },
-    {
-      "skill": "andamento",
-      "occurrences": 20,
-      "threads": 8
-    },
-    {
-      "skill": "prototipar",
-      "occurrences": 17,
-      "threads": 5
+      "occurrences": 49,
+      "threads": 36
     },
     {
       "skill": "criticar",
-      "occurrences": 7,
-      "threads": 2
+      "occurrences": 42,
+      "threads": 21
+    },
+    {
+      "skill": "andamento",
+      "occurrences": 35,
+      "threads": 15
+    },
+    {
+      "skill": "entrevistar",
+      "occurrences": 35,
+      "threads": 24
     },
     {
       "skill": "escrever-claro",
+      "occurrences": 31,
+      "threads": 17
+    },
+    {
+      "skill": "esclarecer",
+      "occurrences": 29,
+      "threads": 18
+    },
+    {
+      "skill": "prototipar",
+      "occurrences": 24,
+      "threads": 10
+    },
+    {
+      "skill": "fazer-direto",
+      "occurrences": 18,
+      "threads": 10
+    },
+    {
+      "skill": "subir-regua",
+      "occurrences": 14,
+      "threads": 9
+    },
+    {
+      "skill": "redigir",
+      "occurrences": 12,
+      "threads": 9
+    },
+    {
+      "skill": "conhecer-ferramentas",
+      "occurrences": 5,
+      "threads": 4
+    },
+    {
+      "skill": "atualizar-harness",
       "occurrences": 4,
-      "threads": 3
+      "threads": 4
+    },
+    {
+      "skill": "aproveitar",
+      "occurrences": 2,
+      "threads": 1
     },
     {
       "skill": "configurar-harness",
@@ -67,27 +103,7 @@
       "threads": 2
     },
     {
-      "skill": "melhorar-harness",
-      "occurrences": 2,
-      "threads": 2
-    },
-    {
-      "skill": "atualizar-harness",
-      "occurrences": 1,
-      "threads": 1
-    },
-    {
-      "skill": "conhecer-ferramentas",
-      "occurrences": 1,
-      "threads": 1
-    },
-    {
       "skill": "delegar",
-      "occurrences": 1,
-      "threads": 1
-    },
-    {
-      "skill": "esclarecer",
       "occurrences": 1,
       "threads": 1
     },
@@ -97,166 +113,141 @@
       "threads": 1
     },
     {
-      "skill": "fazer-direto",
+      "skill": "retrospectiva",
       "occurrences": 1,
       "threads": 1
     },
     {
-      "skill": "descrever-pr",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "diagnosticar",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "especificar",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "implementar",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "integrar",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "passar-contexto",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "reconciliar",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "revisar",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "tratar-revisao",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "verificar-aceite",
-      "occurrences": 0,
-      "threads": 0
+      "skill": "revezar",
+      "occurrences": 1,
+      "threads": 1
     }
   ],
   "agent": [
     {
       "skill": "diagnosticar",
-      "occurrences": 97,
-      "threads": 29
+      "occurrences": 134,
+      "threads": 59
     },
     {
       "skill": "implementar",
-      "occurrences": 94,
-      "threads": 37
+      "occurrences": 128,
+      "threads": 76
+    },
+    {
+      "skill": "pesquisar",
+      "occurrences": 63,
+      "threads": 44
     },
     {
       "skill": "delegar",
-      "occurrences": 67,
-      "threads": 24
+      "occurrences": 62,
+      "threads": 23
     },
     {
       "skill": "especificar",
-      "occurrences": 61,
+      "occurrences": 54,
       "threads": 25
     },
     {
+      "skill": "propor",
+      "occurrences": 51,
+      "threads": 32
+    },
+    {
       "skill": "conselho",
-      "occurrences": 41,
-      "threads": 21
+      "occurrences": 45,
+      "threads": 26
+    },
+    {
+      "skill": "andamento",
+      "occurrences": 38,
+      "threads": 14
     },
     {
       "skill": "verificar-aceite",
-      "occurrences": 41,
-      "threads": 17
+      "occurrences": 37,
+      "threads": 16
     },
     {
-      "skill": "pesquisar-web",
-      "occurrences": 33,
-      "threads": 20
+      "skill": "escrever-claro",
+      "occurrences": 36,
+      "threads": 33
+    },
+    {
+      "skill": "tratar-revisao",
+      "occurrences": 30,
+      "threads": 10
+    },
+    {
+      "skill": "escrever-objetivo",
+      "occurrences": 29,
+      "threads": 24
+    },
+    {
+      "skill": "prototipar",
+      "occurrences": 28,
+      "threads": 12
     },
     {
       "skill": "entrevistar",
       "occurrences": 26,
-      "threads": 18
-    },
-    {
-      "skill": "escrever-claro",
-      "occurrences": 26,
-      "threads": 23
-    },
-    {
-      "skill": "andamento",
-      "occurrences": 24,
-      "threads": 7
-    },
-    {
-      "skill": "tratar-revisao",
-      "occurrences": 24,
-      "threads": 7
-    },
-    {
-      "skill": "escrever-objetivo",
-      "occurrences": 22,
-      "threads": 18
-    },
-    {
-      "skill": "configurar-harness",
-      "occurrences": 19,
-      "threads": 19
-    },
-    {
-      "skill": "passar-contexto",
-      "occurrences": 18,
-      "threads": 14
-    },
-    {
-      "skill": "propor",
-      "occurrences": 17,
-      "threads": 12
-    },
-    {
-      "skill": "revisar",
-      "occurrences": 16,
-      "threads": 10
+      "threads": 20
     },
     {
       "skill": "integrar",
-      "occurrences": 14,
-      "threads": 12
+      "occurrences": 26,
+      "threads": 21
     },
     {
-      "skill": "prototipar",
-      "occurrences": 14,
-      "threads": 4
-    },
-    {
-      "skill": "atualizar-harness",
-      "occurrences": 12,
-      "threads": 11
-    },
-    {
-      "skill": "reconciliar",
-      "occurrences": 10,
-      "threads": 7
+      "skill": "revisar",
+      "occurrences": 24,
+      "threads": 13
     },
     {
       "skill": "criticar",
-      "occurrences": 8,
-      "threads": 3
+      "occurrences": 21,
+      "threads": 13
+    },
+    {
+      "skill": "atualizar-harness",
+      "occurrences": 18,
+      "threads": 17
+    },
+    {
+      "skill": "configurar-harness",
+      "occurrences": 17,
+      "threads": 17
+    },
+    {
+      "skill": "passar-contexto",
+      "occurrences": 16,
+      "threads": 13
+    },
+    {
+      "skill": "reconciliar",
+      "occurrences": 16,
+      "threads": 13
+    },
+    {
+      "skill": "esclarecer",
+      "occurrences": 13,
+      "threads": 10
+    },
+    {
+      "skill": "conhecer-ferramentas",
+      "occurrences": 10,
+      "threads": 10
+    },
+    {
+      "skill": "fazer-direto",
+      "occurrences": 9,
+      "threads": 5
+    },
+    {
+      "skill": "descrever-pr",
+      "occurrences": 7,
+      "threads": 7
     },
     {
       "skill": "examinar-eficiencia",
@@ -264,39 +255,44 @@
       "threads": 3
     },
     {
-      "skill": "esclarecer",
-      "occurrences": 4,
-      "threads": 4
+      "skill": "redigir",
+      "occurrences": 6,
+      "threads": 6
     },
     {
-      "skill": "melhorar-harness",
-      "occurrences": 4,
-      "threads": 4
+      "skill": "subir-regua",
+      "occurrences": 6,
+      "threads": 2
     },
     {
-      "skill": "conhecer-ferramentas",
+      "skill": "retrospectiva",
+      "occurrences": 3,
+      "threads": 3
+    },
+    {
+      "skill": "revezar",
       "occurrences": 2,
       "threads": 2
     },
     {
-      "skill": "descrever-pr",
-      "occurrences": 2,
-      "threads": 2
+      "skill": "aproveitar",
+      "occurrences": 1,
+      "threads": 1
     },
     {
       "skill": "entrevistar-por-arquivo",
-      "occurrences": 2,
-      "threads": 2
-    },
-    {
-      "skill": "examinar-arquitetura",
-      "occurrences": 0,
-      "threads": 0
-    },
-    {
-      "skill": "fazer-direto",
-      "occurrences": 0,
-      "threads": 0
+      "occurrences": 1,
+      "threads": 1
     }
-  ]
+  ],
+  "update": {
+    "mode": "incremental",
+    "baseline_cutoff": "2026-12-12T20:53:25.171Z",
+    "baseline_threads": 398,
+    "baseline_messages": 32577,
+    "new_messages": 2743,
+    "new_occurrences": 57,
+    "thread_count_scope": "Conversas de autoria do usuário disponíveis no corte atual; não é um censo refeito da base anterior.",
+    "message_count_scope": "Soma das mensagens da auditoria anterior e das mensagens posteriores ao corte, sem reclassificar o histórico anterior."
+  }
 }

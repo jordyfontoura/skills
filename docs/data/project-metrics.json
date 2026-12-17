@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-17T12:16:59.954006+00:00",
+  "revision": "01eb7860f0b434e76f591d4e9bb3857964fe7f72",
+  "skill_count": 19,
+  "case_count": 10,
+  "splits": {
+    "development": 7,
+    "holdout": 3
+  },
+  "modes": {
+    "observed": 7,
+    "questionnaire": 3
+  },
+  "variants": 3,
+  "planned_runs_at_three_trials": 90,
+  "behavioral_matrix_status": "pending",
+  "sources": [
+    "skills/*/*/SKILL.md",
+    "evals/cases.json"
+  ],
+  "limits": "Contagens estruturais, não resultados de execução nem ganho comportamental."
+}
