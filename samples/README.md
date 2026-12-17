@@ -28,6 +28,12 @@ Compare `without-skills` e `with-skills` lado a lado para ver se a skill ajuda. 
 
 ## Gerar
 
+Em 17/12/2026, o Opus 5.5 medium foi substituído na matriz ativa pelo GPT-6.2 Astra low,
+com autorização do mantenedor após esgotamento da cota semanal do Claude. As pastas do
+Opus preservam resultados históricos e não pertencem à matriz ativa de `models.toml`.
+Os resultados do Astra são execuções novas, sem reaproveitar respostas ou hashes do Opus.
+A matriz ativa compara dois modelos GPT; não mede diversidade entre famílias de modelos.
+
 Requer Python 3.11 ou mais recente e os CLIs `claude` e `codex` autenticados. As execuções
 consomem a cota das suas assinaturas.
 

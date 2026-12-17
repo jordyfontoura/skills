@@ -1,0 +1,22 @@
+{
+  "inputs_hash": "e284af955bbe8afb732fb01483ede80994c38d7de567040db23647d98266e40b",
+  "provider": "codex",
+  "model": "gpt-6.2-astra",
+  "effort": "low",
+  "cli_version": "codex-cli 0.178.0",
+  "skills_used": [
+    "pesquisar"
+  ],
+  "files": [],
+  "metrics": {
+    "input_tokens": 58785,
+    "cached_input_tokens": 49333,
+    "output_tokens": 968,
+    "reasoning_tokens": 0,
+    "tool_calls": 5,
+    "duration_seconds": 37,
+    "reply_words": 510,
+    "turns": 1
+  },
+  "generated_at": "2026-12-17T12:48:21Z"
+}
