@@ -78,7 +78,9 @@ da intenção, das referências e dos padrões pertinentes. A crítica não alte
 Em UI e UX, usa a rubrica de interface, com severidade e base declaradas. Sempre entrega
 nota geral e, quando pertinente, notas por categoria. As notas de qualidade têm duas casas
 decimais, como `9.73` ou `7.00`, na escala padrão de 0 a 10, cujo máximo é `10.00`.
-Sem limiar combinado, a nota mínima de aprovação é `7.00`.
+Sem limiar combinado, a nota mínima de aprovação é `7.00`. Nota suficiente não compensa
+bloqueador nem prova obrigatória ausente. Melhorias opcionais ficam registradas para outro
+trabalho, sem reiniciar automaticamente a avaliação.
 
 > $criticar Critique a tela de agendamento no celular para pacientes que marcam a primeira consulta. Use nosso design system.
 

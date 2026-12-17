@@ -7,6 +7,18 @@ compatibilidade.
 
 ## [Não lançado]
 
+- `escrever-objetivo` e `conceber` adotam avaliação final proporcional ao risco: provas
+  executáveis, crítica focada quando houver julgamento e orçamento de revisão explícito.
+  A escada deixa de ser padrão; `subir-regua` entra quando solicitado, preservando suas
+  bancas e limites. Implementação e avaliação autorizadas continuam sem pausa entre elas.
+- `criticar` e `subir-regua` distinguem bloqueadores, melhorias opcionais e hipóteses,
+  com critérios de resolução. Notas permanecem, mas não compensam bloqueadores ou provas
+  ausentes. Sugestões opcionais não reiniciam a entrega.
+- Avaliações comportamentais em `evals/`: dez casos (sete de desenvolvimento e três
+  reservados), condições anterior/candidata/sem skills, entradas congeladas, materialização
+  isolada por caso e conferência de julgamentos com evidências. A matriz de agentes ainda
+  não foi executada; testes do ferramental não demonstram ganho das skills.
+
 - O guia de modelos é reescrito e fica bem menor. Em vez de perfis e papéis, ele diz para
   que serve cada modelo, com índice de inteligência, custo por tarefa e custo por ponto
   lidos no Artificial Analysis em 12/12/2026, o índice por esforço, as faixas de modelos
@@ -34,8 +46,8 @@ compatibilidade.
   registros locais e pede ao usuário o do Claude Code e do Antigravity.
 - `conceber`: conduz a criação de um produto mostrando antes de construir. Passa por
   definição, referências, protótipo, referências finais e um objetivo que implementa e
-  critica até o fim. O usuário aprova o fim de cada uma das cinco primeiras etapas; entre
-  implementar e criticar não há parada.
+  avalia proporcionalmente ao risco. O usuário aprova o fim de cada uma das cinco primeiras
+  etapas; entre implementar e avaliar não há parada.
 - `representante`: resolve escolhas no lugar do usuário ausente, num contexto separado, e
   registra cada decisão para revisão. Ações irreversíveis ou externas, mudanças no que o
   usuário exigiu e esperas de `propor` continuam aguardando o usuário.
@@ -51,8 +63,9 @@ compatibilidade.
   autorização e a forma de avaliar. O fluxo com especificação dá lugar a referências,
   protótipo e um registro de decisões, falhas e tentativas mantido no projeto. É uma
   decisão do autor pela experiência de uso, sem comparação em execuções equivalentes.
-- `escrever-objetivo` vai de 62 para 44 linhas e passa a incluir a crítica do fim, com
-  limiar e escada, e o registro de decisões. `delegar` vai de 90 para 52 e passa a
+- `escrever-objetivo` vai de 62 para 51 linhas e passa a incluir avaliação final
+  proporcional ao risco, orçamento de revisão, critérios de encerramento e o registro de
+  decisões; `subir-regua` entra somente quando solicitada. `delegar` vai de 90 para 52 e passa a
   escolher o modelo pelo tipo de trabalho, no guia de modelos. `prototipar`
   vai de 50 para 39 e pede que o experimento ataque a maior dúvida.
 - O CLI troca os cenários de instalação pelos do catálogo novo.
@@ -77,8 +90,8 @@ compatibilidade.
   instruções do projeto. Arquivos de política de versões anteriores não são mais lidos.
 
 Para quem usava estas skills: peça o trabalho direto, e use `conceber` para um produto
-novo, `criticar` com `subir-regua` para avaliar e melhorar, e o registro de decisões do
-projeto para retomar entre sessões.
+novo, `criticar` para avaliar (com `subir-regua` quando pedir escada), e o registro de
+decisões do projeto para retomar entre sessões.
 
 - `especificar` foi removida.
 - `implementar` foi removida.

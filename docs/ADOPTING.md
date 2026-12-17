@@ -49,7 +49,8 @@ Adapte o texto às regras do seu projeto. As skills funcionam sem ele quando cha
   protótipo e referências finais, com minha aprovação ao fim de cada etapa.
 - Documente no projeto as decisões com seu motivo, as falhas, as tentativas que não deram
   certo e o que ficou pendente. Outra sessão retoma por esse registro.
-- Para avaliar, use `criticar`; para melhorar até aprovar, `criticar` com `subir-regua`.
+- Para avaliar quando houver julgamento, use `criticar`; use `subir-regua` apenas quando
+  pedir uma melhoria em degraus.
 - Delegue apenas divisões autorizadas com ganho concreto; ter um guia de modelos não obriga uma consulta.
 - Depois de duas correções sem resolver o mesmo defeito, pare de remendar e reproduza a causa.
 - Não force push, não use `--no-verify` e não enfraqueça uma verificação para passar.

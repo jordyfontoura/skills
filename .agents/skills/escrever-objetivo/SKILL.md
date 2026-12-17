@@ -1,6 +1,6 @@
 ---
 name: escrever-objetivo
-description: Escreve uma instrução de execução autônoma com resultado, referências, limites e condição verificável de conclusão, incluindo a crítica do fim. Não inicia a execução.
+description: Escreve uma instrução de execução autônoma com resultado, referências, limites, condição verificável de conclusão e avaliação proporcional ao risco. Não inicia a execução.
 license: Apache-2.0
 ---
 
@@ -21,10 +21,18 @@ Inclua:
   os requisitos que os substituem, e o repositório e os caminhos relevantes.
 - **Condição de pronto:** todo o escopo implementado, as jornadas das referências
   funcionando com evidência observada e as verificações do projeto passando.
-- **Crítica do fim:** depois de tudo implementado, `criticar` no modo `subir-regua` contra
-  as referências, com o limiar e a escada combinados. Sem limiar combinado, `7.00`; sem
-  escada, a do guia de modelos. A execução corrige em lote o que a crítica mostrar
-  e só então critica de novo, sem parar para pedir aprovação entre implementar e criticar.
+- **Avaliação final:** escolha pelo risco e pelas dúvidas restantes. Para comportamento
+  verificável, indique testes e jornadas exigidos. Para julgamento, indique uma crítica
+  focada, com cobertura e independência quando autorizada. Inclua `subir-regua` somente
+  quando o usuário pedir a escada; preserve então seu limiar, bancas e regras.
+  Não acrescente delegação por padrão.
+- **Orçamento de revisão:** registre o limite de rodadas ou tempo combinado. Sem pedido,
+  proponha uma crítica e uma reavaliação das correções, apenas se houver julgamento
+  necessário. O limite não dispensa provas nem transforma pendências em aprovação.
+  Implementação e avaliação autorizadas seguem sem nova aprovação entre elas.
+- **Encerramento:** defeitos que violam critérios, pisos ou jornadas em escopo impedem
+  concluir. Melhorias opcionais vão para pendências, com motivo; não reabrem a entrega.
+  Nota favorável não compensa defeito bloqueador nem prova ausente.
 - **Limites:** arquivos e ambiente sob responsabilidade, exclusões e o que não pode mudar.
   Regras e verificações que o projeto já exige continuam valendo.
 - **Registro:** onde documentar decisões com motivo, falhas, tentativas sem sucesso e
