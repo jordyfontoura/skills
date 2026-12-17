@@ -16,6 +16,9 @@ e, quando a banca de um degrau aprova, submeter o resultado a uma banca mais exi
 
 ## Fixar o combinado antes da primeira rodada
 
+A escada é um modo solicitado, não a avaliação padrão de toda entrega. Quando solicitada,
+preserve os degraus e o mínimo de famílias; falta de cota não autoriza diminuir o combinado.
+
 Registre na conversa, sem reabrir decisões já tomadas:
 
 - **Objeto e versão inicial:** o que melhorar, com versão recuperável, como um commit.
@@ -57,7 +60,7 @@ salvo nova decisão do usuário. Não troque avaliadores por conta própria.
    qualquer coisa. Cada achado é uma alegação a conferir contra o objeto; um achado sem
    evidência suficiente pode ser rejeitado com o motivo registrado. As sugestões são meios,
    não requisitos.
-3. **Corrigir em lote.** Trate todos os achados válidos que fizerem sentido, por prioridade,
+3. **Corrigir em lote.** Trate os bloqueadores confirmados, por prioridade,
    e repita as provas afetadas, inclusive as de itens já aprovados. Só então peça nova
    avaliação: não reavalie a cada correção.
 4. **Decidir a referência.** A nova versão substitui a referência apenas se não houver
@@ -68,7 +71,14 @@ salvo nova decisão do usuário. Não troque avaliadores por conta própria.
    tinha aprovado uma versão anterior só precisa avaliar a candidata que os demais
    aprovaram. Não repita a avaliação de uma mesma versão para obter nota melhor.
 
-O degrau está cumprido quando todos os avaliadores da banca aprovaram **a mesma versão**.
+Separe bloqueadores, melhorias opcionais e hipóteses como em `criticar`, com critério e
+prova de resolução. Sugestões opcionais ficam no registro para outro trabalho; não geram
+um novo ciclo por si. Uma mudança opcional escolhida dentro do escopo invalida as provas
+afetadas e precisa de revalidação, sem aumentar o orçamento da escada.
+
+O degrau está cumprido quando todos os avaliadores presentes da banca aprovaram **a mesma
+versão**, respeitado o mínimo de famílias, sem bloqueadores confirmados nem provas
+obrigatórias ausentes. Nota suficiente com bloqueador aberto não é aprovação do degrau.
 
 Quem implementa não avalia o próprio trabalho. Quando um avaliador for da mesma família de
 quem implementou, o relato registra que a independência dele é mais fraca.

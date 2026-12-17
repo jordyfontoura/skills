@@ -27,7 +27,16 @@ Este repositório contém procedimentos em Markdown e configurações opcionais 
   biblioteca, componentes executáveis no plugin e caracteres invisíveis.
 - `scripts/samples.py` executa os cenários de `samples/` nos CLIs do Claude Code e do Codex,
   com e sem as skills, e registra as respostas e o consumo. Só `run` chama modelos; `check`
-  compara hashes e é o que a CI executa nos PRs para `main`.
+  compara hashes e é o que a CI executa nos PRs para `main`. As amostras versionam respostas
+  reais para mostrar no diff de um PR o efeito de uma mudança nas skills, sem julgamento
+  estruturado nem comparação pareada contra uma revisão anterior.
+- `evals/` e `scripts/evals.py` mantêm o protocolo de avaliação comportamental pareada
+  (`baseline`, `candidate` e `without-skills`), com casos de desenvolvimento e reservados em
+  `evals/cases.json`. `prepare` congela a revisão anterior, o catálogo atual e os casos por
+  hash; `materialize` monta o ambiente isolado de cada caso com apenas suas skills e
+  referências transitivas; `assess` confere a integridade e a completude de julgamentos com
+  evidências. Diferente de `samples.py`, `evals.py` não chama modelos nem executa agentes: a
+  execução da matriz e a revisão dos julgamentos ficam externas ao script.
 - `.github/workflows/ci.yml` executa essa verificação e os testes do validador.
 - `cli/` contém o pacote TypeScript `@jordyfontoura/skills`. `scripts/package_cli.py` usa
   `catalog.py` para empacotar skills com links para `knowledge/harness/`, os guias uma única

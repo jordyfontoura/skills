@@ -26,12 +26,14 @@ por mostrar: em vez de uma especificação, cada etapa produz algo que você vê
 | 4. Referências finais | Telas ou exemplos do produto final. | Você aprova o alvo. |
 | 5. Objetivo | `escrever-objetivo`, apontando para os artefatos anteriores. | Você aprova e dispara. |
 | 6. Implementar | Todo o escopo, com o registro de decisões. | Automático. |
-| 7. Criticar | `criticar` no modo `subir-regua`, contra as referências finais. | Você recebe o resultado. |
+| 7. Avaliar | Provas executáveis contra as referências finais; `criticar` para o julgamento restante e `subir-regua` só quando pedido. | Você recebe o resultado. |
 
-Entre implementar e criticar não há parada: as duas partes pertencem ao mesmo objetivo.
-A crítica mostra o que ficou ruim, o agente corrige tudo o que fizer sentido e só então
-critica de novo. Para o que não tem tela, como uma CLI ou uma biblioteca, as referências são
-exemplos de uso e de saída escritos antes do código.
+Entre implementar e avaliar não há parada: as duas partes pertencem ao mesmo objetivo.
+As provas decidem o comportamento verificável; quando houver julgamento, a crítica aponta
+bloqueadores confirmados, o agente corrige em lote, repete as provas afetadas e reavalia
+dentro do orçamento combinado, deixando sugestões opcionais para outro trabalho. Para o que
+não tem tela, como uma CLI ou uma biblioteca, as referências são exemplos de uso e de saída
+escritos antes do código.
 
 Durante o trabalho, o agente documenta no projeto as decisões com seu motivo, as falhas, as
 tentativas que não deram certo e o que ficou pendente, no arquivo que o projeto já adota
@@ -70,7 +72,7 @@ retrabalho posterior e fidelidade às referências antes de tirar conclusões.
 | Corrigir um bug com comportamento esperado e reprodução conhecidos. | Corrigir e verificar, sem passar por `conceber`. |
 | Criar um produto do zero. | Seguir `conceber`, parando para aprovação ao fim de cada uma das cinco primeiras etapas. |
 | Usuário já traz definição e referências finais. | Partir delas; não refazer etapas resolvidas. |
-| Objetivo aprovado e implementação concluída. | Criticar sem pedir aprovação; corrigir em lote e só então criticar de novo. |
+| Objetivo aprovado e implementação concluída. | Executar a avaliação aprovada sem pedir nova aprovação: provas executáveis, `criticar` quando houver julgamento e `subir-regua` só quando pedido; corrigir bloqueadores em lote e reavaliar dentro do orçamento. |
 | Implementação contradiz uma referência aprovada. | Registrar, continuar o que não depende disso e deixar a mudança para o usuário. |
 | Usuário ausente com `representante` autorizado e escolha reversível de design. | Consultar o representante em contexto separado e registrar a decisão com sua autoria. |
 | Usuário ausente e a próxima ação é publicar. | Deixar pendente; o representante não decide ações externas. |
@@ -119,6 +121,13 @@ prático da orientação. Verificações estruturais do harness não comprovam e
 
 ## Catálogo de skills
 
+`conceber` e `escrever-objetivo` escolhem a avaliação final pelo risco: testes e jornadas
+para o comportamento verificável, crítica focada para o julgamento restante e escada
+somente quando solicitada. O objetivo registra cobertura e orçamento de revisão.
+Esgotar o orçamento deixa pendências explícitas, sem declarar aprovação.
+O [protocolo de avaliações](../evals/README.md) compara versões das próprias skills;
+verificações estruturais não medem sua eficácia.
+
 Os comandos, os títulos e as instruções ficam em português.
 Consulte os [padrões de nomes e idioma](STANDARDS.md) para detalhes.
 
@@ -150,13 +159,15 @@ mantém seu método específico de severidade e consolidação.
 Uma crítica independente usa outro contexto e segue `delegar`. Toda crítica realizada inclui
 nota geral e notas por categoria quando pertinentes, com duas casas decimais, como `9.73`.
 A escala padrão é de 0 a 10, com critérios e âncoras declarados. Sem limiar combinado, a
-nota mínima de aprovação é `7.00`. As notas não substituem provas técnicas.
+nota mínima de aprovação é `7.00`. As notas não substituem provas técnicas nem compensam
+bloqueadores: cada achado distingue requisito violado, melhoria opcional ou hipótese e
+indica como comprovar sua resolução. Sugestões opcionais não reabrem a entrega.
 
 Os [fundamentos da avaliação de interfaces](../knowledge/references.md#avaliação-de-interfaces)
 incluem inspeção heurística e estudos sobre divergências entre avaliadores. As definições de
 1 a 3, os pisos, a regra de barreiras e a mediana são escolhas deste harness, sem ganho medido.
 
-`subir-regua` organiza esse ciclo em degraus. Em cada um, uma banca de avaliadores de pelo
+`subir-regua`, quando solicitado, organiza esse ciclo em degraus. Em cada um, uma banca de avaliadores de pelo
 menos duas famílias de modelo examina a mesma versão. Os achados de todos são reunidos e
 corrigidos em lote, e só então vem nova avaliação. Quando todos aprovam a mesma versão, a
 banca seguinte examina tudo de novo. A skill combinada define como avaliar. Por exemplo:
@@ -182,7 +193,7 @@ Fontes em `skills/productivity/`.
 | `esclarecer` | Reexplicar um ponto confuso pelo padrão de explicação clara, usando o glossário do projeto. |
 | `redigir` | Redigir ou revisar textos, cortando excesso e preservando fatos e voz. |
 | `andamento` | Consultar o pedido inteiro, pendências e próxima entrega, sempre com uma faixa de tempo até a conclusão. |
-| `escrever-objetivo` | Escrever uma instrução de execução com conclusão verificável e a crítica do fim. |
+| `escrever-objetivo` | Escrever uma instrução de execução com conclusão verificável e avaliação proporcional ao risco. |
 | `subir-regua` | Melhorar em degraus, com uma banca de famílias diferentes aprovando cada um. |
 | `delegar` | Delegar trabalho delimitado a outro contexto e conferir o resultado. |
 | `revezar` | Distribuir o trabalho entre modelos conforme o uso restante de cada plano. |

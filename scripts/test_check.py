@@ -61,7 +61,7 @@ class ValidationTests(unittest.TestCase):
         self.workspace = tempfile.TemporaryDirectory(dir=ROOT / "scripts")
         self.addCleanup(self.workspace.cleanup)
         self.root = Path(self.workspace.name)
-        for directory in (".agents", ".claude", ".claude-plugin", "docs", "skills", "knowledge"):
+        for directory in (".agents", ".claude", ".claude-plugin", "docs", "skills", "knowledge", "evals"):
             shutil.copytree(ROOT / directory, self.root / directory)
         # Inclui a documentação referenciada na raiz sem copiar dependências ou builds.
         shutil.copytree(ROOT / "cli", self.root / "cli", ignore=shutil.ignore_patterns(
@@ -393,6 +393,35 @@ class ValidationTests(unittest.TestCase):
             "das skills `unslop` e `technical-writing`", "de duas skills"))
         errors, _ = validate(self.root)
         self.assertTrue(any("exceção de nome antigo sem uso" in e for e in errors), errors)
+
+    def test_evals_are_covered_by_text_markdown_and_stale_name_checks(self):
+        self.edit("evals/README.md", lambda t: t + "\n[Ausente](nao-existe.md)\n")
+        errors, _ = validate(self.root)
+        self.assertTrue(
+            any("evals/README.md" in e.replace("\\", "/") and "link quebrado: nao-existe.md" in e for e in errors),
+            errors,
+        )
+
+        self.setUp()
+        self.edit("evals/cases.json", lambda t: t.replace("Confirmar", "Confirmar\u200b", 1))
+        errors, _ = validate(self.root)
+        self.assertTrue(
+            any("evals/cases.json" in e.replace("\\", "/") and "U+200B" in e for e in errors),
+            errors,
+        )
+
+        self.setUp()
+        self.edit("evals/README.md", lambda t: t + "\nUse `revisar` para conferir.\n")
+        errors, _ = validate(self.root)
+        self.assertTrue(
+            any("evals/README.md:" in e.replace("\\", "/") and "skill removida `revisar`" in e for e in errors),
+            errors,
+        )
+
+        self.setUp()
+        (self.root / "evals/cases.json").write_text("{invalido", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            validate(self.root)
 
 
 if __name__ == "__main__":

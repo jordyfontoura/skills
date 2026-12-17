@@ -16,7 +16,7 @@ PLUGIN_FIELDS = {"name", "version", "description", "author", "homepage", "reposi
 CATALOG_DOCUMENTS = ("README.md", "docs/HARNESS.md")
 EXECUTABLE_COMPONENTS = ("hooks", "bin", "monitors", "commands", ".mcp.json", ".lsp.json")
 TEXT_DIRECTORIES = ("skills", "docs", "scripts", ".agents", ".claude", ".claude-plugin", ".github",
-                    "knowledge")
+                    "knowledge", "evals")
 TEXT_SUFFIXES = {".md", ".json", ".toml", ".py", ".yml", ".yaml", ".svg", ""}
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff"
                     "\U000e0000-\U000e007f\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
@@ -116,7 +116,8 @@ def validate(root=ROOT):
         require(not (root / relative).exists(),
                 f"{relative}: o plugin não distribui componentes executáveis")
 
-    for path in sorted(root.glob("*.json")) + [root / ".claude/settings.json"]:
+    for path in (sorted(root.glob("*.json")) + [root / ".claude/settings.json"]
+                 + sorted((root / "evals").glob("*.json"))):
         json.loads(read(path))
     text_files = [p for p in root.iterdir() if p.is_file()]
     for relative in TEXT_DIRECTORIES:
@@ -127,7 +128,7 @@ def validate(root=ROOT):
             require(character is None, f"{path.relative_to(root)}: caractere invisível ou de "
                                        f"controle U+{ord(character[0]):04X}" if character else "")
     markdown = sorted(root.glob("*.md"))
-    for directory in ("docs", "skills", ".agents", ".claude", ".github", "knowledge"):
+    for directory in ("docs", "skills", ".agents", ".claude", ".github", "knowledge", "evals"):
         markdown.extend(sorted((root / directory).rglob("*.md")))
     for path in markdown:
         for target, relative in local_targets(read(path)):

@@ -68,6 +68,19 @@ regressões e identifique os novos. Aponte também o que funciona e deve resisti
 
 ## Notas e ciclos de correção
 
+Antes da nota, classifique cada achado e declare como comprovar sua resolução:
+
+- **Bloqueador:** viola requisito, piso obrigatório ou jornada em escopo, ou falta uma
+  prova exigida para concluir. Cite o critério e o impacto; uma nota alta não o compensa.
+- **Melhoria opcional:** não viola o combinado; pode melhorar acabamento ou ampliar o
+  produto. Registre separadamente, sem condicionar a entrega à sua implementação.
+- **Hipótese pendente:** falta evidência. Diga qual observação decide o caso; não a promova
+  a defeito confirmado. Se impede uma prova obrigatória, a conclusão continua pendente.
+
+A classificação não substitui a severidade nem rebaixa os pisos de acessibilidade.
+Quem implementa confere as alegações. Divergências sobre o combinado são explicitadas,
+sem reclassificar um bloqueador como opcional apenas para aprovar.
+
 Toda crítica realizada entrega uma nota geral de qualidade, na escala combinada ou, sem ela,
 de 0 a 10. Escreva as notas com ponto e exatamente duas casas decimais: `9.73`, `7.00`, `0.00`;
 o máximo da escala padrão é `10.00`. Havendo dimensões distintas relevantes, inclua notas por
@@ -80,7 +93,8 @@ a relação da nota geral com as categorias e os pesos. Não suponha média arit
 nota alta não compensa uma exigência descumprida. As duas casas são formato, não precisão
 estatística: declare cobertura e incerteza. Em exame parcial, a nota vale para a parte
 examinada; sem material suficiente, declare a crítica não realizada em vez de dar nota.
-Nota de qualidade e severidade são medidas distintas, e a severidade de UI continua de 0 a 4.
+Nota é um resumo do julgamento, não condição suficiente de conclusão. Nota de qualidade
+e severidade são medidas distintas, e a severidade de UI continua de 0 a 4.
 Sem limiar combinado, a nota mínima de aprovação é `7.00` na escala de 0 a 10, exigida em
 cada item da cobertura; em outra escala, pergunte pelo limiar.
 
@@ -88,8 +102,8 @@ A crítica não edita o produto. Um ciclo de correção só prossegue com a impl
 novas avaliações autorizadas. Antes da primeira rodada, fixe critérios, limiar eventual, regra
 de avaliação e condição de parada, com limite de rodadas quando combinado. Quem implementa
 confere cada achado contra o objeto, rejeita com motivo registrado o que não tiver evidência,
-corrige por prioridade e repete as provas afetadas: as sugestões do crítico são meios a
-conferir, não requisitos. Cada nova crítica avalia a
+corrige os bloqueadores confirmados por prioridade e repete as provas afetadas: as sugestões
+do crítico são meios a conferir, não requisitos, e melhorias opcionais não reabrem a entrega. Cada nova crítica avalia a
 versão resultante. Não repita a avaliação da mesma versão até obter nota favorável, não baixe
 o limiar e não troque o crítico para aprovar; numa sequência de críticos ou metas crescentes,
 use `subir-regua`, em que a troca ocorre depois da aprovação do degrau. Preserve versões recuperáveis para comparar;
@@ -101,11 +115,12 @@ de parada, relatando notas, problemas e provas ausentes. Notas não substituem p
 Responda em português, salvo pedido diferente, com:
 
 - contexto, versão, especialização, critérios e formas de acesso;
-- achados por prioridade, com evidências;
+- achados por prioridade, com classificação (bloqueador, melhoria opcional ou hipótese
+  pendente), evidências e como comprovar a resolução;
 - o que preservar, e as divergências deliberadas e sugestões de direção, separadas dos achados;
 - cobertura, limites e provas recomendadas;
 - nota geral e notas por categoria pertinentes, com justificativas, e a conclusão frente ao
-  limiar combinado ou, sem ele, a `7.00`.
+  limiar combinado ou, sem ele, a `7.00`, sem bloqueadores nem provas obrigatórias ausentes.
 
 Num painel, preserve divergências e autoria dos achados. Sem problema relevante, diga isso
 com a cobertura examinada.

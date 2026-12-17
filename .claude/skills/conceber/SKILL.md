@@ -48,7 +48,8 @@ crítica. Guarde-as, com o protótipo aprovado, num local versionado do projeto.
 
 Use `escrever-objetivo` para reunir tudo num texto de execução: o resultado, onde estão a
 definição, as referências finais e o protótipo, a condição de pronto, os limites e a
-crítica do fim, com seu limiar e sua escada. O usuário aprova e dispara.
+avaliação final proporcional ao risco, com provas, julgamento necessário e orçamento de
+revisão. Uma escada só entra quando pedida. O usuário aprova e dispara.
 
 ## 6. Implementar e criticar
 
@@ -60,15 +61,18 @@ os guias de [provas](../../../knowledge/engineering/proofs.md) e de
 Código lido e script não executado não provam funcionamento: relate comandos e resultados
 observados.
 
-Com tudo implementado, use `criticar` no modo `subir-regua`, comparando o resultado com as
-referências finais e com as jornadas do protótipo. Corrija em lote o que a crítica mostrar e
-só depois critique de novo, até a última banca aprovar ou a escada parar.
+Com tudo implementado, execute a avaliação aprovada no objetivo, comparando o resultado
+com as referências finais e as jornadas do protótipo. Use provas executáveis para o que
+elas decidem; use `criticar` para o julgamento restante. Só use `subir-regua` quando pedido.
+Corrija em lote os defeitos confirmados e repita as provas afetadas. Reavalie dentro do
+orçamento combinado; ao esgotá-lo, relate o que impede concluir. Sugestões opcionais ficam
+para outro trabalho e não reiniciam a avaliação da entrega.
 
 Se a implementação contradisser algo que o usuário aprovou, registre o achado e continue o
 que não depende dele. Mudar o que foi aprovado é decisão do usuário, ou do `representante`
 quando ele tiver sido autorizado e a escolha couber nos limites dele.
 
-Entregue o produto, o que foi comprovado, as notas da crítica e o que ficou pendente.
+Entregue o produto, o que foi comprovado, as notas da crítica quando ela ocorrer e o que ficou pendente.
 
 ## Manter o registro
 

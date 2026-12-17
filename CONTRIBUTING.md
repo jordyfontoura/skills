@@ -95,6 +95,9 @@ Edite referências de domínio em `knowledge/` e mantenha seu índice atualizado
 
 Essas verificações provam organização e consistência. A qualidade de uma skill também exige
 exercitar o procedimento num cenário real; descreva no PR o que você executou e observou.
+Para mudanças de comportamento, use também o [protocolo de avaliações](evals/README.md),
+com critérios prévios, comparação pareada e casos reservados. Registre avaliações não
+executadas como pendentes; não confunda aprovação do validador com ganho da skill.
 
 Se você instalou o plugin e trabalha neste repositório, as skills aparecem duas vezes: as do
 plugin e as de `.claude/skills/`. Desative o plugin enquanto edita.
