@@ -18,6 +18,8 @@ controle de pausa.
 `skill-usage.svg` e `skill-usage-mobile.svg` apresentam o mesmo retrato de uso, em duas
 disposições. São gerados por `python scripts/render_skill_usage.py`, a partir de
 [skill-usage.json](../data/skill-usage.json). Exibem frequência relativa, sem contagens visíveis.
+O gerador filtra os nomes pelo catálogo em `skills/`, exibindo somente skills atuais com
+ocorrências registradas, e calcula a escala comum a partir desse recorte.
 Os gráficos usam a paleta neutra do banner e não carregam recursos externos.
 
 O retrato de 17/12/2026 foi atualizado às 09h14 (São Paulo), de forma incremental. Preserva
@@ -44,7 +46,8 @@ aparece; zero significa ausência de registro segundo esses critérios.
 
 Nomes históricos são reunidos conforme as renomeações do
 [CHANGELOG](../../CHANGELOG.md), inclusive as duas antigas skills de crítica de interface.
-Skills removidas continuam no retrato quando há registros de uso. A mudança de função de
+Skills removidas permanecem no JSON e nos totais históricos, mas não aparecem nos gráficos.
+A mudança de função de
 `escrever-claro` na versão 0.3.0 não reatribui suas ocorrências antigas a `redigir`.
 A auditoria de 12/12 refez a contagem anterior; a atualização de 17/12 preserva essa base e
 acrescenta o intervalo posterior. As renomeações atuais também se aplicam à base histórica,

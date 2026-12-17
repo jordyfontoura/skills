@@ -176,8 +176,9 @@ aprovadas. Desenvolvimento e reserva são conjuntos separados; a reserva públic
 Frequência relativa atualizada até 17/12/2026, às 09h14 (São Paulo), com 1.571 ocorrências
 identificadas: 608 pedidos do usuário e 963 declarações dos agentes. A atualização acrescenta
 57 ocorrências à auditoria de 12/12, após examinar mais 2.743 mensagens.
-Pedidos e declarações podem se sobrepor e não comprovam execução. O histórico inclui skills
-removidas. Veja os [critérios e limites da contagem](docs/assets/README.md).
+Pedidos e declarações podem se sobrepor e não comprovam execução. Esses totais históricos
+incluem skills removidas; os gráficos mostram somente as skills do catálogo atual.
+Veja os [critérios e limites da contagem](docs/assets/README.md).
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/skill-usage-mobile.svg">
