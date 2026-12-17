@@ -1,6 +1,6 @@
 ---
 name: andamento
-description: Resume o andamento do pedido inteiro, pendências, bloqueios e próxima entrega utilizável, sempre com uma faixa de tempo estimada até a conclusão. Use para consultas rápidas sem mudar o objetivo; `passar-contexto` prepara a retomada por outra sessão.
+description: Resume o andamento do pedido inteiro, pendências, bloqueios e próxima entrega utilizável, sempre com uma faixa de tempo estimada até a conclusão. Use para consultas rápidas sem mudar o objetivo.
 license: Apache-2.0
 ---
 

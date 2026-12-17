@@ -4,20 +4,19 @@ import json
 from pathlib import Path
 import re
 import sys
-import tomllib
 
-from catalog import (CLAUDE_AGENTS, COPY_ROOTS, PLUGIN_AGENTS, catalog, copy_files,
-                     knowledge_catalog, local_targets, plugin_agent_files)
-from model_policy import load_policy
+from catalog import COPY_ROOTS, catalog, copy_files, knowledge_catalog, local_targets
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# Mínimo de famílias de modelo na banca de cada degrau da escada distribuída.
+MIN_FAMILIES = 2
 PLUGIN_FIELDS = {"name", "version", "description", "author", "homepage", "repository",
                  "license", "keywords", "skills"}
 CATALOG_DOCUMENTS = ("README.md", "docs/HARNESS.md")
 EXECUTABLE_COMPONENTS = ("hooks", "bin", "monitors", "commands", ".mcp.json", ".lsp.json")
-TEXT_DIRECTORIES = ("skills", "agents", "docs", "scripts", ".agents", ".claude", ".claude-plugin",
-                    ".codex", ".github", "knowledge")
+TEXT_DIRECTORIES = ("skills", "docs", "scripts", ".agents", ".claude", ".claude-plugin", ".github",
+                    "knowledge", "evals")
 TEXT_SUFFIXES = {".md", ".json", ".toml", ".py", ".yml", ".yaml", ".svg", ""}
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff"
                     "\U000e0000-\U000e007f\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
@@ -25,12 +24,12 @@ RENAME = re.compile(r"^- `([a-z0-9-]+)` passou a se chamar `([a-z0-9-]+)`\.$", r
 REMOVAL = re.compile(r"^- `([a-z0-9-]+)` foi removida\.$", re.M)
 STALE_NAME_SUFFIXES = {".md", ".toml", ".yml", ".yaml", ".json", ""}
 URL = re.compile(r"https?://[^\s)>\]]+")
+# Linha da escada no guia de modelos: etapa, família, provedor, modelo e esforço.
+LADDER_ROW = re.compile(r"^\| (\d+) \| ([a-z0-9-]+) \| [\w-]+ \| [\w.-]+ \| \w+ \|$", re.M)
 # Trechos em que um nome antigo continua correto, por arquivo (sufixo do caminho).
 STALE_NAME_EXCEPTIONS = {
     # Nomes das skills de origem no pstack, preservados na atribuição.
     "THIRD_PARTY_NOTICES.md": ("das skills `unslop` e `technical-writing`",),
-    # `council` aqui é a chave de papel `roles.council`, que continua em inglês.
-    "delegar/SKILL.md": ("`representative` ou `council`", "`evaluator` e `council`"),
     # O comando nativo do Claude Code que motivou a mudança de nomes.
     "docs/STANDARDS.md": ("`/review`",),
 }
@@ -85,26 +84,15 @@ def validate(root=ROOT):
         for path in set(expected) & actual:
             require(path.read_bytes() == expected[path], f"{path}: difere da skill canônica")
 
-    roles = root / ".agents/roles"
-    role_names = {p.stem for p in roles.glob("*.md")}
-    require(bool(role_names), "O catálogo de papéis está vazio")
-    load_policy(root / "knowledge/agents/model-selection.md", required_roles=role_names)
-    for directory, suffix in [(".claude/agents", "*.md"), (".codex/agents", "*.toml")]:
-        require(role_names == {p.stem for p in (root / directory).glob(suffix)},
-                f"{directory}: os nomes dos papéis diferem dos canônicos")
-    for name in sorted(role_names):
-        meta, body = document(roles / f"{name}.md")
-        require(meta["name"] == name, f"{name}: o nome do papel difere do nome do arquivo")
-        claude_meta, claude_body = document(root / f".claude/agents/{name}.md")
-        require(all(claude_meta.get(key) == meta[key] for key in ("name", "description")),
-                f"{name}: os metadados do papel no Claude divergem")
-        require(bool(claude_meta.get("tools")), f"{name}: faltam as ferramentas do papel no Claude")
-        require(body == claude_body, f"{name}: as instruções do papel no Claude divergem")
-        codex = tomllib.loads(read(root / f".codex/agents/{name}.toml"))
-        require(all(codex.get(key) == meta[key] for key in ("name", "description")),
-                f"{name}: os metadados do papel no Codex divergem")
-        require(codex.get("developer_instructions") == body,
-                f"{name}: as instruções do papel no Codex divergem")
+    panels = {}
+    for stage, family in LADDER_ROW.findall(read(root / "knowledge/agents/model-selection.md")):
+        panels.setdefault(int(stage), set()).add(family)
+    require(sorted(panels) == list(range(1, len(panels) + 1)) and bool(panels),
+            "model-selection.md: as etapas da escada devem começar em 1 e ser consecutivas")
+    for stage, found in sorted(panels.items()):
+        require(len(found) >= MIN_FAMILIES,
+                f"model-selection.md: a etapa {stage} da escada precisa de avaliadores de ao "
+                f"menos {MIN_FAMILIES} famílias")
 
     plugin = json.loads(read(root / ".claude-plugin/plugin.json"))
     marketplace = json.loads(read(root / ".claude-plugin/marketplace.json"))
@@ -127,13 +115,9 @@ def validate(root=ROOT):
     for relative in EXECUTABLE_COMPONENTS:
         require(not (root / relative).exists(),
                 f"{relative}: o plugin não distribui componentes executáveis")
-    agents = plugin_agent_files(root)
-    directory = root / PLUGIN_AGENTS
-    actual = {p.resolve() for p in directory.iterdir()} if directory.exists() else set()
-    require(set(agents) == actual and all(p.read_bytes() == agents[p] for p in actual & set(agents)),
-            f"{PLUGIN_AGENTS}/: difere de {CLAUDE_AGENTS}; execute python scripts/sync.py")
 
-    for path in sorted(root.glob("*.json")) + [root / ".claude/settings.json"]:
+    for path in (sorted(root.glob("*.json")) + [root / ".claude/settings.json"]
+                 + sorted((root / "evals").glob("*.json"))):
         json.loads(read(path))
     text_files = [p for p in root.iterdir() if p.is_file()]
     for relative in TEXT_DIRECTORIES:
@@ -144,7 +128,7 @@ def validate(root=ROOT):
             require(character is None, f"{path.relative_to(root)}: caractere invisível ou de "
                                        f"controle U+{ord(character[0]):04X}" if character else "")
     markdown = sorted(root.glob("*.md"))
-    for directory in ("docs", "skills", ".agents", ".claude", ".github", "knowledge"):
+    for directory in ("docs", "skills", ".agents", ".claude", ".github", "knowledge", "evals"):
         markdown.extend(sorted((root / directory).rglob("*.md")))
     for path in markdown:
         for target, relative in local_targets(read(path)):
@@ -156,7 +140,7 @@ def validate(root=ROOT):
         require(not missing and not extra and len(listed) == len(set(listed)),
                 f"{relative}: o catálogo difere das skills; faltam {missing}, sobram {extra}")
     errors.extend(stale_names(root, sources))
-    return errors, len(sources), len(role_names)
+    return errors, len(sources)
 
 
 def stale_names(root, sources):
@@ -243,7 +227,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     try:
-        errors, skills, roles = validate()
+        errors, skills = validate()
     except (OSError, ValueError) as error:
         print(f"FALHA: {error}", file=sys.stderr)
         return 1
@@ -251,7 +235,7 @@ def main():
         for error in errors:
             print(f"FALHA: {error}", file=sys.stderr)
         return 1
-    print(f"OK: {skills} skills, {roles} papéis; cópias dos provedores, metadados e links locais")
+    print(f"OK: {skills} skills; cópias dos provedores, metadados e links locais")
     return 0
 
 

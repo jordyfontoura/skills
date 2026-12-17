@@ -16,8 +16,6 @@ async function wizard(cancel, options = {}) {
     ['Como você quer escolher', '\r'],
     ['Como pretende trabalhar', ' \r'],
     ['Revise as skills', '\r'],
-    ['Deseja papéis opcionais', ' \r'],
-    ['Criar uma política de modelos', '\r'],
     ['Instalar os arquivos acima', cancel ? '\x03' : 'y\r'],
   ];
   return await new Promise((resolve, reject) => {
@@ -43,90 +41,19 @@ async function wizard(cancel, options = {}) {
   });
 }
 
-test('perguntas reais recomendam skills, incluem papel e só instalam após confirmação', async () => {
+test('perguntas reais recomendam skills e só instalam após confirmação', async () => {
   const result = await wizard(false);
   assert.equal(result.code, 0, result.output + result.errors);
-  assert.equal(result.step, 7);
+  assert.equal(result.step, 5);
   assert.ok(existsSync(join(result.root, '.agents/skills/propor/SKILL.md')));
   assert.ok(existsSync(join(result.root, '.agents/skills/redigir/SKILL.md')));
-  assert.ok(existsSync(join(result.root, '.codex/agents/planner.toml')));
-  assert.equal(existsSync(join(result.root, '.agents/models.md')), false);
   assert.match(result.output, /Instalação concluída/);
-});
-
-const shared = [
-  ['Como definir a política', '\x1b[B\r'],
-  ['Informar provedor e modelo', 'y\r'],
-  ['ID do provedor', 'external-a\r'],
-  ['ID do modelo', 'local/model:a\r'],
-  ['Esforço aceito', 'custom\r'],
-  ['Adicionar alternativa', 'y\r'],
-  ['ID do provedor', 'external-b\r'],
-  ['ID do modelo', 'local/model:b\r'],
-  ['Esforço aceito', '\r'],
-  ['Adicionar alternativa', '\r'],
-];
-
-test('models init configura modelo compartilhado, esforço e alternativas na ordem escolhida', async () => {
-  const prompts = [...shared, ['Criar models.md', 'y\r']];
-  const result = await wizard(false, { command: ['models', 'init'], prompts });
-  assert.equal(result.code, 0, result.output + result.errors);
-  assert.equal(result.step, prompts.length);
-  const content = readFileSync(join(result.root, '.agents/models.md'), 'utf8');
-  assert.ok(content.indexOf('external-a') < content.indexOf('external-b'));
-  assert.match(content, /\| custom \|/);
-  assert.match(content, /\| inherit \|/);
-  assert.equal((content.match(/\| default \| - \| - \| - \|/g) ?? []).length, 7);
-});
-
-test('cancelar nas etapas do configurador nunca grava arquivos', async () => {
-  const flow = [...shared, ['Criar models.md', 'y\r']];
-  for (const cancelAt of [0, 2, 4, 5, 7, 10]) {
-    const prompts = flow.slice(0, cancelAt + 1).map((step, index) => index === cancelAt ? [step[0], '\x03'] : step);
-    const result = await wizard(false, { command: ['models', 'init'], prompts });
-    assert.equal(result.code, 130, result.output + result.errors);
-    assert.deepEqual(readdirSync(result.root), []);
-  }
-});
-
-test('o init integra a política personalizada na mesma confirmação de skills e papéis', async () => {
-  const prompts = [
-    ['Quais agentes', ' \r'], ['Como você quer escolher', '\r'], ['Como pretende trabalhar', ' \r'],
-    ['Revise as skills', '\r'], ['Deseja papéis opcionais', ' \r'],
-    ['Criar uma política de modelos', '\x1b[B\x1b[B\r'],
-    ...shared, ['Instalar os arquivos acima', 'y\r'],
-  ];
-  const result = await wizard(false, { prompts });
-  assert.equal(result.code, 0, result.output + result.errors);
-  assert.equal(result.step, prompts.length);
-  assert.ok(existsSync(join(result.root, '.agents/skills/propor/SKILL.md')));
-  assert.match(readFileSync(join(result.root, '.agents/models.md'), 'utf8'), /external-a/);
-  assert.equal(readdirSync(join(result.root, '.harness/receipts')).length, 1);
-});
-
-test('o configurador por perfis permite revisar a associação das sete responsabilidades', async () => {
-  const prompts = [
-    ['Como definir a política', '\x1b[B\x1b[B\r'],
-    ['Quais perfis', '\r'],
-    ['Informar provedor e modelo', 'y\r'], ['ID do provedor', 'external\r'],
-    ['ID do modelo', 'model-a\r'], ['Esforço aceito', '\r'], ['Adicionar alternativa', '\r'],
-    ['Personalizar o perfil base', 'y\r'],
-    ...['orchestrator', 'planner', 'implementer', 'reviewer', 'evaluator', 'representative', 'council'].map(role => [`Perfil base de ${role}:`, '\r']),
-    ['Criar models.md', 'y\r'],
-  ];
-  const result = await wizard(false, { command: ['models', 'init'], prompts });
-  assert.equal(result.code, 0, result.output + result.errors);
-  assert.equal(result.step, prompts.length);
-  const content = readFileSync(join(result.root, '.agents/models.md'), 'utf8');
-  assert.match(content, /\| planner \|[^\n]+\| sim \| simple \| hard \|/);
-  assert.doesNotMatch(content, /\| (evaluator|council|representative) \|[^\n]+\| sim \|/);
-  assert.match(content, /\| representative \| 1 \|/);
 });
 
 test('cancelar na confirmação depois das perguntas não grava arquivos', async () => {
   const result = await wizard(true);
   assert.equal(result.code, 130, result.output + result.errors);
-  assert.equal(result.step, 7);
+  assert.equal(result.step, 5);
   assert.match(result.output, /Cancelado/);
   assert.deepEqual(readdirSync(result.root), []);
 });

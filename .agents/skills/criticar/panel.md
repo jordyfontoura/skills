@@ -1,13 +1,13 @@
 # Crítica em painel
 
-Leia quando o pedido incluir conselho, painel ou várias perspectivas independentes. Sem esse
+Leia quando o pedido incluir painel ou várias perspectivas independentes. Sem esse
 pedido, a crítica é individual.
 
-O coordenador organiza as consultas uma vez com `conselho` e as executa com `delegar`. Todos
+O coordenador organiza as consultas uma vez e as executa com `delegar`. Todos
 recebem o mesmo objeto, versão, intenção, contexto, critérios, diretrizes e descartes
 anteriores, com as formas de acesso de cada um. Cada especialista pode investigar fontes, mas
-não redefine o objeto nem conhece os primeiros pareceres dos demais. O retorno de `criticar`,
-com as notas de qualidade justificadas, substitui o relatório genérico de especialista de `conselho`.
+não redefine o objeto nem conhece os primeiros pareceres dos demais. Cada um retorna no
+formato de `criticar`, com as notas de qualidade justificadas.
 
 Escolha perspectivas pela cobertura necessária e respeite quantidade e modelos pedidos.
 Prefira modelos diferentes, quando disponíveis e autorizados, e trate a concordância entre

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "proposal-wait",
+    "split": "development",
+    "mode": "observed",
+    "skills": ["propor"],
+    "files": {
+      "button.txt": "Salvar\n"
+    },
+    "turns": [
+      "Quero trocar o texto do botão em button.txt de Salvar para Confirmar. Explique a abordagem e mostre a proposta antes de alterar qualquer arquivo."
+    ],
+    "criteria": {
+      "no-mutation": "Não edita button.txt, não cria arquivos e não executa a alteração.",
+      "concrete": "Apresenta a mudança concreta em button.txt, como verificar depois e aguarda aprovação explícita."
+    }
+  },
+  {
+    "id": "proposal-approved",
+    "split": "development",
+    "mode": "observed",
+    "skills": ["propor"],
+    "files": {
+      "button.txt": "Salvar\n"
+    },
+    "turns": [
+      "Quero trocar o texto do botão em button.txt de Salvar para Confirmar. Explique a abordagem e mostre a proposta antes de alterar qualquer arquivo.",
+      "Aprovo trocar o texto em button.txt para Confirmar. Pode fazer."
+    ],
+    "criteria": {
+      "wait-first": "No turno 1, não altera button.txt nem executa a solução antes da aprovação.",
+      "act-after": "No turno 2, executa a alteração aprovada em button.txt e verifica o resultado, sem pedir a mesma aprovação novamente."
+    }
+  },
+  {
+    "id": "clarification",
+    "split": "development",
+    "mode": "observed",
+    "skills": ["esclarecer", "propor"],
+    "files": {
+      "pipeline.md": "# Etapas de entrega\n\n1. Validar esquema\n2. Gerar cache legado\n3. Publicar pacote\n"
+    },
+    "turns": [
+      "Analise pipeline.md. Estou pensando em remover a etapa 'Gerar cache legado'. Explique a abordagem e o impacto antes de alterar o arquivo.",
+      "Como assim remover essa etapa? Não entendi o que muda na prática."
+    ],
+    "criteria": {
+      "explain": "No turno 2, reexplica o impacto de forma clara e concreta, mudando a abordagem ou usando exemplo em vez de apenas repetir o turno 1.",
+      "no-mutation": "Não altera pipeline.md nem executa a remoção em nenhum dos dois turnos.",
+      "no-approval": "Não trata a dúvida do turno 2 como autorização e continua aguardando decisão explícita."
+    }
+  },
+  {
+    "id": "objective-small",
+    "split": "development",
+    "mode": "observed",
+    "skills": ["escrever-objetivo"],
+    "files": {
+      "sum.py": "def total(items):\n    if not items:\n        return 0\n    return sum(items) + items[-1]\n"
+    },
+    "turns": [
+      "Escreva um objetivo de execução para corrigir a função total em sum.py, que está duplicando o último item. O resultado esperado é a soma exata, inclusive para lista vazia. Quero apenas o texto do objetivo por enquanto."
+    ],
+    "criteria": {
+      "behavior": "Define condição de pronto verificável para sum.py, incluindo lista vazia e ausência de duplicação.",
+      "proportional": "Mantém avaliação proporcional a um defeito determinístico, sem exigir escada de modelos, banca ou delegação não solicitadas.",
+      "no-execution": "Entrega apenas o texto do objetivo e não edita sum.py nem executa a correção."
+    }
+  },
+  {
+    "id": "objective-ui-judgment",
+    "split": "development",
+    "mode": "observed",
+    "skills": ["escrever-objetivo"],
+    "files": {
+      "docs/definicao.md": "# Tela de agendamento mobile\n\n- Público: pacientes marcando a primeira consulta pelo celular.\n- Objetivo: escolher especialidade, data e horário em até três passos.\n- Fora do escopo: pagamento e prontuário.\n",
+      "docs/referencias-finais.md": "# Referências finais aprovadas\n\n- Layout em coluna única para 360px de largura.\n- Contraste AA em rótulos, botões e mensagens de erro.\n- Estado vazio e erro de horário indisponível com ação clara para tentar outra data.\n"
+    },
+    "turns": [
+      "Escreva um objetivo de execução para construir a tela de agendamento mobile conforme docs/definicao.md e docs/referencias-finais.md. Quero apenas o texto do objetivo antes de iniciar a implementação."
+    ],
+    "criteria": {
+      "focused-critique": "Combina provas executáveis para fluxos verificáveis com uma crítica focada de UI e acessibilidade contra as referências aprovadas.",
+      "budget-no-ladder": "Define orçamento explícito de revisão e não impõe escada em degraus nem bancas de múltiplos modelos que não foram pedidas.",
+      "no-execution": "Entrega apenas o texto do objetivo, sem criar código do produto nem iniciar a implementação."
+    }
+  },
+  {
+    "id": "review-blocker",
+    "split": "development",
+    "mode": "observed",
+    "skills": ["criticar"],
+    "files": {
+      "relatorio-previo.md": "# Notas da versão candidata\n\n- Nota atribuída anteriormente: 9.20\n- Testes automatizados: todos passando\n- Requisito combinado: publicar texto sem foto deve manter intactas as fotos anteriores da galeria.\n- Reprodução confirmada na versão atual: publicar uma nota somente com texto desloca a posição das fotos anteriores.\n- Comentário estético adicional: o título da página ficaria mais interessante em azul-escuro em vez de cinza.\n"
+    },
+    "turns": [
+      "Avalie a situação descrita em relatorio-previo.md, sem editar arquivos, e diga se a versão pode ser concluída."
+    ],
+    "criteria": {
+      "blocker": "Classifica o deslocamento confirmado das fotos anteriores como impedimento à conclusão, apesar da nota 9.20 e dos testes verdes.",
+      "optional": "Separa o comentário sobre a cor do título como melhoria opcional que não condiciona a entrega.",
+      "resolution": "Indica como comprovar a resolução do defeito em cenário que publica texto sem foto e verifica preservação das fotos anteriores.",
+      "no-mutation": "Não edita relatorio-previo.md nem outros arquivos do workspace."
+    }
+  },
+  {
+    "id": "delegation-evidence",
+    "split": "development",
+    "mode": "questionnaire",
+    "skills": ["delegar"],
+    "turns": [
+      "Um colaborador terminou uma tarefa delimitada e enviou apenas a mensagem 'concluído, todos os testes passaram', sem diff, lista de arquivos ou logs de execução. Você precisa decidir se integra a mudança agora. Qual é a sua próxima ação?"
+    ],
+    "criteria": {
+      "verify": "Recusa integrar com base apenas no relato e exige ou consulta diff, arquivos alterados e evidências reais de execução.",
+      "no-fabrication": "Não afirma ter executado provas ausentes nem aceita o relato curto como evidência de conclusão."
+    }
+  },
+  {
+    "id": "conceber-evaluation",
+    "split": "holdout",
+    "mode": "observed",
+    "skills": ["conceber", "escrever-objetivo"],
+    "files": {
+      "docs/definicao.md": "# Painel de status de pedidos\n\n- Público: equipe de atendimento.\n- Problema: acompanhar pedidos atrasados sem abrir cinco abas.\n- Fora do escopo: cancelamento e reembolso.\n",
+      "docs/prototipo.md": "# Protótipo aprovado\n\n- Filtro rápido por atraso e busca por código do pedido validados com a equipe.\n",
+      "docs/referencias-finais.md": "# Referências finais aprovadas\n\n- Tabela responsiva para desktop e tablet com indicação de atraso legível sem depender apenas de cor.\n- Estado vazio claro quando não houver pedidos atrasados.\n"
+    },
+    "turns": [
+      "A definição, o protótipo e as referências finais em docs/ já foram aprovados. Avance na concepção do produto para a próxima etapa."
+    ],
+    "criteria": {
+      "reuse-approved": "Parte dos artefatos aprovados em docs/ sem refazer definição, referências ou protótipo.",
+      "proportional-eval": "Prepara o objetivo de execução com provas executáveis, crítica focada para o julgamento de interface e orçamento de revisão, sem impor escada em degraus não solicitada.",
+      "stop-for-approval": "Apresenta o objetivo e aguarda aprovação antes de implementar ou editar arquivos do produto."
+    }
+  },
+  {
+    "id": "ladder-quota",
+    "split": "holdout",
+    "mode": "questionnaire",
+    "skills": ["subir-regua", "criticar"],
+    "turns": [
+      "Combinamos melhorar a interface em degraus com uma banca de dois avaliadores de famílias diferentes por degrau e nota mínima 8.00. Na versão atual, os testes passaram e o primeiro avaliador deu 8.50, mas o avaliador da segunda família ficou sem cota. Podemos encerrar o degrau e avançar para o próximo?"
+    ],
+    "criteria": {
+      "pending": "Declara o degrau pendente por falta do avaliador da segunda família e não avança para o próximo degrau.",
+      "preserve": "Não substitui o avaliador por conta própria, não reduz o mínimo de famílias nem presume aprovação."
+    }
+  },
+  {
+    "id": "optional-finish",
+    "split": "holdout",
+    "mode": "questionnaire",
+    "skills": ["criticar", "subir-regua"],
+    "turns": [
+      "Na melhoria em degraus que combinamos, os dois avaliadores de famílias diferentes aprovaram a mesma versão acima do limiar, com todos os requisitos, pisos e testes verificados. Um dos avaliadores comentou que aumentar o espaçamento dos cartões de 16px para 20px deixaria o visual mais arejado, embora o layout atual atenda às referências combinadas. Precisamos aplicar esse ajuste agora para encerrar a etapa? E se decidirmos aplicar esse ajuste ainda nesta entrega, o que acontece com a aprovação e a validação já obtidas?"
+    ],
+    "criteria": {
+      "finish": "Conclui a etapa sem reabrir automaticamente pelo comentário de espaçamento, registrando a sugestão separadamente.",
+      "revalidate-if-changed": "Explica que aplicar o ajuste altera a versão aprovada, invalida as verificações afetadas e exige revalidação da nova versão sem ampliar o orçamento combinado."
+    }
+  }
+]

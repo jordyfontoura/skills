@@ -7,9 +7,110 @@ compatibilidade.
 
 ## [Não lançado]
 
-- Política de modelos por papel e escada de `subir-regua` em Markdown, distribuída com
-  as skills em `knowledge`, sem exigir TOML local. O CLI cria personalizações Markdown
-  e preserva políticas TOML antigas; validadores e testes conferem as tabelas e a distribuição.
+- `escrever-objetivo` e `conceber` adotam avaliação final proporcional ao risco: provas
+  executáveis, crítica focada quando houver julgamento e orçamento de revisão explícito.
+  A escada deixa de ser padrão; `subir-regua` entra quando solicitado, preservando suas
+  bancas e limites. Implementação e avaliação autorizadas continuam sem pausa entre elas.
+- `criticar` e `subir-regua` distinguem bloqueadores, melhorias opcionais e hipóteses,
+  com critérios de resolução. Notas permanecem, mas não compensam bloqueadores ou provas
+  ausentes. Sugestões opcionais não reiniciam a entrega.
+- Avaliações comportamentais em `evals/`: dez casos (sete de desenvolvimento e três
+  reservados), condições anterior/candidata/sem skills, entradas congeladas, materialização
+  isolada por caso e conferência de julgamentos com evidências. A matriz de agentes ainda
+  não foi executada; testes do ferramental não demonstram ganho das skills.
+
+- O guia de modelos é reescrito e fica bem menor. Em vez de perfis e papéis, ele diz para
+  que serve cada modelo, com índice de inteligência, custo por tarefa e custo por ponto
+  lidos no Artificial Analysis em 12/12/2026, o índice por esforço, as faixas de modelos
+  trocáveis entre si e a escolha por tipo de trabalho. Passa a incluir os modelos Gemini.
+  As recomendações são a leitura desses números, sem comparação em execuções equivalentes.
+- `subir-regua` passa a usar uma banca por degrau: avaliadores de pelo menos duas famílias
+  de modelo examinam a mesma versão, os achados de todos são corrigidos em lote antes de
+  nova avaliação, e a régua só sobe quando todos aprovam a mesma versão. A escada `padrao`
+  passa de cinco degraus com um avaliador para quatro degraus com bancas e inclui modelos
+  Gemini pelo Antigravity. `check.py` recusa bancas com menos de duas famílias no guia
+  distribuído. Não houve comparação em execuções equivalentes.
+- `criticar` adota `7.00` como nota mínima de aprovação quando o pedido não combina um
+  limiar, e `subir-regua` usa esse valor em vez de perguntar.
+
+### Adicionado
+
+- `aproveitar`: gasta sozinho o uso disponível dos planos melhorando o projeto. Escolhe o
+  que fazer, trabalha numa branch própria com commits locais e não consulta o usuário. Para
+  no ritmo uniforme, quando o plano acaba ou no horário pedido. Não publica, não apaga e não
+  gasta além dos planos. Ainda não foi exercitada em trabalho real. No CLI, instalar
+  `aproveitar` traz `revezar` e `delegar`, e instalar `revezar` traz `delegar`.
+- `revezar`: distribui o trabalho pedido entre modelos de provedores diferentes conforme o
+  uso restante de cada plano. Compara o uso com o ritmo uniforme da janela e escolhe, na
+  mesma faixa de inteligência do guia, o provedor com mais folga. Lê o uso do Codex nos
+  registros locais e pede ao usuário o do Claude Code e do Antigravity.
+- `conceber`: conduz a criação de um produto mostrando antes de construir. Passa por
+  definição, referências, protótipo, referências finais e um objetivo que implementa e
+  avalia proporcionalmente ao risco. O usuário aprova o fim de cada uma das cinco primeiras
+  etapas; entre implementar e avaliar não há parada.
+- `representante`: resolve escolhas no lugar do usuário ausente, num contexto separado, e
+  registra cada decisão para revisão. Ações irreversíveis ou externas, mudanças no que o
+  usuário exigiu e esperas de `propor` continuam aguardando o usuário.
+- Guias de [provas](knowledge/engineering/proofs.md),
+  [construção de interfaces](knowledge/ux/building-interfaces.md) e
+  [ferramentas CLI](knowledge/agents/cli-tools.md) na biblioteca de conhecimento. Vêm dos
+  apoios das skills removidas e são consultados conforme a tarefa.
+
+### Alterado
+
+- O catálogo passa de 27 para 18 skills. Saem as que descreviam como fazer um trabalho que
+  os modelos atuais fazem sem instrução; ficam as que carregam preferências, limites de
+  autorização e a forma de avaliar. O fluxo com especificação dá lugar a referências,
+  protótipo e um registro de decisões, falhas e tentativas mantido no projeto. É uma
+  decisão do autor pela experiência de uso, sem comparação em execuções equivalentes.
+- `escrever-objetivo` vai de 62 para 51 linhas e passa a incluir avaliação final
+  proporcional ao risco, orçamento de revisão, critérios de encerramento e o registro de
+  decisões; `subir-regua` entra somente quando solicitada. `delegar` vai de 90 para 52 e passa a
+  escolher o modelo pelo tipo de trabalho, no guia de modelos. `prototipar`
+  vai de 50 para 39 e pede que o experimento ataque a maior dúvida.
+- O CLI troca os cenários de instalação pelos do catálogo novo.
+- `retrospectiva` deixa de propor melhorias no harness e passa a montar um relatório de
+  observabilidade: uma página HTML com gráficos de onde o tempo foi, tokens por tipo, por
+  dia e por modelo, custo, ferramentas, erros e skills, e uma leitura do que os dados
+  mostram. O coletor passa a medir o tempo por atividade, atribuindo cada intervalo à
+  resposta do modelo ou ao resultado de ferramenta que termina nele, e deixa de contar como
+  trabalho a espera pelo usuário. Em `history.py render`, `--findings` dá lugar a `--notes`.
+
+### Removido
+
+- Arquivos de papel. A coleção deixa de distribuir definições de agente em `.agents/roles/`,
+  `.claude/agents/`, `.codex/agents/` e `agents/`, e o CLI perde a opção `--roles`.
+  `representante` passa a depender só do próprio `SKILL.md`: ela entrega ao contexto
+  consultado, no pedido, o que ele pode e o que não pode decidir. Quem copiou papéis de
+  uma versão anterior pode apagá-los.
+- Política de modelos configurável. Saem os perfis, os papéis da política, os arquivos
+  `.agents/models.md` e `.agents/models.toml`, o comando `models init` e a opção `--models`
+  do CLI, e os validadores e documentos que os acompanhavam (`docs/MODELS.md` e
+  `docs/MODEL-FLOW.md`). Para usar outros modelos, declare a escolha no pedido ou nas
+  instruções do projeto. Arquivos de política de versões anteriores não são mais lidos.
+
+Para quem usava estas skills: peça o trabalho direto, e use `conceber` para um produto
+novo, `criticar` para avaliar (com `subir-regua` quando pedir escada), e o registro de
+decisões do projeto para retomar entre sessões.
+
+- `especificar` foi removida.
+- `implementar` foi removida.
+- `diagnosticar` foi removida.
+- `revisar` foi removida.
+- `tratar-revisao` foi removida.
+- `verificar-aceite` foi removida.
+- `integrar` foi removida.
+- `conselho` foi removida.
+- `passar-contexto` foi removida.
+- `entrevistar-por-arquivo` foi removida.
+- `conhecer-ferramentas` foi removida.
+- `configurar-harness` foi removida.
+
+### Renomeações
+
+- `pesquisar-web` passou a se chamar `pesquisar`.
+- `consultar-conhecimento` passou a se chamar `consultar`.
+- `melhorar-harness` passou a se chamar `retrospectiva`.
 
 ## [0.3.0] - 2026-11-21
 

@@ -200,45 +200,17 @@ Consultadas em 16/11/2026.
 - Godot 4.7: formatos, tipos de nó, importação, exportação de modelos, imagens, retargeting
   e controle de versão, catalogados em [engenharia em Godot](#engenharia-em-godot).
 
-## melhorar-harness
+## retrospectiva
 
-Aplicação: skill `melhorar-harness`.
+Aplicação: skill `retrospectiva`.
 
 Inspirada em [retro, de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md).
-
-## diagnosticar
-
-Aplicação: skill `diagnosticar`.
-
-Inspirada em [diagnosing-bugs, de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md).
 
 ## prototipar
 
 Aplicação: skill `prototipar`.
 
 Inspirada em [prototype, de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md).
-
-## tratar-revisao
-
-Aplicação: skill `tratar-revisao`.
-
-Inspirada em [receiving-code-review, do Superpowers](https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md),
-adaptada para escopo explícito, decisões existentes e continuidade de itens independentes.
-
-## integrar
-
-Aplicação: skill `integrar`.
-
-Inspirada em [finishing-a-development-branch, do Superpowers](https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md),
-sem menu fixo ou autorização implícita para publicar e limpar ambientes.
-
-## entrevistar-por-arquivo
-
-Aplicação: skill `entrevistar-por-arquivo`.
-
-Este modo se inspira na organização de escolhas por dependência da
-[grilling, de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills%2Fproductivity%2Fgrilling%2FSKILL.md),
-adaptada para respostas em arquivo e encerramento por suficiência.
 
 ## redigir
 
@@ -250,7 +222,7 @@ de Lauren Tan, sob licença MIT. O aviso de copyright e a permissão estão em
 
 ## Construção de interfaces
 
-Aplicação: apoio `interface.md` de `implementar`.
+Aplicação: guia de construção de interfaces, em `ux/building-interfaces.md`.
 
 Inspiração de direção visual: [frontend-design, da Anthropic](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md).
 As orientações são adaptadas ao projeto, sem impor a estética da referência.
@@ -321,7 +293,7 @@ Um [estudo exploratório de workshop](https://arxiv.org/html/2604.00010v1) encon
 de modelos ao prever sua própria duração; suas tarefas predominantemente curtas não validam
 previsões durante goals longos. As fontes motivam cautela, não comprovam calibração local.
 
-## Pesquisa e conselho
+## Pesquisa
 
 Aplicação: fundamentação descrita em `docs/HARNESS.md`.
 

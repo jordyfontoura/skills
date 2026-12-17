@@ -1,15 +1,12 @@
 ---
 name: entrevistar
-description: Resolve escolhas de escopo ou design pela conversa, preservando respostas e decisões existentes. Use `entrevistar-por-arquivo` para rodadas respondidas em arquivos Markdown.
+description: Resolve escolhas de escopo ou design pela conversa, preservando respostas e decisões existentes.
 license: Apache-2.0
 ---
 
 # Alinhar decisões
 
-Para rodadas respondidas em arquivo Markdown, use
-`entrevistar-por-arquivo`. Esta skill conduz o alinhamento pela conversa.
-
-Leia o pedido, os arquivos relevantes, as decisões existentes e a última passagem de contexto.
+Leia o pedido, os arquivos relevantes, as decisões existentes e o registro de decisões do projeto.
 Separe fatos que as ferramentas podem esclarecer de escolhas que cabem ao usuário.
 Investigue os fatos primeiro.
 
@@ -33,10 +30,9 @@ do projeto; se um termo divergir da implementação, explique a diferença e ali
 
 Leve as respostas ao plano ou à conversa. Quando uma escolha precisar sobreviver a outra sessão,
 atualize a documentação existente com contexto e consequências. Evite registros duplicados.
-Uma execução autônoma autorizada pode consultar um representante em modo de leitura para
-escolhas dentro da intenção do usuário; quem o consultou preserva a resposta e as evidências.
+Com o usuário ausente e o `representante` autorizado, as escolhas que cabem a ele seguem
+aquela skill; as demais ficam registradas à espera do usuário.
 
-Pare quando houver definição suficiente para executar a próxima entrega. Use `especificar`
-se faltar uma definição relevante de comportamento, contratos, dependências ou provas, ou
-se o usuário pedir uma spec. Com requisitos suficientes, siga para `implementar` dentro da
-autorização, mesmo em trabalho longo; preserve a visão completa e as decisões já tomadas.
+Pare quando não restar pergunta que mude o que será construído. Com definição suficiente,
+siga para a próxima etapa dentro da autorização, mesmo em trabalho longo, preservando a
+visão completa e as decisões já tomadas.

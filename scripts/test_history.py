@@ -1,4 +1,4 @@
-"""Prova a coleta e o relatório de `melhorar-harness` com conversas sintéticas."""
+"""Prova a coleta e o relatório de `retrospectiva` com conversas sintéticas."""
 
 from datetime import datetime, timedelta, timezone
 import importlib.util
@@ -11,7 +11,7 @@ import unittest
 from check import ROOT
 
 
-SOURCE = ROOT / "skills/harness/melhorar-harness/history.py"
+SOURCE = ROOT / "skills/harness/retrospectiva/history.py"
 spec = importlib.util.spec_from_file_location("history", SOURCE)
 history = importlib.util.module_from_spec(spec)
 # Um `__pycache__` ao lado da fonte entraria nas cópias da skill.
@@ -84,6 +84,14 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(session["subagent_tokens"]["output"], 3)
         self.assertEqual((session["prompts"], session["interruptions"], session["subagents"]), (1, 1, 1))
         self.assertEqual(session["active_seconds"], 20)
+        # O intervalo até uma resposta é do modelo; até o resultado do comando, do terminal.
+        self.assertEqual(session["activity"], {"model": 11, "shell": 9})
+        self.assertEqual(session["model_seconds"], {"modelo-a": 11})
+        self.assertEqual(session["model_tokens"]["modelo-a"]["output"], 15)
+        day = data["totals"]["days"][0]
+        self.assertEqual((day["sessions"], day["active_seconds"], day["tokens"]),
+                         (1, 20, sum(session["models"].values())))
+        self.assertEqual(data["totals"]["model_stats"][0]["sessions"], 1)
         self.assertEqual(session["skills"], {"revisar": 1})
         self.assertEqual(session["reads"], {"docs/A.md": 3})
         self.assertEqual(session["cost_usd"], 1.5)
@@ -118,6 +126,18 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(session["models"], {"modelo-b": 109})
         self.assertEqual((session["tools"], session["errors"]), ({"exec_command": 1}, {"exec_command": 1}))
         self.assertEqual((session["skills"], session["active_seconds"]), ({"revisar": 1}, 8))
+        self.assertEqual(session["activity"], {"model": 7, "shell": 1})
+
+    def test_queued_message_does_not_count_as_agent_work(self):
+        lines = self.claude_session()[:3] + [
+            {"type": "queue-operation", "operation": "enqueue", "timestamp": self.at(500)},
+            {"type": "user", "timestamp": self.at(501), "cwd": str(self.project),
+             "message": {"content": "Outro pedido"}},
+            self.assistant(506, "m3", 1, [{"type": "text", "text": "ok"}]),
+        ]
+        self.write(self.claude / "projects" / "x-worktrees-produto-1" / "s1.jsonl", lines)
+        session = self.collect()["sessions"][0]
+        self.assertEqual((session["prompts"], session["activity"]), (2, {"model": 16}))
 
     def test_command_key_ignores_setup_and_changing_arguments(self):
         cases = {"cd /x && python scripts/check.py --all": "python",
@@ -126,23 +146,26 @@ class HistoryTests(unittest.TestCase):
         for command, expected in cases.items():
             self.assertEqual(history.command_key(command), expected, command)
 
-    def test_report_escapes_text_and_refuses_incomplete_findings(self):
+    def test_report_shows_charts_and_refuses_incomplete_notes(self):
         folder = self.claude / "projects" / "x-worktrees-produto-1"
         self.write(folder / "s1.jsonl", self.claude_session(self.base / "worktrees/produto/w1"))
         data = json.loads(json.dumps(self.collect()))
-        finding = {"title": "Teste <b>", "evidence": "e", "source": "s", "cause": "c",
-                   "cause_kind": "observada", "proposal": "p", "cost": "k"}
-        path = self.base / "achados.json"
-        path.write_text(json.dumps({"findings": [finding], "unknowns": ["u"]}), encoding="utf-8")
-        page = history.render(data, history.load_findings(path))
-        self.assertIn("Teste &lt;b&gt;", page)
-        self.assertIn("causa observada", page)
-        self.assertIn("npm test --: Exit code N", page)
-        self.assertIn("sem análise", history.render(data))
-        for broken in ({**finding, "cause_kind": "certa"}, {**finding, "proposal": " "}):
-            path.write_text(json.dumps({"findings": [broken]}), encoding="utf-8")
-            with self.assertRaises(ValueError):
-                history.load_findings(path)
+        highlight = {"title": "Teste <b>", "text": "Rodou `npm test`", "source": "s"}
+        path = self.base / "leitura.json"
+        path.write_text(json.dumps({"highlights": [highlight], "unknowns": ["u"]}), encoding="utf-8")
+        page = history.render(data, history.load_notes(path))
+        for expected in ("Teste &lt;b&gt;", "<code>npm test</code>", "npm test --: Exit code N",
+                         "Comandos no terminal", "9 s · 45,0%", "Tokens processados por dia"):
+            self.assertIn(expected, page)
+        self.assertNotIn("O que chama atenção", history.render(data))
+        path.write_text(json.dumps({"highlights": [{**highlight, "source": " "}]}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            history.load_notes(path)
+
+    def test_chart_axis_is_continuous_and_rounded(self):
+        days = history.every_day([{"day": "2026-01-30", "tokens": 1}, {"day": "2026-02-02", "tokens": 2}])
+        self.assertEqual([day["day"][5:] for day in days], ["01-30", "01-31", "02-01", "02-02"])
+        self.assertEqual([history.ceiling(value) for value in (0, 3, 67.7, 100)], [1, 5, 100, 100])
 
     def test_cli_reports_failure_without_traceback(self):
         self.assertEqual(history.main(["render", "--data", str(self.base / "ausente.json"),

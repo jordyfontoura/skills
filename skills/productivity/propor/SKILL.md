@@ -38,7 +38,7 @@ Explique em português claro:
 Adapte o tamanho ao pedido. Para reorganizar pastas, mostre a árvore proposta e quais itens
 entrariam em cada grupo antes de movê-los. Para mudar um fluxo, descreva o comportamento
 esperado e suas diferenças. Não imponha tarefas, IDs ou uma especificação completa a uma
-proposta simples. Use os princípios de `especificar` apenas quando esse nível de detalhe ajudar.
+proposta simples.
 
 ## Encerrar e aguardar
 
@@ -48,11 +48,10 @@ Silêncio, passagem do tempo, uma dúvida ou elogio sem autorização não liber
 Uma autorização genérica anterior não elimina a espera que o usuário acabou de solicitar.
 
 Quando o usuário aprovar a proposta concreta, por exemplo dizendo "pode fazer", siga com
-`implementar` ou com o procedimento adequado dentro do escopo aprovado. Não peça a mesma
+a execução dentro do escopo aprovado. Não peça a mesma
 aprovação novamente nem volte a produzir propostas indefinidamente. Se ele pedir ajustes,
 revise a proposta e aguarde; se a aprovação for parcial, execute apenas a parte liberada.
 Peça outra decisão somente quando uma mudança importante ultrapassar o que foi aprovado.
 
-`propor` explica uma ação futura antes de executá-la; `especificar` resolve definições
-relevantes ausentes e organiza a entrega verificável. A aprovação da proposta não comprova
-a implementação: as verificações ainda precisam ocorrer depois.
+A aprovação da proposta não comprova a implementação: as verificações ainda precisam
+ocorrer depois.
