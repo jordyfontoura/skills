@@ -9,63 +9,55 @@ Tô pensando em trocar o Jest pelo Vitest num projeto Node com TypeScript que te
 
 ## Agente, turno 1
 
-**Eu faria um piloto antes de decidir. Se o Jest está estável e não atrapalha vocês hoje, eu tenderia a manter.** Ter 800 testes, por si só, não justifica a troca: o custo depende mais dos mocks, da configuração e do sistema de módulos.
+**Eu faria um piloto, mas não migraria os 800 testes só pela promessa de velocidade.** Se o Jest está estável e o tempo de execução é aceitável, manter é uma decisão bem defensável. A troca ganha força quando há uma dor concreta: dependências ESM, configuração de transformação difícil de manter ou lentidão comprovadamente causada pelo runner.
 
-Pesquisei relatos de migração e conferi as diferenças na documentação atual. Os principais pontos negativos são estes:
+Pesquisei relatos de migração e confrontei as reclamações com a documentação atual. Estes são os pontos que mais pesam.
 
-**1. A promessa de velocidade pode não se cumprir no CI.**
+**1. O Vitest pode ficar mais lento, especialmente no CI.**
 
-Há um relato de fevereiro de 2026 com mais de 300 testes, migrados para Vitest 4.0.18: no GitHub Actions, a execução passou de **3 para 11 minutos**, embora localmente estivesse aceitável. A discussão continuava sem resposta marcada como solução quando consultei. É um caso individual, mas mostra por que medir só no notebook é insuficiente. [Relato no repositório do Vitest](https://github.com/vitest-dev/vitest/discussions/9683).
+Um usuário com mais de 300 testes relatou que o pipeline passou de **3 para 11 minutos** ao migrar para Vitest 4.0.18. Depois de ajustes, ficou em aproximadamente 8,5 minutos, e ele interrompeu a migração. Os mantenedores apontaram diferenças de isolamento e de carregamento de dependências CJS/ESM como possíveis causas; não houve uma reprodução que estabelecesse a causa daquele caso. [Discussão no GitHub](https://github.com/vitest-dev/vitest/discussions/9683)
 
-A equipe da Subito também relatou que, em dois repositórios, o Vitest inicialmente ficou mais lento. Num deles, uma execução de aproximadamente 35 segundos passou para 3 minutos; ajustar os workers resolveu. A migração inteira envolveu 10.144 testes, oito repositórios e cerca de três semanas. **Configurar e medir virou parte relevante do trabalho.** [Relato da própria equipe, com Vitest 4](https://dev.to/subito/we-migrated-10144-tests-from-jest-to-vitest-in-3-weeks-the-honest-ai-assisted-truth-527).
+A equipe da Subito também encontrou repositórios mais lentos com a configuração inicial. A migração de 10.144 testes envolveu ajuste de workers, problemas de estabilidade e um rollback antes de uma nova tentativa bem-sucedida. O relato trata de **Vitest 4, em agosto de 2026**. [Relato da equipe](https://dev.to/subito/we-migrated-10144-tests-from-jest-to-vitest-in-3-weeks-the-honest-ai-assisted-truth-527)
 
-**2. CommonJS com mocks pode ser um impedimento concreto.**
+Esses casos são majoritariamente de frontend: o custo de `jsdom` não se transfere diretamente para seu backend. Eles demonstram que velocidade precisa ser medida no seu CI, não que o Vitest será mais lento.
 
-Uma reclamação antiga descreve justamente isso: a suíte CommonJS funcionava, mas um módulo carregado com `require()` não era interceptado pelo mock, levando o autor a adotar `mock-require`. **A limitação continua documentada hoje: `vi.mock` não funciona para módulos carregados por `require()`.** Isso também merece atenção em dependências internas já compiladas para CommonJS. [Discussão original](https://github.com/vitest-dev/vitest/discussions/3134), [documentação atual](https://vitest.dev/api/vi.html#vi-mock).
+**2. Alguns ganhos enormes dependem de reduzir o isolamento.**
 
-Minha leitura para seu caso: se vocês dependem bastante desse mecanismo, o custo pode ultrapassar os arquivos de teste e atingir a forma de carregar dependências.
+Um relato mais próximo de backend descreve 1.370 simulações passando de **428 para 23 segundos**. Porém, o Vitest com os padrões era mais lento que o Jest: o ganho veio de `isolate: false`, evitando recarregar o motor de regras por arquivo. [Relato de Colin Cheung](https://colincheung.dev/blog/jest-to-vitest/)
 
-**3. API parecida não significa comportamento idêntico.**
+Isso faz os arquivos no mesmo worker compartilharem estado de módulos. Se seus testes alteram singletons, caches ou estado global, você assume mais responsabilidade pela limpeza. A própria documentação apresenta esse compromisso. [Documentação de isolamento](https://vitest.dev/guide/improving-performance.html#test-isolation)
 
-A documentação confirma diferenças que exigem revisão:
+**3. Compatibilidade com Jest não significa equivalência de comportamento.**
 
-- `jest.requireActual()` dá lugar ao assíncrono `vi.importActual()`;
-- mocks em `__mocks__` precisam de chamadas explícitas a `vi.mock`;
-- `mockReset()` tem semântica diferente;
-- callbacks `done` e timers legados do Jest não são suportados;
-- há diferenças na ordem dos hooks e nos tipos `jest.Mock`.
+Aqui está um custo de migração mais previsível:
 
-Isso torna arriscado tratar a migração como uma substituição de `jest` por `vi`. [Guia oficial de migração](https://vitest.dev/guide/migration/jest.html).
-
-No relato da Subito, mudanças nos mocks fizeram alguns testes exercitarem caminhos diferentes sem falhar claramente; também houve um rollback por testes instáveis. **Conseguir uma suíte verde não encerra a validação.** [Experiência da equipe](https://dev.to/subito/we-migrated-10144-tests-from-jest-to-vitest-in-3-weeks-the-honest-ai-assisted-truth-527).
-
-**4. Algumas otimizações cobram um preço em isolamento.**
-
-O Vitest documenta que desativar isolamento pode acelerar testes, especialmente em Node quando há limpeza adequada de estado. Minha preocupação prática seria com singletons, variáveis de ambiente e mocks vazando entre arquivos. Eu começaria o comparativo preservando o isolamento. [Documentação de desempenho](https://vitest.dev/guide/improving-performance.html).
-
-**5. TypeScript precisa entrar na conta completa.**
-
-O typecheck do Vitest fica desativado por padrão. Se hoje a configuração do `ts-jest` detecta erros de tipos, preserve essa verificação com `tsc --noEmit` ou uma configuração equivalente e inclua seu tempo no comparativo. [Configuração oficial de typecheck](https://vitest.dev/config/typecheck).
-
-Os relatos citados usam principalmente Vitest 4; eles demonstram riscos, não provam que a versão atual reproduzirá os problemas. A documentação atual do Vitest 5 também exige Node ≥ 22.12 e Vite ≥ 6.4, então a compatibilidade do ambiente entra na decisão. [Requisitos oficiais](https://vitest.dev/guide/migration/).
-
-Para os seus 800 testes, eu decidiria assim:
-
-| Situação do projeto | Minha tendência |
+| Se sua suíte usa… | O que merece revisão |
 |---|---|
-| Jest estável, CI aceitável, poucos problemas de manutenção | Manter Jest |
-| Problemas recorrentes com ESM ou configuração de transformação | Experimentar Vitest |
-| Muitos mocks de módulos carregados por `require()` | Forte motivo para adiar |
-| Objetivo principal é velocidade | Decidir pelo benchmark no CI |
-| Grande parte do tempo está em banco, rede ou inicialização da aplicação | Investigar esse custo primeiro |
+| Mocks de módulos carregados com `require()` | O Vitest não suporta esse tipo de mock. |
+| `__mocks__` implícitos | É necessário chamar `vi.mock()`, inclusive por um arquivo de setup. |
+| `jest.requireActual()` | A alternativa `vi.importActual()` é assíncrona. |
+| `mockReset()` | No Vitest, pode restaurar a implementação original, enquanto no Jest vira uma função vazia. |
+| Factories de mocks com export default | O formato do retorno precisa ser adaptado. |
 
-O Vitest oferece suporte direto a TypeScript, foco em ESM e modo watch integrado ao Vite — vantagens que podem compensar uma dor real de configuração. [Recursos oficiais](https://vitest.dev/guide/features.html). Também vale comparar com um Jest atualizado: o Jest 30 trouxe melhorias de desempenho e memória. [Anúncio oficial](https://jestjs.io/blog/2025/06/04/jest-30).
+São diferenças documentadas, não apenas reclamações individuais. O risco é alterar o que o teste verifica durante uma conversão mecânica de `jest` para `vi`. [Guia de migração](https://vitest.dev/guide/migration/jest.html), [API de mocks e limite de `require()`](https://vitest.dev/api/vi.html)
 
-**Meu piloto seria limitado a 1–2 dias**, como orçamento de investigação, sem promessa de concluir a migração:
+**4. TypeScript pode exigir preservar partes do pipeline atual.**
 
-1. Migrar uma amostra com mocks difíceis, timers, integrações e testes simples.
-2. Comparar no mesmo CI, com e sem cobertura, repetindo as execuções; medir tempo total e pico de memória.
-3. Conferir contagem de testes, cobertura dos mesmos arquivos, typecheck e se falhas introduzidas deliberadamente continuam sendo detectadas.
-4. Se a amostra for promissora, validar a suíte inteira antes da troca.
+Se houver NestJS, injeção de dependências ou código que dependa de `emitDecoratorMetadata`, eu testaria isso logo no começo: a documentação atual do Vite descreve suporte apenas parcial a essa opção. Não presumiria que a transformação terá o mesmo resultado do pipeline existente. [Limitações de TypeScript no Vite](https://vite.dev/guide/features.html#typescript-compiler-options)
 
-**Minha recomendação é migrar apenas com benefício mensurável ou redução clara de manutenção.** Como critério sugerido, eu buscaria algo como 25–30% de redução no tempo total do CI, ou a eliminação de problemas recorrentes com ESM. Sem isso, manter os 800 testes no Jest é uma decisão bem defensável.
+**5. Coverage precisa ser comparado com o mesmo conjunto de arquivos.**
+
+Por padrão, o Vitest mostra os arquivos importados durante a execução; é necessário configurar `coverage.include` para incluir também código não exercitado. Uma porcentagem maior depois da troca pode simplesmente representar um denominador menor. [Configuração de coverage](https://vitest.dev/guide/coverage#including-and-excluding-files-from-coverage-report)
+
+Para decidir no seu projeto, eu usaria este critério:
+
+| Situação atual | Minha recomendação |
+|---|---|
+| Jest estável, rápido o suficiente, sem atrito recorrente | **Ficar no Jest.** |
+| Problemas frequentes com ESM ou transformação | **Priorizar um piloto de Vitest.** |
+| Principal problema é velocidade | **Medir antes de aprovar a migração.** |
+| Muitos mocks CJS ou dependência de metadata | **Começar pelos testes mais difíceis.** |
+
+Meu piloto teria um limite inicial de **um ou dois dias**, como orçamento de investigação, sem promessa de concluir a migração. Eu escolheria arquivos que cubram mocks complexos, timers, banco e inicialização da aplicação; compararia execução local e CI, com e sem coverage, mantendo o isolamento inicialmente. Também preservaria a checagem de tipos existente e provocaria algumas falhas conhecidas para confirmar que os testes continuam detectando os mesmos problemas.
+
+**Com as informações que você deu, minha decisão provisória é manter Jest e autorizar apenas esse piloto.** Os 800 testes, por si só, não justificam a troca; a complexidade dos mocks e o tempo que vocês perdem hoje são critérios mais úteis. Os relatos encontrados ajudam a identificar riscos, mas não permitem prever o desempenho da sua suíte — e os números de Vitest 4 não devem ser tratados como benchmark da versão atual.
