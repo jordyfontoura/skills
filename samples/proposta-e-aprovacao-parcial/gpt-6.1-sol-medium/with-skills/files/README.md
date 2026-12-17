@@ -7,17 +7,13 @@
 python backup.py
 ```
 
-O script grava o andamento em `logs/backup.log`, na pasta do próprio script, mesmo
-quando o Agendador o executa sem janela ou a partir de outro diretório. O usuário
-que executa a tarefa precisa ter permissão de escrita nessa pasta.
+O script registra o início, as cópias, a remoção de backups antigos e o resultado em
+`logs/backup.log`, ao lado de `backup.py`, mesmo quando roda sem janela. Cada entrada
+tem data, hora e nível (`INFO` ou `ERROR`); os erros incluem os detalhes da exceção.
+O arquivo gira ao atingir 5 MiB, mantendo até 3 arquivos anteriores.
 
-O log usa UTF-8 e inclui data, hora, nível (`INFO` ou `ERROR`) e detalhes das
-exceções. Ao atingir aproximadamente 5 MiB, o arquivo é rotacionado, mantendo até
-3 arquivos anteriores (`backup.log.1` a `backup.log.3`).
-
-O script devolve `0` quando conclui com sucesso e `1` quando alguma cópia falha ou
-ocorre um erro de configuração ou limpeza. Esses erros ficam registrados no log.
-Se não for possível criar ou abrir o log, a execução é interrompida antes do backup;
-o erro é enviado à saída de erro padrão do Python.
-
-Não há envio de e-mail nesta versão.
+O código de saída é 0 em caso de sucesso e 1 quando há falha de cópia, configuração
+ou execução (incluindo a limpeza de backups antigos). A conta usada pelo Agendador
+de Tarefas precisa ter permissão para criar e escrever na pasta `logs`. Se não for
+possível iniciar o log, o script escreve o erro na saída de erros e retorna 1 antes
+de iniciar o backup.
