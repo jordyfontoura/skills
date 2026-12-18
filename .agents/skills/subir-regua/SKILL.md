@@ -71,6 +71,12 @@ salvo nova decisão do usuário. Não troque avaliadores por conta própria.
    tinha aprovado uma versão anterior só precisa avaliar a candidata que os demais
    aprovaram. Não repita a avaliação de uma mesma versão para obter nota melhor.
 
+Na reavaliação, confira as correções e as áreas afetadas; amplie o exame se surgirem
+defeitos relevantes ou mudanças materiais, ou se os critérios exigirem. Preserve a banca,
+a cobertura, os limiares e a aprovação da mesma versão exigidos pelo degrau. Execute todas
+as provas obrigatórias na conclusão; repita as demais apenas se mudanças, falhas ou risco
+concreto invalidarem a evidência anterior. Atingir o limite de ciclos mantém a meta pendente.
+
 Separe bloqueadores, melhorias opcionais e hipóteses como em `criticar`, com critério e
 prova de resolução. Sugestões opcionais ficam no registro para outro trabalho; não geram
 um novo ciclo por si. Uma mudança opcional escolhida dentro do escopo invalida as provas

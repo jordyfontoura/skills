@@ -7,6 +7,13 @@ compatibilidade.
 
 ## [Não lançado]
 
+- Instruções de contexto e ferramentas por entrega: resumo de continuidade, leituras
+  específicas, logs acessíveis e validação por etapa, preservando checks obrigatórios,
+  modelo e esforço atuais. `delegar` limita o contexto ao escopo e pede retorno com provas;
+  `criticar` e `subir-regua` conferem correções antes de ampliar uma nova revisão, mantendo
+  critérios, limiares e condições de encerramento. Avaliação comportamental independente
+  e economia de consumo ainda não foram medidas.
+
 - `escrever-objetivo` e `conceber` adotam avaliação final proporcional ao risco: provas
   executáveis, crítica focada quando houver julgamento e orçamento de revisão explícito.
   A escada deixa de ser padrão; `subir-regua` entra quando solicitado, preservando suas

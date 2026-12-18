@@ -102,13 +102,20 @@ A crítica não edita o produto. Um ciclo de correção só prossegue com a impl
 novas avaliações autorizadas. Antes da primeira rodada, fixe critérios, limiar eventual, regra
 de avaliação e condição de parada, com limite de rodadas quando combinado. Quem implementa
 confere cada achado contra o objeto, rejeita com motivo registrado o que não tiver evidência,
-corrige os bloqueadores confirmados por prioridade e repete as provas afetadas: as sugestões
+corrige os bloqueadores confirmados em lote, por prioridade, e repete as provas afetadas: as sugestões
 do crítico são meios a conferir, não requisitos, e melhorias opcionais não reabrem a entrega. Cada nova crítica avalia a
 versão resultante. Não repita a avaliação da mesma versão até obter nota favorável, não baixe
 o limiar e não troque o crítico para aprovar; numa sequência de críticos ou metas crescentes,
 use `subir-regua`, em que a troca ocorre depois da aprovação do degrau. Preserve versões recuperáveis para comparar;
 a última não é automaticamente a melhor. Encerre ao cumprir os critérios ou atingir a condição
 de parada, relatando notas, problemas e provas ausentes. Notas não substituem provas técnicas.
+
+Na conferência das correções, examine os achados e as áreas afetadas. Faça nova revisão
+abrangente se aparecerem defeitos relevantes ou mudanças materiais, ou se o combinado a
+exigir. Encerre quando as resoluções estiverem comprovadas, os critérios e limiares
+aplicáveis cumpridos e não restarem bloqueadores ou provas obrigatórias pendentes.
+Não acrescente rodadas sem motivo nem imponha um teto para esconder defeitos; um limite
+combinado encerra o ciclo com as pendências declaradas, sem convertê-las em aprovação.
 
 ## Retornar
 
