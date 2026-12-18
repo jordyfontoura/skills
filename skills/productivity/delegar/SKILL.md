@@ -34,6 +34,12 @@ exigidas, os arquivos para ler e a revisão das entradas, o que pode e o que nã
 feito, e o retorno pedido. Inclua o que já existe, para evitar retrabalho: evidências
 coletadas, com origem, e o resultado de base das verificações.
 
+Envie só o contexto pertinente ao escopo, com caminhos para consultar detalhes; não
+replique o histórico inteiro por padrão. Subagentes também consomem contexto e ferramentas:
+evite atribuir a mesma investigação a vários agentes, salvo comparação independente exigida.
+Peça retorno curto com achados, arquivos ou commit, provas e pendências, mantendo as
+evidências acessíveis. Um resumo curto não dispensa informações necessárias à conferência.
+
 Delimite a pergunta, mas deixe o agente conferir fontes e questionar premissas. Numa
 avaliação independente, não entregue a conclusão esperada nem a defesa de quem produziu.
 
