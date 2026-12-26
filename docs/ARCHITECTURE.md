@@ -69,7 +69,13 @@ Como o marketplace aponta para a raiz, o cache do plugin pode conter a pasta `cl
 não registra executáveis no manifesto e não é executada pelo plugin. A validação continua
 recusando `bin/`, hooks e comandos executáveis na raiz.
 
-`retrospectiva` é a única skill com código: `history.py` mede o histórico de conversas do
+Duas skills têm código. Em `demonstrar`, `record.mjs` grava no navegador o roteiro indicado
+e escreve o vídeo, o relatório e os quadros de conferência. Ele usa o Playwright do projeto
+em que roda e, se presentes, `ffmpeg` e `ffprobe`; a skill não os instala. Acessa só as
+páginas do roteiro e, se configurado, executa o comando de narração do próprio roteiro.
+`scripts/test_demonstrar.py` prova a conferência de roteiros, sem navegador.
+
+Em `retrospectiva`, `history.py` mede o histórico de conversas do
 projeto e gera o relatório HTML, uma página sem dependências externas. Ele só roda quando o agente o chama, lê os registros locais do Claude Code e do Codex,
 grava apenas os arquivos de saída indicados e não acessa a rede. O pacote do CLI o leva como
 conteúdo da skill, sem executá-lo. `scripts/test_history.py` prova a coleta com conversas sintéticas.

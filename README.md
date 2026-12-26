@@ -120,6 +120,7 @@ Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o ca
 | --- | --- |
 | `conceber` | Criar um produto por definição, referências, protótipo e objetivo, aprovando cada etapa. |
 | `prototipar` | Experimentar uma interação antes da implementação completa. |
+| `demonstrar` | Gravar um vídeo que ensina uma tarefa ou mostra o que mudou numa entrega, para um cliente ou um PR. |
 | `escrever-objetivo` | Preparar uma instrução de execução com limites, provas e avaliação proporcional ao risco. |
 
 ### Avaliar e melhorar
