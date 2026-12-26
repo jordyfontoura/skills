@@ -17,7 +17,7 @@ CATALOG_DOCUMENTS = ("README.md", "docs/HARNESS.md")
 EXECUTABLE_COMPONENTS = ("hooks", "bin", "monitors", "commands", ".mcp.json", ".lsp.json")
 TEXT_DIRECTORIES = ("skills", "docs", "scripts", ".agents", ".claude", ".claude-plugin", ".github",
                     "knowledge", "evals")
-TEXT_SUFFIXES = {".md", ".json", ".toml", ".py", ".yml", ".yaml", ".svg", ""}
+TEXT_SUFFIXES = {".md", ".json", ".toml", ".py", ".mjs", ".yml", ".yaml", ".svg", ""}
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff"
                     "\U000e0000-\U000e007f\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 RENAME = re.compile(r"^- `([a-z0-9-]+)` passou a se chamar `([a-z0-9-]+)`\.$", re.M)
