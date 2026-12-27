@@ -206,6 +206,22 @@ Aplicação: skill `retrospectiva`.
 
 Inspirada em [retro, de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md).
 
+## demonstrar
+
+Aplicação: skill `demonstrar`. Fontes consultadas em 26/12/2026.
+
+- [API de gravação do Playwright](https://playwright.dev/docs/api/class-screencast), usada
+  pelo gravador para os capítulos, as sobreposições e o destaque das ações.
+- [video-docs-builder, de Manuel Bruña](https://github.com/tecnomanu/video-docs-builder):
+  roteiro de passos em JSON com a narração de cada passo, dita antes da ação.
+- [Gravação narrada por agentes, Mux](https://www.mux.com/blog/agentic-video-screen-recording):
+  gerar o áudio antes de gravar e ajustar o ritmo pela duração de cada trecho.
+- [playwright-presenter](https://github.com/vitalets/playwright-presenter) e
+  [positron-demo-video, da Posit](https://tessl.io/registry/skills/github/posit-dev/positron/positron-demo-video):
+  digitação letra a letra, entrega em MP4 e conferência por quadros extraídos do vídeo.
+
+O gravador e o texto da skill são próprios do harness; nenhum código dessas fontes foi copiado.
+
 ## prototipar
 
 Aplicação: skill `prototipar`.

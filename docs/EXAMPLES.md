@@ -63,6 +63,17 @@ a ideia e descobrir ajustes antes de construir a funcionalidade completa.
 
 > $prototipar Crie uma prévia da tela de agendamento com dados simulados para avaliarmos o fluxo no celular.
 
+### [`demonstrar`](../skills/development/demonstrar/SKILL.md)
+
+Quando mostrar na tela explica mais que descrever. O agente escreve um roteiro de passos,
+grava e entrega um MP4: um guia que ensina uma tarefa ou uma demonstração do que mudou
+numa entrega, com antes e depois. Ele usa o gravador do projeto, como o de um jogo, ou o da
+skill, para aplicações no navegador. O vídeo só é publicado quando você pede.
+
+> $demonstrar Grave um passo a passo de como cadastrar um cliente, com narração, para eu enviar ao cliente.
+
+> $demonstrar Grave um vídeo das mudanças deste PR, com antes e depois da correção, e anexe nele.
+
 ### [`escrever-objetivo`](../skills/productivity/escrever-objetivo/SKILL.md)
 
 Quando você quer preparar uma execução autônoma com limites claros. Entrega uma instrução

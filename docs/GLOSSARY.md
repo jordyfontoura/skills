@@ -43,6 +43,9 @@ inglês abaixo ajudam a reconhecer esses mesmos conceitos no código e nas ferra
   retoma o trabalho; substitui a especificação e a passagem de contexto.
 - **Referência (reference)**: imagem, exemplo real, esboço ou exemplo de uso que mostra como
   o produto deve ser. As referências finais aprovadas são o alvo da implementação e da crítica.
+- **Roteiro (storyboard)**: arquivo com os passos que `demonstrar` executa e grava, com as
+  legendas e a narração de cada um, no formato do gravador em uso. Fica no projeto para
+  regravar o vídeo quando o produto mudar.
 - **Representante (representative)**: contexto separado que decide no lugar do usuário
   ausente, dentro do que ele já disse, e cuja decisão fica registrada com essa autoria.
 - **Decisão (decision)**: escolha já estabelecida, com seu motivo e suas consequências.
