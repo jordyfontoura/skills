@@ -66,9 +66,9 @@ a ideia e descobrir ajustes antes de construir a funcionalidade completa.
 ### [`demonstrar`](../skills/development/demonstrar/SKILL.md)
 
 Quando mostrar na tela explica mais que descrever. O agente escreve um roteiro de passos,
-grava o navegador e entrega um MP4: um guia que ensina uma tarefa, com narração opcional,
-ou uma demonstração do que mudou numa entrega, com antes e depois. O vídeo só vai para o PR
-quando você pede.
+grava e entrega um MP4: um guia que ensina uma tarefa ou uma demonstração do que mudou
+numa entrega, com antes e depois. Ele usa o gravador do projeto, como o de um jogo, ou o da
+skill, para aplicações no navegador. O vídeo só é publicado quando você pede.
 
 > $demonstrar Grave um passo a passo de como cadastrar um cliente, com narração, para eu enviar ao cliente.
 

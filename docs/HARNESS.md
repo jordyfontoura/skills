@@ -141,7 +141,7 @@ Fontes em `skills/development/`.
 | --- | --- |
 | `conceber` | Conduzir a criação de um produto por definição, referências, protótipo e objetivo, com aprovação a cada etapa. |
 | `prototipar` | Esclarecer uma questão de design com um experimento testável. |
-| `demonstrar` | Gravar um vídeo curto no navegador, como guia de uma tarefa ou demonstração das mudanças de uma entrega. |
+| `demonstrar` | Gravar um vídeo curto do produto em uso, como guia de uma tarefa ou demonstração das mudanças de uma entrega. |
 | `criticar` | Criticar a qualidade de um artefato ou experiência com critérios especializados, evidências e nota. |
 
 A [biblioteca de conhecimento](../knowledge/README.md) reúne guias de UI e acessibilidade

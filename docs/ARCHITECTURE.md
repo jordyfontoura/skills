@@ -69,7 +69,8 @@ Como o marketplace aponta para a raiz, o cache do plugin pode conter a pasta `cl
 não registra executáveis no manifesto e não é executada pelo plugin. A validação continua
 recusando `bin/`, hooks e comandos executáveis na raiz.
 
-Duas skills têm código. Em `demonstrar`, `record.mjs` grava no navegador o roteiro indicado
+Duas skills têm código. Em `demonstrar`, `record.mjs` é o gravador para aplicações no
+navegador; em outros meios a skill usa o gravador do projeto. Ele executa o roteiro indicado
 e escreve o vídeo, o relatório e os quadros de conferência. Ele usa o Playwright do projeto
 em que roda e, se presentes, `ffmpeg` e `ffprobe`; a skill não os instala. Acessa só as
 páginas do roteiro e, se configurado, executa o comando de narração do próprio roteiro.

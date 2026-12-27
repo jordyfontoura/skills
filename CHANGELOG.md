@@ -35,12 +35,15 @@ compatibilidade.
 
 ### Adicionado
 
-- `demonstrar`: grava um vídeo curto no navegador, a partir de um roteiro de passos
-  versionado, em dois formatos: o guia de uma tarefa, com legendas e narração opcional por
-  um comando trocável, e a demonstração de mudanças, com cartões por tipo de mudança, selo
-  de antes e depois e destaque do que mudou. Anexa o vídeo a um PR só quando o pedido inclui isso. Traz o gravador
-  `record.mjs`, que usa o Playwright do projeto e o `ffmpeg`. Foi exercitada numa página de
-  teste local, com e sem narração; ainda não num projeto real nem no anexo a um PR.
+- `demonstrar`: grava um vídeo curto do produto em uso, a partir de um roteiro
+  reexecutável, em dois formatos: o guia de uma tarefa e a demonstração de mudanças, com
+  antes e depois. Usa o gravador e a forma de publicar que o projeto definir, como o
+  gravador de cenários de um jogo. Para aplicações no navegador traz o próprio, com cartões
+  por tipo de mudança, selos, destaque do que mudou e narração opcional por um comando
+  trocável. Anexa o vídeo a um PR só quando o pedido inclui isso. Traz o gravador
+  `record.mjs`, que usa o Playwright do projeto e o `ffmpeg`. O gravador de navegador foi
+  exercitado numa página de teste local, com e sem narração; a skill ainda não foi usada
+  num projeto real, em outro meio de gravação nem no anexo a um PR.
 - `aproveitar`: gasta sozinho o uso disponível dos planos melhorando o projeto. Escolhe o
   que fazer, trabalha numa branch própria com commits locais e não consulta o usuário. Para
   no ritmo uniforme, quando o plano acaba ou no horário pedido. Não publica, não apaga e não
