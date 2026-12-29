@@ -42,6 +42,10 @@ compatibilidade.
 
 ### Adicionado
 
+- `usar-persona`: envia commits e abre PRs como uma persona dos agentes, um GitHub App, para
+  que a pessoa revise e aprove pelo próprio usuário. Traz o comando `agentes`, que roda `git`
+  e `gh` com uma credencial de até 1 hora, só para o repositório atual, sem mudar a conta da
+  pessoa, e que cria a persona pelo navegador.
 - `demonstrar`: grava um vídeo curto do produto em uso, a partir de um roteiro
   reexecutável, em dois formatos: o guia de uma tarefa e a demonstração de mudanças, com
   antes e depois. Usa o gravador e a forma de publicar que o projeto definir, como o

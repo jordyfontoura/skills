@@ -69,7 +69,7 @@ Como o marketplace aponta para a raiz, o cache do plugin pode conter a pasta `cl
 não registra executáveis no manifesto e não é executada pelo plugin. A validação continua
 recusando `bin/`, hooks e comandos executáveis na raiz.
 
-Duas skills têm código. Em `demonstrar`, `record.mjs` é o gravador para aplicações no
+Três skills têm código. Em `demonstrar`, `record.mjs` é o gravador para aplicações no
 navegador; em outros meios a skill usa o gravador do projeto. Ele executa o roteiro indicado
 e escreve o vídeo, o relatório e os quadros de conferência. Ele usa o Playwright do projeto
 em que roda e, se presentes, `ffmpeg` e `ffprobe`; a skill não os instala. Acessa só as
@@ -80,6 +80,11 @@ Em `retrospectiva`, `history.py` mede o histórico de conversas do
 projeto e gera o relatório HTML, uma página sem dependências externas. Ele só roda quando o agente o chama, lê os registros locais do Claude Code e do Codex,
 grava apenas os arquivos de saída indicados e não acessa a rede. O pacote do CLI o leva como
 conteúdo da skill, sem executá-lo. `scripts/test_history.py` prova a coleta com conversas sintéticas.
+
+Em `usar-persona`, `agentes.mjs` roda `git` e `gh` com a identidade de um GitHub App. Só roda
+quando chamado, sem dependências além de Node.js, `git` e `gh`. Acessa a API do GitHub, lê e
+grava a chave em `~/.agentes` e instala o comando `agentes` só na pasta indicada.
+`scripts/test_usar_persona.py` prova a troca de identidade com o `git` real, sem acessar o GitHub.
 
 No destino, o CLI confere os arquivos antes de gravar, recusa conflitos e links simbólicos,
 mantém os arquivos idênticos e preserva políticas locais de modelos. Recibos imutáveis em

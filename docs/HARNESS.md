@@ -143,6 +143,7 @@ Fontes em `skills/development/`.
 | `prototipar` | Esclarecer uma questão de design com um experimento testável. |
 | `demonstrar` | Gravar um vídeo curto do produto em uso, como guia de uma tarefa ou demonstração das mudanças de uma entrega. |
 | `criticar` | Criticar a qualidade de um artefato ou experiência com critérios especializados, evidências e nota. |
+| `usar-persona` | Enviar commits e PRs como a persona dos agentes, para a pessoa aprovar pelo próprio usuário. |
 
 A [biblioteca de conhecimento](../knowledge/README.md) reúne guias de UI e acessibilidade
 compartilhados por `conceber`, `prototipar` e `criticar`, preservando a identidade e os

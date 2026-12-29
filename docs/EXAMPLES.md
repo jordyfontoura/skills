@@ -63,6 +63,15 @@ a ideia e descobrir ajustes antes de construir a funcionalidade completa.
 
 > $prototipar Crie uma prévia da tela de agendamento com dados simulados para avaliarmos o fluxo no celular.
 
+### [`usar-persona`](../skills/development/usar-persona/SKILL.md)
+
+Quando você quer aprovar no GitHub os PRs que seus agentes abrem. O GitHub não deixa aprovar
+um PR da própria conta; com a persona, ele sai em nome dos agentes.
+
+> $usar-persona Crie uma persona para os meus agentes e instale só neste repositório.
+
+> $usar-persona Envie esta branch e abra o PR pela persona.
+
 ### [`demonstrar`](../skills/development/demonstrar/SKILL.md)
 
 Quando mostrar na tela explica mais que descrever. O agente escreve um roteiro de passos,
