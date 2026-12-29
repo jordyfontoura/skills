@@ -46,6 +46,8 @@ inglês abaixo ajudam a reconhecer esses mesmos conceitos no código e nas ferra
 - **Roteiro (storyboard)**: arquivo com os passos que `demonstrar` executa e grava, com as
   legendas e a narração de cada um, no formato do gravador em uso. Fica no projeto para
   regravar o vídeo quando o produto mudar.
+- **Persona (persona)**: identidade própria dos agentes no GitHub, criada como um GitHub App.
+  Commits e PRs saem em nome dela, e uma pessoa revisa pela própria conta.
 - **Representante (representative)**: contexto separado que decide no lugar do usuário
   ausente, dentro do que ele já disse, e cuja decisão fica registrada com essa autoria.
 - **Decisão (decision)**: escolha já estabelecida, com seu motivo e suas consequências.

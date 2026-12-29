@@ -5,7 +5,7 @@
 # Mais controle sobre o trabalho dos seus agentes
 
 Skills em português para alinhar decisões, mostrar antes de construir e avaliar o que foi
-feito. Para Claude Code e Codex, com 19 skills que você pode usar ou adaptar.
+feito. Para Claude Code e Codex, com 21 skills que você pode usar ou adaptar.
 
 As skills dizem o que você espera e onde ficam os limites; não ensinam ao modelo o que ele
 já sabe fazer. Um produto novo passa por definição, referências e protótipo aprovados por
@@ -102,7 +102,7 @@ ficavam em inglês; a correspondência entre os nomes está no [CHANGELOG](CHANG
 Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o catálogo abaixo.
 
 <details>
-<summary>Ver as 19 skills</summary>
+<summary>Ver as 21 skills</summary>
 
 ### Entender e decidir
 
@@ -121,6 +121,7 @@ Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o ca
 | `conceber` | Criar um produto por definição, referências, protótipo e objetivo, aprovando cada etapa. |
 | `prototipar` | Experimentar uma interação antes da implementação completa. |
 | `demonstrar` | Gravar um vídeo que ensina uma tarefa ou mostra o que mudou numa entrega, para um cliente ou um PR. |
+| `usar-persona` | Abrir PRs em nome dos seus agentes, para você revisar e aprovar no GitHub. |
 | `escrever-objetivo` | Preparar uma instrução de execução com limites, provas e avaliação proporcional ao risco. |
 
 ### Avaliar e melhorar
