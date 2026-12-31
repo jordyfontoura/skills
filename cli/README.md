@@ -79,7 +79,7 @@ escolhas: aprovação da abordagem, criação de um produto, avaliação com cr�
 independentes, trabalho durante sua ausência e interfaces.
 Você pode desmarcar qualquer recomendação na seleção final.
 
-`representante` e `revezar` trazem `delegar`, e `aproveitar` traz `revezar` e `delegar`, de
+`representante`, `revezar` e `gerente` trazem `delegar`, e `aproveitar` traz `revezar` e `delegar`, de
 que dependem, com aviso antes de instalar. Outras skills
 citadas são sugestões e não entram automaticamente. Instalar uma skill não autoriza
 delegação nem representação.

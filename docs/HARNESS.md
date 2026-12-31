@@ -201,6 +201,7 @@ Fontes em `skills/productivity/`.
 | `revezar` | Distribuir o trabalho entre modelos conforme o uso restante de cada plano. |
 | `aproveitar` | Gastar sozinho o uso disponível dos planos melhorando o projeto, sem consultar você. |
 | `representante` | Resolver escolhas no lugar do usuário ausente e registrar cada decisão. |
+| `gerente` | Cuidar das threads do T3 Code em rodadas, dentro do arquivo de autonomia de cada projeto. |
 
 ### Manutenção do harness
 

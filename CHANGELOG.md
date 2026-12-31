@@ -42,6 +42,12 @@ compatibilidade.
 
 ### Adicionado
 
+- `gerente`: cuida das threads do T3 Code em rodadas, normalmente numa tarefa agendada.
+  Confere e reexecuta CI, mergeia PRs prontos, responde perguntas de fato e retoma threads
+  paradas, só no que o arquivo de autonomia de cada projeto libera, em quatro níveis. Cada
+  ação que muda algo passa antes por um contexto separado. As escolhas do usuário vão para um
+  resumo por rodada. Sem arquivo, ou na fase de observação, só diz o que faria. `representante`
+  passa a aceitar esse arquivo como autorização anterior. Ainda não foi usado em trabalho real.
 - `usar-persona`: envia commits e abre PRs como uma persona dos agentes, um GitHub App, para
   que a pessoa revise e aprove pelo próprio usuário. Traz o comando `agentes`, que roda `git`
   e `gh` com uma credencial de até 1 hora, só para o repositório atual, sem mudar a conta da
