@@ -18,6 +18,7 @@ export const scenarios = [
 // Skills que outra precisa para funcionar; as demais citações são só sugestões.
 export const support: Record<string, string[]> = {
   representante: ['delegar'],
+  gerente: ['delegar'],
   revezar: ['delegar'],
   aproveitar: ['revezar', 'delegar'],
 };

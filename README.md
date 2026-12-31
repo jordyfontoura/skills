@@ -5,7 +5,7 @@
 # Mais controle sobre o trabalho dos seus agentes
 
 Skills em português para alinhar decisões, mostrar antes de construir e avaliar o que foi
-feito. Para Claude Code e Codex, com 21 skills que você pode usar ou adaptar.
+feito. Para Claude Code e Codex, com 22 skills que você pode usar ou adaptar.
 
 As skills dizem o que você espera e onde ficam os limites; não ensinam ao modelo o que ele
 já sabe fazer. Um produto novo passa por definição, referências e protótipo aprovados por
@@ -102,7 +102,7 @@ ficavam em inglês; a correspondência entre os nomes está no [CHANGELOG](CHANG
 Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o catálogo abaixo.
 
 <details>
-<summary>Ver as 21 skills</summary>
+<summary>Ver as 22 skills</summary>
 
 ### Entender e decidir
 
@@ -140,6 +140,7 @@ Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o ca
 | `revezar` | Distribuir o trabalho entre modelos conforme o uso restante de cada plano. |
 | `aproveitar` | Gastar sozinho o uso disponível dos planos melhorando o projeto, sem consultar você. |
 | `representante` | Deixar alguém decidir por você enquanto está ausente, com registro. |
+| `gerente` | Fazer em rodadas o que você faria no T3 Code: CI, merges, aprovações e tarefas já definidas, deixando com você as decisões de produto. |
 
 ### Escrever e cuidar das ferramentas
 

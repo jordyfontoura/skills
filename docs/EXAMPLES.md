@@ -196,6 +196,17 @@ aguardando você.
 
 > Vou sair por algumas horas. Se precisar de uma decisão, consulta o $representante e registra o que ele escolher.
 
+### [`gerente`](../skills/productivity/gerente/SKILL.md)
+
+Quando você passa o dia respondendo threads: "o CI terminou?", "pode mergear os aprovados?",
+"pode corrigir os achados?". Numa tarefa agendada do T3 Code, o agente lê as threads dos
+projetos combinados, destrava o que está parado, abre threads para as tarefas já definidas
+nos projetos e faz tudo o que você faria, menos as decisões de produto. Essas chegam num
+resumo, já investigadas. Sem o arquivo de autonomia, ou na fase de observação, só diz o que
+faria.
+
+> $gerente faça uma rodada nos projetos limiar-do-abismo e garimpo.
+
 ## Escrever e cuidar das ferramentas
 
 ### [`escrever-claro`](../skills/productivity/escrever-claro/SKILL.md)
