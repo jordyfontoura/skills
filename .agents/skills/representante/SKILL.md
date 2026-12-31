@@ -42,7 +42,7 @@ O representante não decide, e você não executa por conta dele:
 
 - ações irreversíveis ou externas, como publicar, apagar, gastar, enviar mensagens ou
   integrar e publicar código sem autorização anterior. O arquivo de autonomia de um projeto,
-  usado pelo `gerente`, é autorização anterior só para o que ele libera;
+  com a skill `gerente`, é autorização anterior só para o que os dois permitem;
 - mudanças em algo que o usuário exigiu de forma explícita;
 - uma espera pedida com `propor`;
 - o que estiver fora do trabalho em curso.

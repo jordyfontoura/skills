@@ -27,7 +27,7 @@ Algumas skills podem levar o agente a agir fora do repositório quando você aut
 | Skill | Efeito possível |
 | --- | --- |
 | `delegar`, `subir-regua`, `representante`, `revezar` | Início de outros agentes, que podem receber contexto do projeto. |
-| `gerente` | Mergeia PRs, reexecuta CI, responde perguntas e manda mensagens em threads do T3 Code, só no que o arquivo de autonomia do projeto libera, e inicia um agente para conferir cada ação. Sem o arquivo, só observa. |
+| `gerente` | Mergeia PRs, publica em produção quando o projeto diz como, muda CI por PR, apaga branches mergeadas, aprova propostas técnicas, abre threads para tarefas dos projetos e inicia agentes para conferir cada ação e para bancas de `criticar`. Deixa com o usuário as decisões de produto. Sem o arquivo de autonomia na branch principal, ou na fase de observação, só observa. |
 | `aproveitar` | Trabalho sem aprovação a cada passo: inicia outros agentes, altera arquivos e faz commits locais numa branch própria. Não publica nem apaga. |
 | `pesquisar` | Acesso à internet. |
 | `atualizar-harness` | Leitura da origem desta coleção na rede. |

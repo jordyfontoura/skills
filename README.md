@@ -140,7 +140,7 @@ Escolha pela situação no [guia de exemplos](docs/EXAMPLES.md) ou consulte o ca
 | `revezar` | Distribuir o trabalho entre modelos conforme o uso restante de cada plano. |
 | `aproveitar` | Gastar sozinho o uso disponível dos planos melhorando o projeto, sem consultar você. |
 | `representante` | Deixar alguém decidir por você enquanto está ausente, com registro. |
-| `gerente` | Cuidar das threads do T3 Code em rodadas: CI, merges e perguntas, com um resumo do que espera você. |
+| `gerente` | Fazer em rodadas o que você faria no T3 Code: CI, merges, aprovações e tarefas já definidas, deixando com você as decisões de produto. |
 
 ### Escrever e cuidar das ferramentas
 
