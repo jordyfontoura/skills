@@ -45,7 +45,8 @@ compatibilidade.
 - `gerente`: cuida das threads do T3 Code em rodadas, normalmente numa tarefa agendada.
   Confere e reexecuta CI, mergeia PRs prontos, responde perguntas de fato e retoma threads
   paradas, só no que o arquivo de autonomia de cada projeto libera, em quatro níveis. Cada
-  ação que muda algo passa antes por um contexto separado. As escolhas do usuário vão para um
+  ação que muda algo passa antes por um contexto separado. Em projeto parado, pode iniciar `aproveitar`, e
+  escolhe a máquina do trabalho pesado com `balancear`. As escolhas do usuário vão para um
   resumo por rodada. Sem arquivo, ou na fase de observação, só diz o que faria. `representante`
   passa a aceitar esse arquivo como autorização anterior. Ainda não foi usado em trabalho real.
 - `usar-persona`: envia commits e abre PRs como uma persona dos agentes, um GitHub App, para

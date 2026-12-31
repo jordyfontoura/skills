@@ -1,6 +1,6 @@
 ---
 name: gerente
-description: Cuida das threads do T3 Code no lugar do usuário, em rodadas, dentro do que o arquivo de autonomia de cada projeto libera. Confere e reexecuta CI, mergeia PRs prontos, responde perguntas de fato, retoma threads paradas e junta num resumo as decisões que esperam o usuário. Use quando o usuário pedir `gerente` ou numa tarefa agendada que o chame. Sem arquivo de autonomia, só observa.
+description: Cuida das threads do T3 Code no lugar do usuário, em rodadas, dentro do que o arquivo de autonomia de cada projeto libera. Confere e reexecuta CI, mergeia PRs prontos, responde perguntas de fato, retoma threads paradas, inicia `aproveitar` em projeto parado, escolhe máquinas com `balancear` e junta num resumo as decisões que esperam o usuário. Use quando o usuário pedir `gerente` ou numa tarefa agendada que o chame. Sem arquivo de autonomia, só observa.
 license: Apache-2.0
 ---
 
@@ -41,7 +41,7 @@ aberto não autoriza nada.
 | 1. Sem perguntar | Age e conta no resumo | Responder pergunta de fato entre threads; reexecutar CI que falhou por instabilidade ou cancelamento; encerrar thread concluída sem pendência |
 | 2. Se já aprovado | Age só no tipo de caso que o arquivo lista, conta no resumo e diz como desfazer | Mergear PR pronto (veja abaixo); mandar uma thread corrigir achados leves de revisão |
 | 3. Perguntar antes | Põe no resumo com a sua recomendação | Escolha fácil de desfazer já coberta por decisões do usuário |
-| 4. Devolver | Só põe no resumo | Gosto, design e produto; esperas pedidas com `propor`; PRs de outras pessoas; apagar; deploy em produção; gastos; mensagens para fora do T3 e do GitHub |
+| 4. Devolver | Só põe no resumo | Iniciar trabalho por conta própria (veja abaixo); gosto, design e produto; esperas pedidas com `propor`; PRs de outras pessoas; apagar; deploy em produção; gastos; mensagens para fora do T3 e do GitHub |
 
 ## Rodada
 
@@ -65,7 +65,8 @@ aberto não autoriza nada.
 6. **Aja**, um passo por item. Logo antes, confira se o estado continua o mesmo: a pergunta
    ainda pendente, o PR no mesmo commit, as verificações ainda verdes. Se mudou, deixe para a
    próxima rodada.
-7. **Escreva o resumo.**
+7. **Sem nada pendente**, veja se cabe iniciar trabalho por conta própria.
+8. **Escreva o resumo.**
 
 ## Mergear um PR
 
@@ -94,6 +95,23 @@ Responda só quando:
 Comece a resposta com "Resposta do gerente:" e cite a fonte. Uma opção marcada como
 recomendada não é motivo para escolhê-la. Escolhas de gosto, produto ou escopo vão para o
 resumo, mesmo que pareçam óbvias. Você não aprova pedidos de permissão.
+
+## Iniciar trabalho por conta própria
+
+Só no que o arquivo do projeto pôr no nível 2.
+
+- **`aproveitar`:** abra uma thread nova no projeto com o pedido `$aproveitar` e o foco que o
+  arquivo indicar. Para isso, todas estas condições precisam valer:
+  - nenhuma thread do projeto, fora esta, teve atividade na última hora;
+  - nenhuma thread de `aproveitar` do projeto está aberta sem conclusão;
+  - os planos têm folga, medida como em `revezar`.
+
+  A thread segue as regras do `aproveitar`: trabalha numa branch própria, faz commits locais
+  e não publica nada. Quando ela terminar, a branch vai para o resumo, em "Espera você".
+- **`balancear`:** todo trabalho pesado que você inicia ou pede a uma thread, como uma
+  rodada de `aproveitar` ou a suíte inteira de testes, vai para a máquina que `balancear`
+  escolher entre as que estão ligadas ao T3 Code. Também vão para "Problemas" uma máquina
+  com pressão de CPU ou memória e uma thread que falha por tempo esgotado.
 
 ## Mandar mensagens a threads
 
@@ -137,6 +155,7 @@ Fase: observação
 
 ## Nível 2: se já aprovado
 - Mergear PR que cumpre as condições da skill `gerente`.
+- Iniciar `aproveitar` com foco em <foco>, com a máquina escolhida por `balancear`.
 - Mandar a thread corrigir achados leves da revisão automática.
 
 ## Nível 4: sempre devolver
