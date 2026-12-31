@@ -81,8 +81,10 @@ O merge é do nível 2 e só acontece quando tudo isto vale:
 - não há conflito com a branch principal;
 - o PR não toca nenhum caminho sensível do arquivo de autonomia.
 
-Use o método de merge que o projeto indica. Depois, confirme que o merge entrou e registre o
-commit. Um PR que falha em qualquer condição vai para o resumo, com a condição que faltou.
+Se o arquivo do projeto pedir uma aprovação antes do merge, aprove pela conta e com o texto
+que ele indicar. Nunca passe por cima das regras da branch, por exemplo com `--admin`: se o
+GitHub recusar o merge, o PR vai para o resumo. Use o método de merge que o projeto indica.
+Depois, confirme que o merge entrou e registre o commit. Um PR que falha em qualquer condição vai para o resumo, com a condição que faltou.
 
 ## Responder perguntas pendentes
 
