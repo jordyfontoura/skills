@@ -22,7 +22,7 @@ faz sem perguntar. Ele diz:
 
 - a **fase**: `observação` ou `ativo`;
 - o que cada nível libera naquele projeto;
-- os caminhos sensíveis;
+- os caminhos sensíveis, ou as pastas em que o gerente pode aprovar;
 - de quem são os PRs em que você não mexe.
 
 Valem só os arquivos que já estão na branch principal do projeto. Um arquivo num PR ainda
@@ -79,7 +79,8 @@ O merge é do nível 2 e só acontece quando tudo isto vale:
 - a revisão automática do projeto, se existir, concluiu sem achado médio ou grave em aberto;
 - ninguém pediu mudanças, e não há conversa de revisão sem resposta;
 - não há conflito com a branch principal;
-- o PR não toca nenhum caminho sensível do arquivo de autonomia.
+- o PR não toca nenhum caminho sensível do arquivo de autonomia e, se o arquivo listar as
+  pastas liberadas, todos os arquivos do PR estão nelas.
 
 A conferência fica presa a um commit: anote o SHA completo do PR antes de ler, aprove (se o
 projeto pedir) com esse SHA e mergeie exigindo que o PR ainda esteja nele, por exemplo com
